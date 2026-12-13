@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار KAUST Stage 2 – النظري (100 سؤال)</title>
+<style>
+:root{--ink:#000;--bg:#fff;--soft:#f4f4f0;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--d1:#bfdbfe;--d2:#fde68a;--d3:#bbf7d0;--d4:#e9d5ff;--acc:#ffd23f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 60px}
+h1{font-size:22px;margin:6px 0 2px;line-height:1.3}
+.sub{margin:0 0 12px;color:#333;font-size:14px}
+.box{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#fff;border-radius:10px;padding:12px;margin-bottom:16px}
+.score-main{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.big{font-size:26px;font-weight:800}
+.bar{height:14px;border:3px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
+.chip.d1{background:var(--d1)}.chip.d2{background:var(--d2)}.chip.d3{background:var(--d3)}.chip.d4{background:var(--d4)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font-family:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.btn{border:3px solid var(--ink);background:#fff;border-radius:8px;padding:7px 12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:transform .05s,box-shadow .05s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.on{background:var(--acc)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.tabs .btn{flex:1 1 auto;min-width:64px;text-align:center}
+.modes .btn{flex:1 1 auto}
+.pald{border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:6px 10px;margin-bottom:14px;background:#fff}.pald summary{cursor:pointer;font-weight:800;padding:2px 0}.pald .pal{margin:8px 0 4px}
+.pal{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.pal button{width:34px;height:34px;border:2px solid var(--ink);background:#fff;border-radius:6px;font-weight:700;font-size:13px;padding:0}
+.pal button.ok{background:var(--okbg);border-color:var(--ok)}
+.pal button.bad{background:var(--badbg);border-color:var(--bad)}
+.pal button.sel{background:var(--acc)}
+.pal button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.qcard{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:12px;background:#fff;padding:14px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px;direction:rtl}
+.tag{border:2px solid var(--ink);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:800}
+.tag.d1{background:var(--d1)}.tag.d2{background:var(--d2)}.tag.d3{background:var(--d3)}.tag.d4{background:var(--d4)}
+.tag.t{background:#fff;font-weight:600;direction:ltr}
+.num{margin-inline-start:auto;font-weight:800}
+.qtext{direction:ltr;text-align:left;font-size:18px;font-weight:700;line-height:1.5;margin:6px 0 10px;unicode-bidi:isolate}
+.trbox{direction:rtl;text-align:right;border:2px dashed var(--ink);background:#fffbe6;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:15px}
+.opts{display:flex;flex-direction:column;gap:9px;direction:ltr}
+.opt{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;border-radius:10px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink);font-size:16px;line-height:1.45;transition:transform .05s,box-shadow .05s}
+.opt:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.opt .L{flex:0 0 28px;height:28px;border:2px solid var(--ink);border-radius:6px;background:var(--soft);font-weight:800;text-align:center;line-height:24px}
+.opt .t{flex:1;word-break:break-word}
+.opt .m{flex:0 0 auto;font-weight:900}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);box-shadow:3px 3px 0 var(--bad)}
+.opt.sel{background:var(--acc)}
+.fb{direction:rtl;text-align:right;margin-top:14px;border:3px solid var(--ink);border-radius:10px;padding:10px 12px}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb h3{margin:0 0 4px;font-size:18px}
+.fb p{margin:4px 0;font-size:15px}
+.fb .lbl{font-weight:800}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.nav .btn{flex:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;direction:rtl}
+.timer{font-size:24px;font-weight:800;direction:ltr;text-align:center;border:3px solid var(--ink);background:var(--acc);border-radius:10px;padding:4px 10px;box-shadow:3px 3px 0 var(--ink)}
+.timer.low{background:var(--badbg);color:var(--bad)}
+.empty{text-align:center;padding:24px 8px;font-weight:700}
+.res h2{margin:0 0 8px}
+.res table{width:100%;border-collapse:collapse;margin:8px 0}
+.res td,.res th{border:2px solid var(--ink);padding:5px 8px;text-align:center}
+.res th{background:var(--soft)}
+.rev{border:2px solid var(--ink);border-radius:8px;padding:8px;margin:10px 0;background:#fff}
+.rev .q{direction:ltr;text-align:left;font-weight:700}
+.rev .a{direction:ltr;text-align:left;font-size:14px;margin:3px 0}
+.rev .a.y{color:var(--bad)}.rev .a.c{color:var(--ok);font-weight:700}
+bdi{unicode-bidi:isolate}
+@media (max-width:520px){h1{font-size:19px}.qtext{font-size:17px}.big{font-size:22px}.opt{font-size:15px}.pal button{width:30px;height:30px}}
+
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-bottom:3px solid var(--ink);padding:8px 12px;margin:0}
+.topbar .tt{font-weight:800;font-size:15px}
+.topbar .btn{background:var(--acc);white-space:nowrap}
+.hint{margin:0;padding:6px 12px;background:#fffbe6;border-bottom:2px solid var(--ink);font-size:13px;font-weight:600;text-align:center}
+dialog.sync{border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;box-shadow:6px 6px 0 var(--ink)}
+dialog.sync::backdrop{background:rgba(0,0,0,.45)}
+dialog.sync[open]:not(:modal){position:fixed;top:15px;z-index:50}
+.sync-in{display:flex;flex-direction:column;gap:12px;padding:14px;direction:rtl;text-align:right}
+.sync-in h2{margin:0;font-size:19px}
+.sync-in section{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--ink);padding-top:10px}
+.sync-in h3{margin:0;font-size:16px}
+.sync-in p{margin:0;font-size:14px}
+.sync-in textarea{width:100%;min-height:80px;resize:vertical;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:3px solid var(--ink);border-radius:8px;padding:8px;background:#fff;color:var(--ink);word-break:break-all}
+.sync-in .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.sync-in input[type=file]{font-size:14px;max-width:100%}
+.sync-in label{font-weight:600}
+.sync-msg{min-height:1.4em;font-size:15px;font-weight:700}
+.sync-msg.bad{color:var(--bad)}.sync-msg.good{color:var(--ok)}
+.sync-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="tt">اختبار Stage 2 النظري</span><button class="btn" id="syncBtn" aria-haspopup="dialog">💾 نقل التقدم</button></div>
+<p class="hint" id="saveHint">إذا فتحت الملف داخل التطبيق، احفظ تقدمك بكود قبل ما تطلع</p>
+<div class="wrap" id="app">
+<h1>اختبار KAUST Stage 2 – الجانب النظري</h1>
+<p class="sub">100 سؤال اختيار من متعدد بالإنجليزي. الخيارات تتبدل ترتيبها عشوائياً كل مرة، فلا تحفظ الحرف، افهم الإجابة.</p>
+<div class="box" id="score"></div>
+<div class="row tabs" id="tabs"></div>
+<div class="row modes" id="modes"></div>
+<div id="main"></div>
+</div>
+<dialog class="sync" id="syncDlg" aria-labelledby="syncTitle">
+  <div class="sync-in">
+    <div class="sync-head"><h2 id="syncTitle">نقل التقدم وحفظه</h2><button class="btn" id="syncClose" type="button">إغلاق ✕</button></div>
+    <p>عارض الملفات داخل التطبيق ممكن يمسح التقدم لما تطلع. صدّر تقدمك ككود أو ملف، واحفظه عندك، وبعدين استورده لما ترجع. يشتغل بدون إنترنت.</p>
+    <section>
+      <h3>١) تصدير التقدم</h3>
+      <div class="row"><button class="btn" id="expBtn" type="button">جهّز كود التقدم</button><button class="btn" id="copyBtn" type="button">📋 نسخ الكود</button><button class="btn" id="dlBtn" type="button">تنزيل ملف ‎.json</button></div>
+      <textarea id="expCode" readonly dir="ltr" aria-label="كود التقدم" placeholder="اضغط «جهّز كود التقدم»"></textarea>
+    </section>
+    <section>
+      <h3>٢) استيراد التقدم</h3>
+      <p>الصق الكود هنا، أو اختر ملف ‎.json.</p>
+      <textarea id="impCode" dir="ltr" aria-label="الصق كود التقدم هنا" placeholder="KS2T.…"></textarea>
+      <div class="row"><input type="file" id="impFile" accept=".json,application/json,text/plain" aria-label="اختر ملف التقدم"></div>
+      <div class="row"><label><input type="radio" name="impMode" value="merge" checked> دمج مع تقدمي الحالي</label><label><input type="radio" name="impMode" value="replace"> استبدال تقدمي الحالي</label></div>
+      <div class="row"><button class="btn dark" id="impBtn" type="button">استيراد</button></div>
+    </section>
+    <div class="sync-msg" id="syncMsg" role="status" aria-live="polite"></div>
+  </div>
+</dialog>
+<script>
+var Q=[
+{"id":1,"day":1,"style":"own","topic":"ML framework","q":"Which statement best describes the difference between traditional programming and Machine Learning?","options":["Traditional: data + answers give rules. ML: rules + data give answers.","Both approaches need a human to write every rule by hand in advance.","Traditional: rules + data give answers. ML: data + answers give the rules.","ML only works when no data is available, so the rules are guessed."],"answer":"C","explain_ar":"في البرمجة التقليدية أنت تكتب القواعد (rules). في ML تعطي النموذج data + answers (labels) وهو يطلع القواعد بنفسه.","q_ar":"الفرق بين البرمجة التقليدية والتعلم الآلي: من اللي يكتب القواعد؟"},
+{"id":2,"day":1,"style":"own","topic":"ML framework","q":"In the three pillars of supervised learning (hypothesis, loss function, optimizer), what is the job of the optimizer?","options":["It defines the mathematical function that maps inputs x to predictions.","It measures how wrong each prediction is using a differentiable cost.","It updates the parameters θ in order to minimize the loss J(θ).","It splits the data into training, validation and test subsets."],"answer":"C","explain_ar":"الـ optimizer (مثل gradient descent) يعدّل الـ parameters عشان تنزل الـ loss. اللي يقيس الخطأ هو الـ loss، واللي يربط المدخل بالتوقع هو الـ hypothesis.","q_ar":"وش وظيفة الـ optimizer من الأعمدة الثلاثة للتعلم؟"},
+{"id":3,"day":1,"style":"own","topic":"Loss vs metric","q":"Which statement about a loss function versus a metric is TRUE?","options":["A loss is only computed on the test set, after all training has finished.","Loss and metric are two names for the same quantity and are always identical.","A loss must be differentiable; a metric should be human-readable.","A metric such as accuracy is usually minimized directly by gradient descent during training."],"answer":"C","explain_ar":"الـ loss لازم يكون differentiable عشان نحسب gradients ونتدرب عليه. الـ metric (مثل accuracy أو F1) للإنسان ولتقييم النموذج، وaccuracy ما ينفع loss لأنه non-differentiable.","q_ar":"أي عبارة صح عن الفرق بين الـ loss والـ metric؟"},
+{"id":4,"day":1,"style":"own","topic":"Gradient descent","q":"For J(θ) = θ², the current value is θ = 3 and the learning rate is α = 0.1. What is θ after ONE gradient descent step?","options":["2.7","0.6","3.6","2.4"],"answer":"D","explain_ar":"الـ gradient = 2θ = 6، ثم θ_new = 3 − 0.1 × 6 = 2.4. نتحرك عكس اتجاه الـ gradient.","q_ar":"إذا θ = 3 و J = θ² و α = 0.1، كم تصير θ بعد خطوة gradient descent وحدة؟"},
+{"id":5,"day":1,"style":"own","topic":"Overfitting","q":"A model has 99% accuracy on the training set but only 60% on the test set. What is the most likely problem?","options":["Overfitting: the model memorized the training data and does not generalize.","The learning rate is too low, so the model never started learning during the first few epochs of training.","The data is perfectly balanced, so accuracy cannot be trusted at all.","Underfitting: the model is too simple to learn even the training data."],"answer":"A","explain_ar":"الفجوة الكبيرة بين train (99%) و test (60%) علامة overfitting: النموذج حفظ بيانات التدريب ولا يعمّم (generalize).","q_ar":"نموذج دقته 99% في التدريب و60% في الاختبار، وش المشكلة غالباً؟"},
+{"id":6,"day":1,"style":"own","topic":"Loss curves","q":"During training, the training loss keeps decreasing but the validation loss starts to increase. What does this indicate?","options":["The model is underfitting and needs more complexity.","The learning rate is perfect and training should simply continue.","The validation set has accidentally become part of the test set.","The model has started to overfit the training data."],"answer":"D","explain_ar":"لما train loss ينزل وval loss يطلع، النموذج بدأ يحفظ التدريب (overfitting). وقتها نوقف التدريب أو نستخدم regularization.","q_ar":"الـ train loss ينزل والـ validation loss يطلع، وش يعني؟"},
+{"id":7,"day":1,"style":"own","topic":"Holdout split","q":"In a 60/20/20 holdout split (train/validation/test), which set is used to tune hyperparameters and select the model?","options":["The validation set","The training set","The test set","The full dataset before any split"],"answer":"A","explain_ar":"الـ training يحدّث الـ weights، والـ validation نضبط عليه hyperparameters ونختار النموذج، والـ test للفحص النهائي مرة وحدة بس.","q_ar":"أي مجموعة نستخدمها لضبط الـ hyperparameters واختيار النموذج؟"},
+{"id":8,"day":1,"style":"own","topic":"Data leakage","q":"You try 50 different hyperparameter settings and keep the one with the best score on the test set, then report that score as your final result. What is the problem?","options":["Data leakage: the test set influenced model selection, so the score is too optimistic.","No problem: the test set is meant to be reused for every experiment.","The training set is too large, which makes the final score pessimistic.","Underfitting: the test set is too small to evaluate 50 different models."],"answer":"A","explain_ar":"الـ test set لازم يُستخدم مرة وحدة في النهاية. إذا اخترت النموذج بناءً عليه فقد تسرّبت معلومة منه (data leakage) والنتيجة تطلع أحسن من الواقع.","q_ar":"جرّبت 50 إعداد واخترت الأفضل على الـ test set. وش الغلط؟"},
+{"id":9,"day":1,"style":"own","topic":"Ordered data","q":"A dataset is sorted by class: the first 800 rows are Class A and the last 200 rows are Class B. You take the last 20% as the test set WITHOUT shuffling. What will happen?","options":["The training set will contain both classes in equal numbers.","The test set contains only Class B, which the model never saw in training.","The model will see Class B twice, so its accuracy will be inflated.","The test set will be a perfect mix of both classes because shuffling happens automatically."],"answer":"B","explain_ar":"البيانات المرتبة تعطي split متحيز: التدريب كله Class A والاختبار كله Class B. الحل: shuffle قبل التقسيم.","q_ar":"البيانات مرتبة حسب الكلاس وقسمناها بدون shuffle، وش يصير؟"},
+{"id":10,"day":1,"style":"own","topic":"K-Fold","q":"You have 1,000 samples and use 5-Fold Cross-Validation. In each round, how many samples are used for training and for testing?","options":["200 for training, 800 for testing","500 for training, 500 for testing","1,000 for training, 200 for testing","800 for training, 200 for testing"],"answer":"D","explain_ar":"كل fold = 1000/5 = 200 عينة للاختبار، والباقي 4 folds = 800 للتدريب. وكل عينة تكون في الاختبار مرة وحدة بالضبط.","q_ar":"في 5-Fold CV مع 1000 عينة، كم عينة تدريب وكم عينة اختبار في كل جولة؟"},
+{"id":11,"day":1,"style":"own","topic":"Scaling","q":"A feature has min = 10 and max = 50. After Min-Max scaling to [0, 1], what is the scaled value of x = 30?","options":["0.5","0.6","0.75","0.3"],"answer":"A","explain_ar":"Min-Max: (x − min)/(max − min) = (30 − 10)/(50 − 10) = 20/40 = 0.5. الخطأ الشائع 30/50 = 0.6.","q_ar":"كم تصير قيمة x = 30 بعد Min-Max scaling إذا min = 10 و max = 50؟"},
+{"id":12,"day":1,"style":"own","topic":"Stratified split","q":"What is the main purpose of a stratified split?","options":["To make the test set larger than the training set for better evaluation.","To remove the minority class so that the classes become balanced.","To shuffle the rows so that the order of the data is completely random.","To keep the class proportions of the original data in both sets."],"answer":"D","explain_ar":"Stratified يحافظ على نسبة الكلاسات (مثلاً 95%/5%) في الـ train والـ test، فيضمن أن الكلاس النادر موجود في الاختبار.","q_ar":"وش الهدف الأساسي من الـ stratified split؟"},
+{"id":13,"day":1,"style":"own","topic":"Stratified split","q":"A dataset has 2,000 samples and 5% of them are positive. You do a stratified 80/20 split. How many positive samples are in the TEST set?","options":["10","100","20","80"],"answer":"C","explain_ar":"الـ test = 20% من 2000 = 400 عينة. نسبة الـ positive تبقى 5% فيصير 400 × 0.05 = 20. (الـ 100 هو كل الـ positives، والـ 80 هي في التدريب).","q_ar":"dataset فيه 2000 عينة و5% positive. بعد stratified split 80/20، كم positive في الاختبار؟"},
+{"id":14,"day":1,"style":"own","topic":"Imbalance + stratify","q":"A fraud dataset has only 1% fraud cases. A random 80/20 split gives a test set with no fraud cases at all. Which fix is most appropriate?","options":["Use accuracy instead of F1 so the missing fraud cases are ignored and the final result looks better.","Delete most normal transactions until the dataset is perfectly balanced.","Use a stratified split (or Stratified K-Fold) so the test set keeps the 1% fraud rate.","Shuffle the dataset again until the test set looks different."],"answer":"C","explain_ar":"الـ random split ممكن يترك الكلاس النادر خارج الاختبار. Stratified split (أو Stratified K-Fold) يضمن وجوده فنقدر نحسب recall و F1 صح.","q_ar":"الـ split العشوائي ما حط ولا حالة fraud في الاختبار، وش الحل؟"},
+{"id":15,"day":1,"style":"own","topic":"Accuracy on imbalanced data","q":"A dataset has 990 healthy and 10 sick patients. A lazy model always predicts 'healthy'. What are its accuracy and its recall for the sick class?","options":["Accuracy 99%, recall 99%","Accuracy 1%, recall 100%","Accuracy 99%, recall 0%","Accuracy 50%, recall 0%"],"answer":"C","explain_ar":"النموذج يصيب 990 من 1000 فالـ accuracy = 99%، لكنه ما لقى ولا مريض: TP = 0 فالـ recall = 0%. هذا هو Accuracy Paradox.","q_ar":"نموذج كسول يتوقع دايماً 'سليم'، كم الـ accuracy والـ recall للمرضى؟"},
+{"id":16,"day":1,"style":"own","topic":"Precision","q":"Confusion matrix: TP = 40, FP = 10, FN = 20, TN = 30. What is the precision?","options":["0.80","0.57","0.67","0.70"],"answer":"A","explain_ar":"Precision = TP/(TP+FP) = 40/50 = 0.80. الـ 0.67 هو recall (40/60)، والـ 0.70 هو accuracy (70/100).","q_ar":"من الـ confusion matrix المعطاة، كم الـ precision؟"},
+{"id":17,"day":1,"style":"own","topic":"Recall","q":"Confusion matrix: TP = 30, FP = 10, FN = 20, TN = 40. What is the recall?","options":["0.30","0.70","0.75","0.60"],"answer":"D","explain_ar":"Recall = TP/(TP+FN) = 30/50 = 0.60. الـ 0.75 هو precision (30/40)، والـ 0.70 هو accuracy.","q_ar":"من الـ confusion matrix المعطاة، كم الـ recall؟"},
+{"id":18,"day":1,"style":"own","topic":"F1-score","q":"A classifier has precision = 0.8 and recall = 0.5. What is its F1-score (rounded to 2 decimals)?","options":["0.50","0.62","0.40","0.65"],"answer":"B","explain_ar":"F1 = 2·P·R/(P+R) = 2×0.4/1.3 ≈ 0.62. الـ 0.65 هو المتوسط العادي، لكن F1 هو harmonic mean ويميل للقيمة الأقل.","q_ar":"precision = 0.8 و recall = 0.5، كم الـ F1؟"},
+{"id":19,"day":1,"style":"own","topic":"Encoding","q":"Which encoding is most suitable for the feature 'City' with values {Riyadh, Jeddah, Dammam}, which has no natural order?","options":["One-Hot Encoding","Min-Max scaling applied directly to the city names","Dropping the column, because text can never be used","Label Encoding as 0, 1, 2, because it keeps the cities in order"],"answer":"A","explain_ar":"المدن nominal (ما فيها ترتيب)، فنستخدم One-Hot. الـ Label Encoding للبيانات الـ ordinal مثل Low/High لأنه يعطي أرقام مرتبة.","q_ar":"أي ترميز (encoding) مناسب لعمود المدينة اللي ما له ترتيب؟"},
+{"id":20,"day":1,"style":"own","topic":"Precision vs recall","q":"In a spam filter, marking a real email (work, family) as spam is very costly. Which metric should you focus on?","options":["Recall","Precision","Accuracy on the training data","MSE"],"answer":"B","explain_ar":"الـ False Positive هنا مكلف (إيميل حقيقي يروح spam)، فنركز على Precision = TP/(TP+FP).","q_ar":"فلتر spam، ومشكلتنا إيميل حقيقي يتصنف spam. أي metric نركز عليه؟"},
+{"id":21,"day":1,"style":"own","topic":"Precision vs recall","q":"A model screens patients for a serious disease. Missing a sick patient is much worse than a false alarm. Which metric matters most?","options":["Training loss","Recall","Precision","MSE"],"answer":"B","explain_ar":"الـ False Negative خطير (مريض ما انكشف)، فنركز على Recall = TP/(TP+FN). الإنذار الكاذب أهون لأنه يتبعه فحص إضافي.","q_ar":"فحص مرض خطير، ويفوتنا مريض أسوأ من إنذار كاذب. أي metric الأهم؟"},
+{"id":22,"day":1,"style":"own","topic":"Baselines","q":"Your classifier gets F1 = 40%. How can you tell whether this score is good?","options":["Compare it with a dummy baseline, such as always predicting the majority class.","Compare it with the training accuracy of the same model.","Check whether the loss function is differentiable.","40% is always bad, because a good F1 must be above 90%."],"answer":"A","explain_ar":"ما نحكم على رقم لوحده. نقارنه بـ baseline بسيط: في التصنيف نتوقع الكلاس الأكثر، وفي الانحدار mean (لـ MSE) أو median (لـ MAE).","q_ar":"الـ F1 عندي 40%، كيف أعرف أنه جيد؟"},
+{"id":23,"day":1,"style":"own","topic":"MSE","q":"True values are y = [10, 20, 30, 40] and predictions are ŷ = [12, 18, 33, 37]. What is the MSE?","options":["26","2.55","2.5","6.5"],"answer":"D","explain_ar":"الأخطاء: 2, 2, 3, 3 والمربعات 4+4+9+9 = 26، ثم 26/4 = 6.5. الـ 2.5 هو MAE، والـ 2.55 هو RMSE.","q_ar":"احسب الـ MSE للقيم الحقيقية والمتوقعة المعطاة."},
+{"id":24,"day":1,"style":"own","topic":"Data leakage","q":"Which workflow avoids data leakage when applying StandardScaler?","options":["Fit a separate scaler on the test set so that both sets have mean 0.","Fit the scaler on the full dataset, then split it into train and test so both sets share the same statistics.","Scale the data after the model has been evaluated on the test set.","Split first, fit the scaler on the training set only, then transform both train and test."],"answer":"D","explain_ar":"لازم نحسب الـ mean والـ std من التدريب فقط (fit) ثم نطبقها (transform) على الاثنين. لو حسبناها على كل البيانات، معلومات من الاختبار تتسرب للتدريب.","q_ar":"كيف نطبق StandardScaler بدون data leakage؟"},
+{"id":25,"day":1,"style":"own","topic":"MAE vs MSE","q":"Your data contains a few extreme outliers. Which statement is TRUE?","options":["MAE squares each error, so it is more sensitive to outliers than MSE.","MSE punishes large errors heavily, so it is more sensitive to outliers than MAE.","MSE is robust to outliers because it averages all the errors.","None of the above"],"answer":"B","explain_ar":"MSE يربّع الخطأ (10² = 100) فيعاقب الأخطاء الكبيرة بقوة. الـ MAE يعامل الأخطاء بشكل خطي فهو أكثر مقاومة للـ outliers.","q_ar":"مع وجود outliers، أي metric أكثر حساسية لها: MAE أو MSE؟"},
+{"id":26,"day":1,"style":"own","topic":"Hyperparameters","q":"A learning rate that is far too high usually causes which behavior?","options":["Guaranteed convergence to the global minimum in a single step.","Very slow convergence, with the model stuck near the start.","Unstable training: the loss may oscillate or even diverge.","Automatic reduction of overfitting without any other change."],"answer":"C","explain_ar":"الـ learning rate hyperparameter. لو كبير جداً الخطوات تتجاوز الـ minimum والـ loss يتذبذب أو ينفجر. لو صغير جداً التدريب بطيء.","q_ar":"لو الـ learning rate كبير جداً، وش يصير للتدريب؟"},
+{"id":27,"day":1,"style":"own","topic":"Data leakage + EDA","q":"During EDA you find that the column 'TransactionID' perfectly predicts whether a transaction is fraud (the label is hidden inside it). What is this called and what should you do?","options":["Underfitting; add more layers to the model.","Data leakage; remove the column before training.","Sampling bias; collect data from only one class.","Class imbalance; apply stratified sampling to the column."],"answer":"B","explain_ar":"لو عمود يتنبأ بالـ target بشكل مثالي، فهو يحتوي الإجابة (leakage). النموذج بيطلع ممتاز في التجربة وفاشل في الواقع، فنحذف العمود.","q_ar":"عمود TransactionID يتنبأ بالـ fraud بشكل مثالي، وش المشكلة والحل؟"},
+{"id":28,"day":1,"style":"own","topic":"Curse of dimensionality","q":"You add many extra features to a small dataset but keep the same number of samples. What does the curse of dimensionality predict?","options":["The data becomes denser, so the model generalizes better.","The model automatically ignores the irrelevant features as soon as training starts, without any help.","Training error will always increase as more features are added.","The data becomes sparse, and the model may find fake patterns (overfit)."],"answer":"D","explain_ar":"مع زيادة الأبعاد تكبر المساحة أسي والعينات القليلة تتفرق (sparse)، فالنموذج يلقى أنماط وهمية. الحل: feature selection أو بيانات أكثر.","q_ar":"نزيد الـ features والعينات ثابتة، وش يتوقع الـ curse of dimensionality؟"},
+{"id":29,"day":2,"style":"own","topic":"Loss functions","q":"Why is MSE a poor loss for classification compared with cross-entropy?","options":["MSE ignores confidence; we need to punish confident mistakes.","MSE gives a huge penalty only when the model is slightly wrong.","MSE only works with two input features, never with more inputs.","MSE is not differentiable, so gradient descent cannot use it at all."],"answer":"A","explain_ar":"في التصنيف يهمنا الـ confidence وليس المسافة. الـ log loss ينفجر لما يكون النموذج واثق وغلطان (مثلاً −log(0.01) ≈ 4.6).","q_ar":"ليش ما نستخدم MSE للتصنيف؟"},
+{"id":30,"day":2,"style":"own","topic":"BCE","q":"For a true label y = 1 and predicted probability ŷ = 0.8, what is the binary cross-entropy loss (natural log)?","options":["≈ 0.80","≈ 1.61","≈ 0.22","≈ 0.69"],"answer":"C","explain_ar":"لما y = 1 الـ loss = −ln(ŷ) = −ln(0.8) ≈ 0.223. الـ 1.61 هو −ln(0.2) وهو لـ y = 0، والـ 0.69 هو −ln(0.5).","q_ar":"احسب الـ BCE لما y = 1 و ŷ = 0.8."},
+{"id":31,"day":2,"style":"own","topic":"BCE","q":"True labels are y = [1, 0] and predicted probabilities are ŷ = [0.9, 0.2]. What is the mean binary cross-entropy (natural log)?","options":["≈ 0.50","≈ 0.03","≈ 0.33","≈ 0.16"],"answer":"D","explain_ar":"العينة الأولى: −ln(0.9) = 0.105. الثانية: −ln(1 − 0.2) = −ln(0.8) = 0.223. المتوسط = 0.164. الـ 0.33 هو المجموع بدون قسمة.","q_ar":"احسب متوسط الـ BCE للعينتين."},
+{"id":32,"day":2,"style":"own","topic":"Cross-entropy","q":"In a 3-class problem, the true class gets a predicted probability of 0.25. What is the cross-entropy loss for this sample (natural log)?","options":["≈ 0.25","≈ 0.75","≈ 0.69","≈ 1.39"],"answer":"D","explain_ar":"Categorical cross-entropy يهتم باحتمال الكلاس الصحيح فقط: −ln(0.25) ≈ 1.386.","q_ar":"الكلاس الصحيح أخذ احتمال 0.25، كم الـ cross-entropy؟"},
+{"id":33,"day":2,"style":"own","topic":"MSE vs MAE","q":"Why is MAE less convenient than MSE for plain gradient descent?","options":["MAE grows faster than MSE for very small errors near zero, so its gradient explodes.","|e| has a sharp, non-differentiable point at 0, while MSE is smooth.","MAE can only be used with classification problems.","MAE squares the errors and so gives huge gradients."],"answer":"B","explain_ar":"MAE عنده زاوية حادة عند 0 (non-differentiable) أما MSE فسلس. لكن MAE أقوى ضد الـ outliers.","q_ar":"ليش MAE أصعب في التحسين من MSE؟"},
+{"id":34,"day":2,"style":"own","topic":"Linear regression","q":"In linear regression ŷ = Xw, what is the 'bias trick'?","options":["Add random noise to the labels to reduce overfitting.","Remove the intercept so the line always passes through the origin.","Add a dummy feature x₀ = 1 to absorb the intercept.","Multiply every feature by the learning rate before training."],"answer":"C","explain_ar":"نضيف عمود كله 1 فيصير الـ bias جزء من w ونكتب ŷ = Xw بضربة مصفوفة وحدة.","q_ar":"وش هي حيلة الـ bias في الانحدار الخطي؟"},
+{"id":35,"day":2,"style":"own","topic":"Normal equation","q":"Which formula is the Normal Equation for linear regression?","options":["w = (XᵀX + λI)⁻¹ Xᵀ y","w = (X Xᵀ)⁻¹ X y","w = Xᵀ (X y)⁻¹","w = (XᵀX)⁻¹ Xᵀ y"],"answer":"D","explain_ar":"من ∇J = 0 نحصل على XᵀXw = Xᵀy ثم w = (XᵀX)⁻¹Xᵀy. الخيار الأخير هو معادلة Ridge.","q_ar":"أي صيغة هي الـ Normal Equation؟"},
+{"id":36,"day":2,"style":"own","topic":"Convexity","q":"The MSE loss of linear regression is convex. What does this guarantee?","options":["Gradient descent will converge in a single step.","The loss will reach exactly zero for every dataset.","Any minimum found is the global minimum; there are no bad local minima.","The model can never overfit the training data, no matter how many features it has."],"answer":"C","explain_ar":"Convex يعني شكل الوعاء، فأي minimum هو الـ global minimum. لكنه ما يمنع overfitting ولا يعطي loss = 0.","q_ar":"وش تضمن لنا خاصية convex في MSE؟"},
+{"id":37,"day":2,"style":"own","topic":"Normal equation","q":"What is a disadvantage of the Normal Equation compared with gradient descent?","options":["It only finds a local minimum, never the global one.","Inverting XᵀX is slow (about O(d³)) and fails if the matrix is singular.","It cannot be used for linear regression with MSE.","It needs a learning rate that must be tuned carefully."],"answer":"B","explain_ar":"عكس المصفوفة بطيء مع الـ features الكثيرة، ولا يشتغل إذا XᵀX singular. الـ gradient descent أفضل مع البيانات الكبيرة.","q_ar":"وش عيب الـ Normal Equation مقارنة بالـ gradient descent؟"},
+{"id":38,"day":2,"style":"own","topic":"Ridge / Lasso","q":"Which statement about Ridge (L2) regression is TRUE?","options":["It has no closed-form solution and needs iterative algorithms.","It sets many weights to exactly zero, which performs feature selection because of its sharp penalty corners.","It shrinks weights smoothly toward 0 but usually does not make them exactly 0.","It adds the sum of the absolute weights |w| to the loss."],"answer":"C","explain_ar":"Ridge يضيف λΣw² فيصغّر الأوزان تدريجياً (weight decay) بدون أن يصفّرها غالباً، ولها closed form. اللي يصفّر ويختار الـ features هو Lasso.","q_ar":"أي عبارة صح عن Ridge؟"},
+{"id":39,"day":2,"style":"own","topic":"Ridge / Lasso","q":"Which regularization method tends to produce sparse models, with many weights exactly 0?","options":["The plain normal equation without any penalty","Lasso (L1)","Ridge (L2)","Gradient boosting"],"answer":"B","explain_ar":"Lasso يعاقب Σ|w| وزواياه الحادة تدفع الأوزان لتكون صفر تماماً، فيعمل كـ feature selection.","q_ar":"أي regularization يعطي أوزان صفر كثيرة؟"},
+{"id":40,"day":2,"style":"own","topic":"Regularization","q":"In J = MSE + λ·R(w), what happens when λ is made very large?","options":["Weights shrink toward 0; the model becomes too simple and may underfit.","The penalty disappears and we get standard linear regression.","Weights grow larger and the model overfits more.","The training MSE becomes exactly zero."],"answer":"A","explain_ar":"λ كبير = عقوبة كبيرة = أوزان صغيرة جداً = نموذج بسيط (underfitting). λ = 0 يرجع الانحدار العادي.","q_ar":"لو كبّرنا λ كثير، وش يصير للنموذج؟"},
+{"id":41,"day":2,"style":"own","topic":"Regularization","q":"A model has MSE = 3 and weights w = [4, 3]. Using Ridge with λ = 0.1, what is the total loss J = MSE + λ·Σw²?","options":["5.5","2.5","28","3.7"],"answer":"A","explain_ar":"Σw² = 16 + 9 = 25، والعقوبة = 0.1 × 25 = 2.5، فالمجموع = 3 + 2.5 = 5.5. الـ 3.7 لو استخدمنا L1 (0.1 × 7).","q_ar":"احسب الـ loss الكلي لنموذج Ridge بالقيم المعطاة."},
+{"id":42,"day":2,"style":"own","topic":"Ridge","q":"Why does adding λI make the Ridge solution w = (XᵀX + λI)⁻¹Xᵀy more stable?","options":["It makes the matrix smaller so inversion becomes O(d).","It removes the need for any training data.","It ensures the matrix is always invertible.","It turns the loss into a non-convex function."],"answer":"C","explain_ar":"إضافة λI تضمن أن المصفوفة قابلة للعكس (invertible) حتى لو XᵀX كانت singular.","q_ar":"وش فائدة إضافة λI في معادلة Ridge؟"},
+{"id":43,"day":2,"style":"own","topic":"Sigmoid","q":"What is the sigmoid σ(z) = 1/(1 + e⁻ᶻ) for z = 2 (rounded to 2 decimals)?","options":["0.73","0.88","0.50","0.12"],"answer":"B","explain_ar":"σ(2) = 1/(1 + e⁻²) = 1/(1 + 0.135) ≈ 0.88. الـ 0.50 هو σ(0)، والـ 0.73 هو σ(1)، والـ 0.12 هو σ(−2).","q_ar":"كم قيمة sigmoid عند z = 2؟"},
+{"id":44,"day":2,"style":"own","topic":"Sigmoid","q":"Which statement about the sigmoid function is TRUE?","options":["It squashes any real number into (0, 1) and gives σ(0) = 0.5.","It outputs values between −1 and 1 and gives σ(0) = 0.","It is not differentiable at z = 0, like the absolute value.","It outputs probabilities that always sum to 1 over all classes."],"answer":"A","explain_ar":"الـ sigmoid يحوّل أي رقم إلى (0,1) وσ(0) = 0.5 وهو differentiable. أما اللي مجموعه 1 فهو softmax، واللي بين −1 و1 هو tanh.","q_ar":"أي عبارة صح عن الـ sigmoid؟"},
+{"id":45,"day":2,"style":"own","topic":"Logistic regression","q":"For logistic regression with BCE, the gradient simplifies to ∇J = (1/N) Xᵀ(ŷ − y). What does this show?","options":["Same form as linear regression; only ŷ is computed differently.","It shows logistic regression has no gradient and needs a closed form.","It shows the sigmoid derivative must be computed separately at every step.","It shows that the gradient depends only on the labels y."],"answer":"A","explain_ar":"مشتقة الـ sigmoid تتبسط مع مقام الـ log loss فتبقى الصيغة نفس الانحدار الخطي. الفرق فقط كيف نحسب ŷ.","q_ar":"وش تدل عليه صيغة الـ gradient في logistic regression؟"},
+{"id":46,"day":2,"style":"own","topic":"Softmax","q":"Logits z = [2.0, 1.0, 0.1] go through softmax. What is the probability of the class with logit 1.0 (rounded)?","options":["0.66","0.10","0.24","0.33"],"answer":"C","explain_ar":"e² = 7.39، e¹ = 2.72، e^0.1 = 1.11، المجموع 11.21. فالـ logit 1.0 يعطي 2.72/11.21 ≈ 0.24. الـ 0.66 للأكبر والـ 0.10 للأصغر.","q_ar":"كم احتمال الكلاس اللي logit-ه 1.0 بعد softmax؟"},
+{"id":47,"day":2,"style":"own","topic":"k-NN","q":"Which statement about k-NN is TRUE?","options":["Prediction is O(1) because it only looks at one stored value.","It is a lazy learner: it stores the data and does the work at prediction time.","It learns a global formula wᵀx during a long training phase and then discards the training data.","It does not need feature scaling because distances are unitless."],"answer":"B","explain_ar":"k-NN ما فيه تدريب فعلي (lazy)، يحفظ البيانات وعند التوقع يمسحها كلها (O(N)). ويحتاج scaling لأن المسافة تتأثر بحجم الـ features.","q_ar":"أي عبارة صح عن k-NN؟"},
+{"id":48,"day":2,"style":"own","topic":"k-NN distance","q":"What is the Manhattan (L1) distance between the points (1, 2) and (4, 6)?","options":["12","7","5","25"],"answer":"B","explain_ar":"Manhattan = |1−4| + |2−6| = 3 + 4 = 7. الـ 5 هو المسافة Euclidean (√(9+16)).","q_ar":"كم مسافة Manhattan بين النقطتين؟"},
+{"id":49,"day":2,"style":"own","topic":"k-NN","q":"In k-NN regression with k = 3, the three nearest neighbors have prices 200, 240 and 280. What is the prediction?","options":["280","240","720","200"],"answer":"B","explain_ar":"في الانحدار نأخذ متوسط الجيران: (200 + 240 + 280)/3 = 240. في التصنيف نأخذ الأغلبية (majority vote).","q_ar":"k = 3 والجيران أسعارهم 200 و240 و280، كم التوقع؟"},
+{"id":50,"day":2,"style":"own","topic":"SVM","q":"What do support vectors represent in an SVM?","options":["All training points, since every point has equal influence.","The points that are misclassified by the hyperplane only.","The centers of each class computed as the mean of its points.","The training points closest to the boundary, which define the margin."],"answer":"D","explain_ar":"الـ support vectors هي أقرب النقاط للحد الفاصل، وهي اللي تحدد الـ margin. باقي النقاط البعيدة ما تأثر على الحد.","q_ar":"وش هي الـ support vectors في SVM؟"},
+{"id":51,"day":2,"style":"own","topic":"SVM","q":"In a soft-margin SVM, what is the effect of a very large C?","options":["Strict penalty on violations: narrow margin and higher risk of overfitting.","Many violations are allowed: wide margin and higher risk of underfitting.","The model becomes unable to use support vectors.","The kernel is switched automatically from RBF to linear."],"answer":"A","explain_ar":"C كبير = عقوبة قوية على الأخطاء = margin ضيق وخطر overfitting. C صغير = margin أوسع وتعميم أفضل.","q_ar":"وش يسوي C الكبير في SVM؟"},
+{"id":52,"day":2,"style":"own","topic":"SVM kernels","q":"What is the kernel trick?","options":["Replacing the loss function with a differentiable approximation.","Reducing the number of features so that the data becomes linear by deleting the weakest columns.","Computing high-dimensional similarity without building ϕ(x) explicitly.","Randomly dropping neurons during training to avoid overfitting."],"answer":"C","explain_ar":"الـ kernel يحسب K(xᵢ,xⱼ) = ϕ(xᵢ)ᵀϕ(xⱼ) مباشرة بدون ما نبني ϕ(x) الغالي حسابياً، فنحصل على حدود غير خطية.","q_ar":"وش هي الـ kernel trick؟"},
+{"id":53,"day":2,"style":"own","topic":"SVM kernels","q":"You do not know the structure of your data and want a sensible default SVM kernel. What is the rule of thumb?","options":["Polynomial kernel with a very high degree","No kernel at all, since SVM cannot handle non-linear data","RBF kernel, which measures local similarity between nearby points","Linear kernel, because all real data is linearly separable"],"answer":"C","explain_ar":"القاعدة: ابدأ بـ RBF إذا ما تعرف شكل البيانات. الـ linear للمشاكل الخطية فقط.","q_ar":"أي kernel نبدأ فيه إذا ما نعرف بنية البيانات؟"},
+{"id":54,"day":2,"style":"own","topic":"Decision trees","q":"A node contains 8 samples of class A and 2 samples of class B. What is its Gini impurity?","options":["0.32","0.68","0.20","0.50"],"answer":"A","explain_ar":"Gini = 1 − Σpᵢ² = 1 − (0.8² + 0.2²) = 1 − 0.68 = 0.32. الـ 0.5 هو أقصى فوضى (50/50).","q_ar":"كم Gini impurity لعقدة فيها 8 من A و2 من B؟"},
+{"id":55,"day":2,"style":"own","topic":"Decision trees","q":"Which statement about decision trees is TRUE?","options":["They are very stable: small changes in data rarely change the tree.","Greedy search that maximizes impurity reduction, not gradient descent.","They require feature scaling, because splits depend on distances.","They are trained by gradient descent on a smooth loss surface of the training data."],"answer":"B","explain_ar":"الشجرة non-differentiable فتستخدم greedy search على كل split وتختار أعلى information gain. ما تحتاج scaling، وهي high variance.","q_ar":"أي عبارة صح عن الـ decision trees؟"},
+{"id":56,"day":2,"style":"own","topic":"Random Forest","q":"Why does a Random Forest usually generalize better than a single deep decision tree?","options":["It makes each tree deeper so that it memorizes more.","Each tree is trained on the errors of the previous tree, so the trees are highly correlated.","It uses gradient descent to update the weights of each tree.","Averaging many uncorrelated trees (bagging) reduces variance."],"answer":"D","explain_ar":"Random Forest يدرّب أشجار كثيرة على عينات عشوائية ويأخذ التصويت/المتوسط (bagging) فيقل الـ variance. تصحيح أخطاء الشجرة السابقة هذا boosting.","q_ar":"ليش Random Forest أفضل من شجرة وحدة عميقة؟"},
+{"id":57,"day":2,"style":"own","topic":"Gradient boosting","q":"In Gradient Boosting with squared-error loss, what does each new tree learn to predict?","options":["The average of all previous trees' predictions.","The residuals of the current model (the negative gradient).","The original labels y, independently of earlier trees.","A random subset of the features chosen with bagging so that the trees stay uncorrelated with each other."],"answer":"B","explain_ar":"في boosting نبني الأشجار بالتسلسل وكل شجرة تتعلم residual = y − ŷ، وهو بالضبط الـ negative gradient للـ squared loss.","q_ar":"وش تتعلم كل شجرة جديدة في gradient boosting؟"},
+{"id":58,"day":2,"style":"own","topic":"No Free Lunch","q":"What does the No Free Lunch theorem imply?","options":["Simple models always beat complex models on small datasets, so deep learning is rarely needed.","Deep learning beats all other models given enough compute.","Gradient boosting is always the best choice for tabular data.","No single model is best for every problem, so we should try several models."],"answer":"D","explain_ar":"النظرية تقول لا يوجد نموذج أفضل لكل المسائل، فلازم نضع افتراضات عن بياناتنا ونجرّب عدة نماذج.","q_ar":"وش معنى نظرية No Free Lunch؟"},
+{"id":59,"day":3,"style":"own","topic":"Neuron","q":"What does a single artificial neuron compute?","options":["A decision by majority vote of its k nearest neighbors.","A linear combination z = wᵀx + b, followed by a non-linear activation a = σ(z).","The gradient of the loss with respect to its inputs.","Only the activation σ(x), without any weights or bias."],"answer":"B","explain_ar":"الـ neuron يسوي خطوتين: linear combination (مثل linear regression) ثم activation غير خطي.","q_ar":"وش يحسب الـ neuron الواحد؟"},
+{"id":60,"day":3,"style":"own","topic":"Activations","q":"Why do we need non-linear activation functions in a neural network?","options":["They make the network train faster by removing the need for a loss.","They reduce the number of parameters in each layer.","Stacked linear layers would collapse into one linear model.","None of the above"],"answer":"C","explain_ar":"Linear + Linear = Linear. بدون activation مهما زدنا الطبقات يصير النموذج انحدار خطي واحد. الـ activation يعطي الانحناء (non-linearity).","q_ar":"ليش نحتاج activation function غير خطية؟"},
+{"id":61,"day":3,"style":"own","topic":"Activations","q":"Which pair of activation functions has the correct output range?","options":["Sigmoid: (−1, 1); Tanh: (0, 1)","Sigmoid: (0, 1); Tanh: (−1, 1)","Tanh: (0, ∞); ReLU: (0, 1)","ReLU: (−1, 1); Sigmoid: (0, ∞)"],"answer":"B","explain_ar":"Sigmoid بين 0 و1، وTanh بين −1 و1 ومتمركز حول الصفر، وReLU = max(0, z) يعني من 0 إلى ما لا نهاية.","q_ar":"أي زوج فيه مدى الإخراج الصحيح للـ activations؟"},
+{"id":62,"day":3,"style":"own","topic":"Universal approximation","q":"What does the Universal Approximation Theorem say?","options":["Any neural network will always reach zero training error in one epoch regardless of the data and learning rate.","A network with enough neurons can approximate any continuous function to arbitrary accuracy.","A single neuron can fit any pattern if the learning rate is small.","Deeper networks are mathematically proven to never overfit."],"answer":"B","explain_ar":"النظرية تقول: بشبكة فيها neurons كافية نقدر نقرّب أي دالة مستمرة. لا تضمن سهولة التدريب ولا تمنع الـ overfitting.","q_ar":"وش تقول نظرية Universal Approximation؟"},
+{"id":63,"day":3,"style":"own","topic":"Network shapes","q":"You build a neural network for a 3-class tabular problem with 10 input features. How many neurons should the input and output layers have?","options":["Input: 10, Output: 3","Input: 3, Output: 10","Input: 10, Output: 1","Input: 1, Output: 3"],"answer":"A","explain_ar":"عدد neurons الإدخال = عدد الـ features (10)، وعدد neurons الإخراج في multiclass = عدد الكلاسات (3). الـ hidden layers اختيارك (hyperparameter).","q_ar":"كم neuron في طبقة الإدخال والإخراج لمشكلة 10 features و3 كلاسات؟"},
+{"id":64,"day":3,"style":"own","topic":"Parameter count","q":"A dense layer nn.Linear(784, 128) is created. How many trainable parameters does it have (weights + biases)?","options":["200,960","912","100,352","100,480"],"answer":"D","explain_ar":"الأوزان = 784 × 128 = 100,352 والـ biases = 128، فالمجموع 100,480. الـ 100,352 بدون الـ bias.","q_ar":"كم عدد parameters في طبقة Linear(784, 128)؟"},
+{"id":65,"day":3,"style":"own","topic":"Parameter count","q":"A network has layers 4 → 3 → 1 (two dense layers, with biases). What is the total number of trainable parameters?","options":["15","8","12","19"],"answer":"D","explain_ar":"الطبقة الأولى: 4×3 + 3 = 15، والثانية: 3×1 + 1 = 4، المجموع 19. الـ 15 هو الطبقة الأولى فقط، والـ 12 هو الأوزان الأولى بدون bias.","q_ar":"كم parameter في شبكة 4 → 3 → 1؟"},
+{"id":66,"day":3,"style":"own","topic":"Training loop","q":"Which sequence correctly describes one training step?","options":["Backward pass, forward pass, compute loss, then update the parameters.","Forward pass, compute loss, backward pass (gradients), then update the parameters.","Compute loss, update the parameters, forward pass, then backward pass.","Update the parameters, forward pass, backward pass, then compute loss."],"answer":"B","explain_ar":"الـ forward يحسب التوقع، ثم الـ loss، ثم الـ backward (backpropagation) يحسب gradients، ثم الـ optimizer يحدّث الأوزان.","q_ar":"ما الترتيب الصحيح لخطوة تدريب واحدة؟"},
+{"id":67,"day":3,"style":"own","topic":"Backpropagation","q":"For one neuron z = wx + b, a = σ(z), J = ½(a − y)², with w = 0, b = 0, x = 1 and y = 1, what is ∂J/∂w?","options":["−0.25","−0.125","−0.5","0.125"],"answer":"B","explain_ar":"z = 0 فـ a = 0.5. الـ chain rule: (a − y)·a(1 − a)·x = (−0.5)(0.25)(1) = −0.125.","q_ar":"احسب ∂J/∂w بقاعدة السلسلة (chain rule) بالقيم المعطاة."},
+{"id":68,"day":3,"style":"own","topic":"Epoch / batch / step","q":"A dataset has 1,000 samples and the batch size is 32. How many training steps (iterations) are in ONE epoch?","options":["32,000","31","1,000","32"],"answer":"D","explain_ar":"1000/32 = 31.25 ونقرّب للأعلى لأن آخر batch أصغر، فيصير 32 خطوة. الـ epoch = مرور كامل على البيانات.","q_ar":"كم خطوة في epoch وحدة: 1000 عينة وbatch size = 32؟"},
+{"id":69,"day":3,"style":"own","topic":"Epoch / batch / step","q":"With 1,000 samples, batch size 100 and 10 epochs, how many parameter updates happen in total?","options":["100","10,000","1,000","10"],"answer":"A","explain_ar":"الـ epoch الواحد = 1000/100 = 10 خطوات، و10 epochs = 100 تحديث. كل batch = تحديث واحد.","q_ar":"كم تحديث للأوزان في 10 epochs مع 1000 عينة وbatch = 100؟"},
+{"id":70,"day":3,"style":"own","topic":"GD variants","q":"Which statement about Batch GD, Mini-Batch GD and SGD is TRUE?","options":["Mini-batch GD uses exactly 2 samples per update.","Batch GD uses 1 sample per update, and SGD uses all samples.","All three use the whole dataset but with different learning rates, and none of them shuffles the data between epochs.","Batch GD uses all samples per update, SGD uses 1 sample, and mini-batch uses a small group."],"answer":"D","explain_ar":"Batch = كل البيانات (ثابت لكن ثقيل)، SGD = عينة واحدة (سريع لكن noisy)، Mini-batch = مجموعة صغيرة (توازن).","q_ar":"أي عبارة صح عن Batch وMini-batch وSGD؟"},
+{"id":71,"day":3,"style":"own","topic":"GD variants","q":"Why is mini-batch gradient descent the default choice in practice?","options":["It always gives exactly the same updates as batch GD.","It needs no learning rate because the batches are small.","It balances stable updates with speed and is efficient on GPUs.","It avoids shuffling and uses the data in a fixed order."],"answer":"C","explain_ar":"Mini-batch يجمع استقرار الـ batch وسرعة الـ SGD ويستفيد من التوازي في الـ GPU.","q_ar":"ليش mini-batch هو الافتراضي؟"},
+{"id":72,"day":3,"style":"own","topic":"Shuffling","q":"Why do we shuffle the training data at the start of each epoch?","options":["So the number of steps per epoch decreases.","So batches are a better mix, giving more stable learning and better generalization.","So the model can see the test samples before the evaluation and learn their labels in advance.","So the loss function becomes non-differentiable."],"answer":"B","explain_ar":"بدون shuffle تتكرر نفس الـ batches ونفس الأنماط والـ gradients تصير متحيزة. الـ shuffle يخلط البيانات كل epoch.","q_ar":"ليش نخلط (shuffle) البيانات كل epoch؟"},
+{"id":73,"day":3,"style":"own","topic":"Momentum","q":"What problem does Momentum help with in gradient descent?","options":["It reduces oscillations in steep ravines by accumulating a velocity of past gradients.","It gives each parameter its own learning rate based on squared gradients, and decays it over time.","It applies weight decay directly to the parameters.","It forces the model to use only one sample per update."],"answer":"A","explain_ar":"الـ Momentum مثل كرة ثقيلة تتدحرج: يحتفظ بمتوسط الـ gradients السابقة فتلغي الاهتزازات وتتسارع في الاتجاه الثابت.","q_ar":"وش مشكلة الـ gradient descent اللي يحلها الـ Momentum؟"},
+{"id":74,"day":3,"style":"own","topic":"Momentum","q":"Using v_t = β·v_(t−1) + (1 − β)·g with β = 0.9, v_(t−1) = 0 and g = 10, what is v_t?","options":["9.0","0.9","1.0","10.0"],"answer":"C","explain_ar":"v = 0.9 × 0 + 0.1 × 10 = 1.0. لأن الـ gradient الجديد ياخذ وزن (1 − β) = 0.1 فقط.","q_ar":"احسب v_t في معادلة الـ Momentum بالقيم المعطاة."},
+{"id":75,"day":3,"style":"own","topic":"AdaGrad","q":"What is the main weakness of AdaGrad?","options":["It keeps accumulating squared gradients, so the learning rate can shrink toward zero.","It needs the full dataset to compute each update.","It uses one global learning rate for all the parameters.","It ignores gradients completely and uses a fixed step for every parameter and every iteration."],"answer":"A","explain_ar":"AdaGrad يجمع مربعات كل الـ gradients السابقة (Gₜ) فيكبر المقام ويصغر الـ learning rate حتى يوقف التعلم تقريباً.","q_ar":"وش عيب AdaGrad الرئيسي؟"},
+{"id":76,"day":3,"style":"own","topic":"RMSProp","q":"How does RMSProp fix the problem of AdaGrad?","options":["It adds bias correction so that the first steps are bigger.","It removes squared gradients and uses only the sign of the gradient to make each step equal in size.","It uses an exponential moving average of squared gradients, so old gradients fade away.","It decouples the weight decay from the gradient update."],"answer":"C","explain_ar":"RMSProp يستخدم moving average أسي فينسى الـ gradients القديمة، فالـ learning rate ما يختفي.","q_ar":"كيف يصلح RMSProp مشكلة AdaGrad؟"},
+{"id":77,"day":3,"style":"own","topic":"Adam","q":"Which description of Adam is correct?","options":["Momentum + RMSProp-style adaptive learning rates + bias correction.","Momentum without any per-parameter learning rates.","AdaGrad + decoupled weight decay, without any momentum and with a fixed global learning rate.","Plain SGD with a learning rate schedule only."],"answer":"A","explain_ar":"Adam = momentum (mₜ) + adaptive learning rate (vₜ) + bias correction للخطوات الأولى. أما decoupled weight decay فهو AdamW.","q_ar":"وش هو Adam باختصار؟"},
+{"id":78,"day":3,"style":"own","topic":"AdamW","q":"What is the difference between AdamW and Adam?","options":["AdamW removes the momentum term from Adam.","AdamW adds the weight decay to the gradient before adaptive scaling.","AdamW uses the entire dataset for each update.","Weight decay is applied directly to θ, not via the gradient."],"answer":"D","explain_ar":"في Adam الـ weight decay يدخل في الـ gradient ثم يتأثر بالـ scaling، فيصير غير منتظم. AdamW يطبقه مباشرة على θ فتعميم أفضل.","q_ar":"وش الفرق بين AdamW وAdam؟"},
+{"id":79,"day":3,"style":"own","topic":"PyTorch training loop","q":"Inside a PyTorch training loop (after the forward pass and the loss), which order is correct for each batch?","options":["optimizer.zero_grad() → loss.backward() → optimizer.step()","optimizer.zero_grad() → optimizer.step() → loss.backward()","optimizer.step() → loss.backward() → optimizer.zero_grad()","loss.backward() → optimizer.zero_grad() → optimizer.step()"],"answer":"A","explain_ar":"نصفّر الـ gradients القديمة، ثم backward يحسب الجديدة، ثم step يحدّث الأوزان. لو صفّرنا بعد backward نمسح الـ gradients قبل استخدامها.","q_ar":"ما الترتيب الصحيح لـ zero_grad و backward و step؟"},
+{"id":80,"day":3,"style":"own","topic":"PyTorch eval","q":"Before validating a model in PyTorch, which practice is correct?","options":["Call model.eval() and wrap the loop in torch.no_grad().","Call model.train() and keep the gradients enabled to save memory.","Call optimizer.step() on every validation batch.","Shuffle the labels so that the test is unbiased."],"answer":"A","explain_ar":"في التقييم نستخدم model.eval() (يغيّر سلوك بعض الطبقات) و torch.no_grad() (يوقف حساب gradients) ولا نحدّث الأوزان.","q_ar":"وش الصحيح قبل تقييم النموذج في PyTorch؟"},
+{"id":81,"day":3,"style":"own","topic":"PyTorch losses","q":"Which PyTorch loss matches the task, as taught in the lab?","options":["Multiclass classification with raw logits → nn.MSELoss() after applying softmax manually","Regression → nn.CrossEntropyLoss()","Binary classification with sigmoid → nn.MSELoss()","Multiclass classification with raw logits → nn.CrossEntropyLoss()"],"answer":"D","explain_ar":"Regression ← MSELoss، Binary ← BCELoss (يتوقع احتمالات بعد sigmoid)، Multiclass ← CrossEntropyLoss (يتوقع logits خام بدون softmax).","q_ar":"أي loss في PyTorch يناسب أي مهمة؟"},
+{"id":82,"day":3,"style":"own","topic":"PyTorch tensors","q":"A batch of 32 RGB images of size 224×224 is stored as a PyTorch tensor. What is its shape?","options":["(32, 224, 224, 3)","(3, 32, 224, 224)","(224, 224, 3, 32)","(32, 3, 224, 224)"],"answer":"D","explain_ar":"الصور في PyTorch بالشكل (batch, channels, height, width) يعني (N, C, H, W) = (32, 3, 224, 224).","q_ar":"وش شكل tensor لـ 32 صورة RGB حجمها 224×224؟"},
+{"id":83,"day":3,"style":"own","topic":"PyTorch tensors","q":"Tensor A has shape (2, 3) and tensor B has shape (3, 4). What is the shape of A @ B?","options":["(3, 3)","(2, 3)","(2, 4)","(3, 4)"],"answer":"C","explain_ar":"في ضرب المصفوفات (m×n)@(n×p) = (m×p). البُعد الداخلي (3) يختفي، فتبقى (2, 4).","q_ar":"وش شكل ناتج A @ B؟"},
+{"id":84,"day":4,"style":"own","topic":"Unsupervised learning","q":"What is the main difference between supervised and unsupervised learning?","options":["Unsupervised learning can only be used for regression tasks.","Supervised learning never uses a loss function.","Unsupervised learning needs more labels than supervised learning.","Unsupervised learning uses only the inputs x, with no labels y."],"answer":"D","explain_ar":"في unsupervised ما عندنا labels، فقط x، والهدف اكتشاف أنماط وبنية مخفية.","q_ar":"وش الفرق بين supervised و unsupervised؟"},
+{"id":85,"day":4,"style":"own","topic":"Unsupervised tasks","q":"Which of these is an unsupervised learning task?","options":["Classifying emails as spam using labeled examples","Predicting house prices from past labeled sales","Grouping customers into segments without any labels","Predicting a student's grade from past grades"],"answer":"C","explain_ar":"تقسيم العملاء (clustering) بدون labels هو unsupervised. الباقي كلها لها target معروف (supervised).","q_ar":"أي مهمة من هذي unsupervised؟"},
+{"id":86,"day":4,"style":"own","topic":"K-Means","q":"Which is the correct order of the K-Means algorithm?","options":["Update centers, initialize centers, assign points, then stop immediately.","Assign points to labels, compute loss on the test set, update weights, repeat until the loss reaches zero.","Initialize centers, assign points to the nearest center, update centers to the mean, repeat.","Compute eigenvectors, project the data, pick the top components, repeat."],"answer":"C","explain_ar":"K-Means: نحط K مراكز عشوائية، نعيّن كل نقطة لأقرب مركز، نحرّك كل مركز لمتوسط نقاطه، ونكرر حتى الاستقرار.","q_ar":"وش ترتيب خطوات K-Means؟"},
+{"id":87,"day":4,"style":"own","topic":"K-Means","q":"Cluster points are (1, 2), (3, 4) and (5, 6). Where does K-Means move the center in the update step?","options":["(1, 2)","(3, 4)","(5, 6)","(9, 12)"],"answer":"B","explain_ar":"الـ update step يحط المركز على متوسط النقاط: x = (1+3+5)/3 = 3 و y = (2+4+6)/3 = 4.","q_ar":"وين ينتقل مركز الـ cluster في خطوة التحديث؟"},
+{"id":88,"day":4,"style":"own","topic":"K-Means","q":"In K-Means, a point is at x = 3 and two centers are at μ₁ = 1 and μ₂ = 8. To which cluster is the point assigned?","options":["Cluster 1, because |3 − 1| = 2 is smaller than |3 − 8| = 5","It stays unassigned until the centers move","Cluster 2, because 8 − 3 = 5 is the shortest distance","Cluster 2, because 8 is larger than 1, so it has the larger influence on the point"],"answer":"A","explain_ar":"الـ assignment step يختار أقرب مركز: المسافة للأول 2 وللثاني 5، فالنقطة تروح لـ Cluster 1.","q_ar":"لأي cluster تروح النقطة x = 3 مع المراكز 1 و8؟"},
+{"id":89,"day":4,"style":"own","topic":"Elbow method","q":"What does the elbow method plot to help choose K?","options":["Accuracy versus the number of training epochs","Cumulative explained variance versus the number of components","Within-cluster sum of squares (WCSS) versus the number of clusters K","Precision versus recall for each cluster"],"answer":"C","explain_ar":"نرسم WCSS مقابل K ونختار نقطة 'الكوع' اللي بعدها الإضافة ما تفيد كثير.","q_ar":"وش نرسم في الـ elbow method؟"},
+{"id":90,"day":4,"style":"own","topic":"K-Means failures","q":"On which kind of data does K-Means usually fail?","options":["Data in which every feature is already standardized","Non-spherical clusters such as concentric circles, or clusters of very different sizes","Data where K was chosen using the elbow method","Data with a few well-separated spherical blobs, where every cluster has about the same size"],"answer":"B","explain_ar":"K-Means يفترض clusters كروية ومتقاربة الحجم، فيفشل مع الدوائر المتداخلة. البدائل: DBSCAN و Gaussian Mixture.","q_ar":"متى يفشل K-Means؟"},
+{"id":91,"day":4,"style":"own","topic":"K-Means limits","q":"Which is a known limitation of K-Means?","options":["You must specify K in advance, and the result depends on the random initialization.","It cannot assign a point to its nearest center.","It needs labels y for every training sample.","It automatically discovers the best K by itself using the labels of the training data."],"answer":"A","explain_ar":"من عيوبه: لازم تحدد K مسبقاً، وحساس للـ outliers وللتهيئة العشوائية.","q_ar":"وش من عيوب K-Means؟"},
+{"id":92,"day":4,"style":"own","topic":"Curse of dimensionality","q":"Why is high-dimensional data (for example, 784 pixel features) a problem?","options":["The data becomes sparse and hard to visualize.","There is a lot of redundancy and noisy measurements.","Computation becomes slow and heavy.","All of the above"],"answer":"D","explain_ar":"البيانات عالية الأبعاد صعبة التصوير، بطيئة، فيها تكرار وضوضاء، وتصير sparse. كل الخيارات صحيحة.","q_ar":"ليش البيانات عالية الأبعاد مشكلة؟"},
+{"id":93,"day":4,"style":"own","topic":"PCA","q":"What do the principal components of PCA capture?","options":["The original features that have the most missing values","The labels that best separate the classes","New uncorrelated directions ranked by how much variance they capture","Clusters of similar samples found by minimizing distance"],"answer":"C","explain_ar":"PCA يسوي features جديدة (components): غير مترابطة، ومرتبة حسب مقدار الـ variance، وPC1 هو الأعلى.","q_ar":"وش تمثل الـ principal components؟"},
+{"id":94,"day":4,"style":"own","topic":"PCA steps","q":"Which is the correct order of PCA steps?","options":["Random initialization, assignment, update centers, then repeat.","Project on the top k, center the data, compute covariance, find eigenvalues, and finally sort the components by variance.","Compute the covariance matrix, project, center the data, find eigenvectors.","Center the data, compute the covariance matrix, find eigenvectors/eigenvalues, project on the top k."],"answer":"D","explain_ar":"PCA: نطرح المتوسط (center)، نحسب covariance، نطلع eigenvectors/eigenvalues، ثم نسقط (project) على أكبر k eigenvectors.","q_ar":"وش ترتيب خطوات PCA؟"},
+{"id":95,"day":4,"style":"own","topic":"Choosing components","q":"The eigenvalues of a covariance matrix are [5, 3, 1, 1]. What is the smallest number of components that keeps at least 80% of the variance?","options":["4 components (100%)","2 components (8/10 = 80%)","1 component (5/10 = 50%)","3 components (9/10 = 90%)"],"answer":"B","explain_ar":"المجموع = 10. أول مكوّنين = 5 + 3 = 8، يعني 80%، فهذا أصغر عدد يحقق 80%.","q_ar":"كم مكوّن نحتاج على الأقل للحفاظ على 80% من الـ variance؟"},
+{"id":96,"day":4,"style":"own","topic":"PCA limitations","q":"Which is a limitation of PCA?","options":["It is linear only and sensitive to feature scale, so data should be standardized first.","It is non-deterministic and must be run with random starts.","It requires class labels to find the components.","It can only reduce data to exactly two dimensions, which is why it is mainly used for plotting data."],"answer":"A","explain_ar":"PCA خطي فقط (ما يفك الأشكال المنحنية) وحساس للـ scale والـ outliers، ولا يحتاج labels.","q_ar":"وش من عيوب PCA؟"},
+{"id":97,"day":4,"style":"own","topic":"t-SNE vs PCA","q":"How does t-SNE differ from PCA?","options":["t-SNE is non-linear and keeps neighbors close in a 2D map.","t-SNE keeps the maximum-variance directions of the data.","t-SNE is linear and mainly used for compressing data.","t-SNE needs labels, but PCA does not and it is used mainly to speed up supervised training of classifiers."],"answer":"A","explain_ar":"t-SNE غير خطي ويحافظ على الجيران القريبين في خريطة 2D، وممتاز للتصوير. PCA خطي ومناسب للضغط.","q_ar":"وش الفرق بين t-SNE و PCA؟"},
+{"id":98,"day":4,"style":"own","topic":"Autoencoders","q":"Why does an autoencoder need a narrow bottleneck?","options":["It lets the network copy the input exactly to the output.","It forces the network to compress and learn structure instead of copying the input.","It adds labels to the data automatically.","It speeds up training by reducing the number of samples that are fed to the decoder every epoch."],"answer":"B","explain_ar":"بدون bottleneck الشبكة تنسخ المدخل للمخرج وما تتعلم شي. الـ bottleneck الضيق يجبرها تضغط وتتعلم الأنماط المهمة.","q_ar":"ليش الـ autoencoder يحتاج bottleneck ضيق؟"},
+{"id":99,"day":4,"style":"own","topic":"Anomaly detection","q":"How can an autoencoder detect anomalies?","options":["It is trained on anomalies, so normal data give a high error at the decoder output.","It predicts the class label of each anomaly directly.","It clusters anomalies using the elbow method.","It is trained on normal data, so anomalies give a high reconstruction error."],"answer":"D","explain_ar":"يتدرب على البيانات الطبيعية فيعيد بناءها بدقة. الشاذ يفشل في إعادة بنائه فيطلع error كبير فوق الـ threshold.","q_ar":"كيف يكشف الـ autoencoder الحالات الشاذة؟"},
+{"id":100,"day":4,"style":"own","topic":"Autoencoder uses","q":"Which statement about autoencoder applications is TRUE?","options":["Generation: keep the encoder and discard the decoder after training and feed new images to the encoder.","Dimensionality reduction: keep the decoder and discard the encoder.","Denoising: map a corrupted input x̃ back to the clean x. Generation: sample z and use the decoder.","Denoising: train the network to map the clean x to the noisy x̃."],"answer":"C","explain_ar":"Denoising: ندخل صورة فيها ضوضاء ونطلب الصورة النظيفة. Generation: نأخذ z عشوائي ونمرره على الـ decoder. للضغط نحتفظ بالـ encoder.","q_ar":"أي عبارة صح عن استخدامات الـ autoencoder؟"}
+];
+(function(){
+"use strict";
+var KEY="kaust_s2_theory_quiz_v1";
+var LET="ABCD";
+var DAYNAME={1:"اليوم 1",2:"اليوم 2",3:"اليوم 3",4:"اليوم 4"};
+var byId={};Q.forEach(function(q){byId[q.id]=q;});
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var LAT=/[A-Za-z0-9ŷθαβλσμϕξ∇₀-₉][A-Za-z0-9ŷθαβλσμϕξ∇₀-₉ .,()=+\-−*\/^²³ᵀ⁻¹%|·_:×÷≈≥≤→'’\[\]{}~]*/g;
+function bidi(s){var out="",last=0,m;LAT.lastIndex=0;while((m=LAT.exec(s))){var t=m[0].replace(/\s+$/,"");out+=esc(s.slice(last,m.index))+'<bdi dir="ltr">'+esc(t)+"</bdi>";last=m.index+t.length;LAT.lastIndex=last;}return out+esc(s.slice(last));}
+function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function isPin(t){return /^(All|None) of the above/i.test(t);}
+function newOrder(q){var idx=[0,1,2,3],pins=idx.filter(function(i){return isPin(q.options[i]);}),free=idx.filter(function(i){return pins.indexOf(i)<0;});return shuffle(free).concat(pins);}
+function correctIdx(q){return LET.indexOf(q.answer);}
+function parseState(t){try{var s=typeof t==="string"?JSON.parse(t):t;if(s&&typeof s==="object"&&s.ans&&typeof s.ans==="object")return s;}catch(e){}return null;}
+function lsGet(){try{return parseState(localStorage.getItem(KEY));}catch(e){return null;}}
+function ssGet(){try{return parseState(sessionStorage.getItem(KEY));}catch(e){return null;}}
+function ts(s){return s?(s.upd||0):0;}
+/* newest snapshot wins; ties -> the one with more answers */
+function better(a,b){if(!a)return b;if(!b)return a;if(ts(a)!==ts(b))return ts(a)>ts(b)?a:b;return Object.keys(b.ans).length>Object.keys(a.ans).length?b:a;}
+var S=better(lsGet(),ssGet())||{ans:{},last:null};
+function writeAll(obj){
+  var txt=JSON.stringify(obj);
+  try{localStorage.setItem(KEY,txt);}catch(e){}
+  try{sessionStorage.setItem(KEY,txt);}catch(e){}
+  idbSet(txt);
+}
+function save(){S.upd=Math.max(Date.now(),(S.upd||0)+1);writeAll(S);}
+/* ---- IndexedDB mirror (best effort, silent fallback) ---- */
+var idbP=null;
+function idbOpen(){
+  if(idbP)return idbP;
+  idbP=new Promise(function(res){
+    try{
+      if(!window.indexedDB)return res(null);
+      var r=indexedDB.open("ks2t_progress",1);
+      r.onupgradeneeded=function(){try{r.result.createObjectStore("kv");}catch(e){}};
+      r.onsuccess=function(){res(r.result);};
+      r.onerror=function(){res(null);};
+      r.onblocked=function(){res(null);};
+    }catch(e){res(null);}
+  });
+  return idbP;
+}
+function idbGet(){return idbOpen().then(function(db){if(!db)return null;return new Promise(function(res){try{var tx=db.transaction("kv","readonly"),rq=tx.objectStore("kv").get("state");rq.onsuccess=function(){res(parseState(rq.result));};rq.onerror=function(){res(null);};}catch(e){res(null);}});}).catch(function(){return null;});}
+function idbSet(txt){return idbOpen().then(function(db){if(!db)return;return new Promise(function(res){try{var tx=db.transaction("kv","readwrite");tx.objectStore("kv").put(txt,"state");tx.oncomplete=function(){res();};tx.onerror=function(){res();};tx.onabort=function(){res();};}catch(e){res();}});}).catch(function(){});}
+var restoreAll=function(){};
+var idbReady=idbGet().then(function(idbS){
+  var best=better(S,idbS);
+  if(best&&best!==S){S=best;restoreAll();V.order={};V.retry={};enter(V.mode==="exam"?"practice":V.mode);jumpFirst();}
+  if(best)writeAll(S);
+  return true;
+});
+var V={palOpen:false,mode:"practice",day:0,list:[],pos:0,order:{},retry:{},tr:{},exam:null,confirmReset:false,timerId:null};
+function listFor(day){return Q.filter(function(q){return !day||q.day===day;});}
+function wrongList(day){return listFor(day).filter(function(q){var a=S.ans[q.id];return a&&!a.ok;});}
+function $(id){return document.getElementById(id);}
+/* ---------- score board ---------- */
+function renderScore(){
+  var total=Q.length,ans=0,ok=0,per={1:{n:0,a:0,ok:0},2:{n:0,a:0,ok:0},3:{n:0,a:0,ok:0},4:{n:0,a:0,ok:0}};
+  Q.forEach(function(q){var p=per[q.day];p.n++;var a=S.ans[q.id];if(a){ans++;p.a++;if(a.ok){ok++;p.ok++;}}});
+  var pct=ans?Math.round(100*ok/ans):0;
+  var h='<div class="score-main"><div><span class="big" id="scoreTotal" dir="ltr">'+ok+' / '+total+'</span> <span>إجابة صحيحة</span></div><div>أجبت على <b id="scoreAns">'+ans+'</b> سؤال · الدقة <b>'+pct+'%</b></div></div>';
+  h+='<div class="bar"><i style="width:'+Math.round(100*ans/total)+'%"></i></div><div class="chips">';
+  for(var d=1;d<=4;d++){h+='<span class="chip d'+d+'" data-day="'+d+'">'+DAYNAME[d]+': '+per[d].ok+'/'+per[d].n+' <small>(أجبت '+per[d].a+')</small></span>';}
+  h+='</div>';
+  $("score").innerHTML=h;
+}
+function renderTabs(){
+  var h="";[0,1,2,3,4].forEach(function(d){var n=listFor(d).length;h+='<button class="btn'+(V.day===d?' on':'')+'" data-day="'+d+'">'+(d?DAYNAME[d]:'الكل')+' ('+n+')</button>';});
+  $("tabs").innerHTML=h;
+  Array.prototype.forEach.call($("tabs").querySelectorAll("button"),function(b){b.onclick=function(){V.day=+b.getAttribute("data-day");if(V.mode==="exam"&&V.exam&&!V.exam.done)return;if(V.mode==="exam")V.exam=null;enter(V.mode);};});
+}
+function renderModes(){
+  var w=wrongList(0).length;
+  var h='<button class="btn'+(V.mode==="practice"?' on':'')+'" id="mPractice">📝 تمرين</button>'+
+  '<button class="btn'+(V.mode==="review"?' on':'')+'" id="mReview">❌ أخطائي ('+w+')</button>'+
+  '<button class="btn'+(V.mode==="exam"?' on':'')+'" id="mExam">⏱️ اختبار موقّت</button>'+
+  '<button class="btn" id="mReset">'+(V.confirmReset?'⚠️ اضغط مرة ثانية للتأكيد':'🗑️ مسح التقدم')+'</button>';
+  $("modes").innerHTML=h;
+  $("mPractice").onclick=function(){stopTimer();V.exam=null;enter("practice");};
+  $("mReview").onclick=function(){stopTimer();V.exam=null;enter("review");};
+  $("mExam").onclick=function(){if(V.mode==="exam"&&V.exam&&!V.exam.done)return;enter("exam");};
+  $("mReset").onclick=function(){if(!V.confirmReset){V.confirmReset=true;renderModes();setTimeout(function(){if(V.confirmReset){V.confirmReset=false;renderModes();}},4000);return;}doReset();};
+}
+function doReset(){var u=S.upd||0;S={ans:{},last:null,upd:u};save();V.order={};V.retry={};V.tr={};V.exam=null;V.confirmReset=false;stopTimer();V.pos=0;enter("practice");}
+function enter(mode){
+  V.mode=mode;V.pos=0;V.confirmReset=false;
+  if(mode==="practice")V.list=listFor(V.day);
+  else if(mode==="review"){V.list=wrongList(V.day);V.retry={};}
+  renderAll();
+}
+function renderAll(){renderScore();renderTabs();renderModes();
+  if(V.mode==="exam")renderExam();else renderPractice();}
+/* ---------- practice / review ---------- */
+function palette(list,stateFn,cur,jumpFn){
+  var h='<div class="pal">';
+  list.forEach(function(q,i){var c=stateFn(q);h+='<button class="'+c+(i===cur?' cur':'')+'" data-i="'+i+'">'+(i+1)+'</button>';});
+  h+='</div>';return '<details class="pald" id="pald"'+(V.palOpen?' open':'')+'><summary>🧭 خريطة الأسئلة ('+list.length+')</summary>'+h+'</details>';
+}
+function renderPractice(){
+  var m=$("main");
+  if(!V.list.length){m.innerHTML='<div class="box empty">'+(V.mode==="review"?'🎉 ما عندك أخطاء في هذا القسم. كمّل التمرين وإذا غلطت بتلقاها هنا.':'لا توجد أسئلة.')+'</div>';return;}
+  if(V.pos>=V.list.length)V.pos=V.list.length-1;if(V.pos<0)V.pos=0;
+  var q=V.list[V.pos],a=S.ans[q.id];
+  var answered=!!a&&!V.retry[q.id];
+  if(!answered){ if(!V.order[q.id]||V.order[q.id].fresh!==true){} }
+  var order;
+  if(answered)order=a.order&&a.order.length===4?a.order:newOrder(q);
+  else{ if(!V.order[q.id])V.order[q.id]=newOrder(q); order=V.order[q.id]; }
+  var h=palette(V.list,function(x){var s=S.ans[x.id];return s?(s.ok?'ok':'bad'):'';},V.pos);
+  h+=card(q,order,{answered:answered,chosen:answered?a.c:-1,num:(V.pos+1)+' / '+V.list.length});
+  if(V.mode==="review"&&answered&&!a.ok)h+='';
+  h+='<div class="nav"><button class="btn" id="prev"'+(V.pos===0?' disabled':'')+'>→ السابق</button><button class="btn dark" id="next"'+(V.pos>=V.list.length-1?' disabled':'')+'>التالي ←</button></div>';
+  m.innerHTML=h;
+  bindCommon();
+  Array.prototype.forEach.call(m.querySelectorAll(".pal button"),function(b){b.onclick=function(){go(+b.getAttribute("data-i"));};});
+  $("prev").onclick=function(){go(V.pos-1);};$("next").onclick=function(){go(V.pos+1);};
+  Array.prototype.forEach.call(m.querySelectorAll(".opt"),function(b){b.onclick=function(){if(b.disabled)return;pick(q,+b.getAttribute("data-k"),order);};});
+  var rt=$("retry");if(rt)rt.onclick=function(){V.retry[q.id]=true;delete V.order[q.id];renderPractice();};
+}
+function go(i){if(i<0||i>=V.list.length)return;var q=V.list[i];if(!S.ans[q.id]||V.retry[q.id])delete V.order[q.id];V.pos=i;renderPractice();window.scrollTo(0,0);}
+function pick(q,k,order){
+  var ok=(k===correctIdx(q));
+  S.ans[q.id]={c:k,ok:ok,order:order,t:Date.now()};delete V.retry[q.id];save();
+  renderScore();renderModes();renderPractice();
+}
+function bindCommon(){
+  var pd=document.getElementById("pald");if(pd)pd.ontoggle=function(){V.palOpen=pd.open;};
+  var t=document.getElementById("trBtn");
+  if(t)t.onclick=function(){var id=+t.getAttribute("data-id");V.tr[id]=!V.tr[id];if(V.mode==="exam")renderExam();else renderPractice();};
+}
+function card(q,order,o){
+  var h='<div class="qcard" id="qcard" data-qid="'+q.id+'"><div class="qhead"><span class="tag d'+q.day+'">'+DAYNAME[q.day]+'</span><span class="tag t">'+esc(q.topic)+'</span><span class="num" dir="ltr">'+esc(o.num)+'</span></div>';
+  h+='<div class="qtext" dir="ltr">'+esc(q.q)+'</div>';
+  h+='<div class="tools"><button class="btn" id="trBtn" data-id="'+q.id+'">🌐 ترجمة السؤال'+(V.tr[q.id]?' ▲':' ▼')+'</button></div>';
+  if(V.tr[q.id])h+='<div class="trbox">'+bidi(q.q_ar)+'</div>';
+  h+='<div class="opts" dir="ltr">';
+  var ci=correctIdx(q);
+  order.forEach(function(k,pos){
+    var cls="opt",mark="";
+    if(o.exam){ if(o.chosen===k)cls+=" sel"; }
+    else if(o.answered){ if(k===ci){cls+=" right";mark="✓";} else if(k===o.chosen){cls+=" wrong";mark="✗";} }
+    h+='<button class="'+cls+'" data-k="'+k+'" data-pos="'+pos+'"'+(o.answered?' disabled':'')+'><span class="L">'+LET[pos]+'</span><span class="t">'+esc(q.options[k])+'</span><span class="m">'+mark+'</span></button>';
+  });
+  h+='</div>';
+  if(o.answered&&!o.exam){
+    var good=o.chosen===ci;
+    h+='<div class="fb '+(good?'ok':'bad')+'" id="fb"><h3>'+(good?'✅ إجابتك صحيحة':'❌ إجابتك غلط')+'</h3>';
+    if(!good)h+='<p><span class="lbl">الصح:</span> <bdi dir="ltr">'+esc(q.options[ci])+'</bdi></p>';
+    h+='<p><span class="lbl">الشرح:</span> '+bidi(q.explain_ar)+'</p><p><span class="lbl">معنى السؤال:</span> '+bidi(q.q_ar)+'</p>';
+    if(V.mode==="review"&&!good)h+='<div class="tools"><button class="btn" id="retry">🔁 حاول مرة ثانية (ترتيب جديد)</button></div>';
+    h+='</div>';
+  }
+  h+='</div>';return h;
+}
+/* ---------- exam ---------- */
+function stopTimer(){if(V.timerId){clearInterval(V.timerId);V.timerId=null;}}
+function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+function renderExam(){
+  var m=$("main"),E=V.exam;
+  if(!E){
+    var n=listFor(V.day).length,last=S.last;
+    var h='<div class="box"><h2 style="margin-top:0">⏱️ اختبار موقّت</h2><p>الأسئلة: <b>'+n+'</b> ('+(V.day?DAYNAME[V.day]:'كل الأيام')+'). الوقت الكلي: <b>'+n+' دقيقة</b> (60 ثانية لكل سؤال). ترتيب الأسئلة وترتيب الخيارات يتغيران عشوائياً كل اختبار. ما يظهر لك الصح والغلط إلا في النهاية.</p>';
+    if(last)h+='<p>آخر اختبار: <b>'+last.score+' / '+last.n+'</b> ('+Math.round(100*last.score/last.n)+'%) · '+esc(last.label)+'</p>';
+    h+='<button class="btn dark" id="startExam">▶ ابدأ الاختبار</button></div>';
+    m.innerHTML=h;$("startExam").onclick=startExam;return;
+  }
+  if(E.done){renderResults();return;}
+  var q=byId[E.ids[E.pos]],a=E.ans[q.id];
+  var h2='<div class="row" style="align-items:center"><div class="timer" id="timer" style="flex:1">'+fmt(Math.ceil((E.deadline-Date.now())/1000))+'</div><button class="btn" id="finish">'+(E.confirm?'⚠️ تأكيد الإنهاء':'🏁 إنهاء الاختبار')+'</button></div>';
+  h2+=palette(E.ids.map(function(i){return byId[i];}),function(x){return E.ans[x.id]?'sel':'';},E.pos);
+  h2+=card(q,E.order[q.id],{exam:true,answered:false,chosen:a?a.c:-1,num:(E.pos+1)+' / '+E.ids.length});
+  h2+='<div class="nav"><button class="btn" id="prev"'+(E.pos===0?' disabled':'')+'>→ السابق</button><button class="btn dark" id="next"'+(E.pos>=E.ids.length-1?' disabled':'')+'>التالي ←</button></div>';
+  m.innerHTML=h2;bindCommon();
+  Array.prototype.forEach.call(m.querySelectorAll(".pal button"),function(b){b.onclick=function(){E.pos=+b.getAttribute("data-i");E.confirm=false;renderExam();window.scrollTo(0,0);};});
+  $("prev").onclick=function(){E.pos--;E.confirm=false;renderExam();window.scrollTo(0,0);};$("next").onclick=function(){E.pos++;E.confirm=false;renderExam();window.scrollTo(0,0);};
+  Array.prototype.forEach.call(m.querySelectorAll(".opt"),function(b){b.onclick=function(){E.ans[q.id]={c:+b.getAttribute("data-k")};renderExam();};});
+  $("finish").onclick=function(){if(!E.confirm){var left=E.ids.length-Object.keys(E.ans).length;E.confirm=true;renderExam();return;}finishExam(false);};
+  tickTimer();
+}
+function tickTimer(){var E=V.exam;if(!E||E.done)return;var left=Math.ceil((E.deadline-Date.now())/1000);var t=$("timer");if(t){t.textContent=fmt(left);t.className="timer"+(left<=60?" low":"");}if(left<=0)finishExam(true);}
+function startExam(){
+  var ids=shuffle(listFor(V.day).map(function(q){return q.id;}));
+  var order={};ids.forEach(function(i){order[i]=newOrder(byId[i]);});
+  V.exam={ids:ids,order:order,ans:{},pos:0,start:Date.now(),deadline:Date.now()+ids.length*60000,done:false,confirm:false,day:V.day};
+  stopTimer();V.timerId=setInterval(tickTimer,1000);renderExam();window.scrollTo(0,0);
+}
+function finishExam(timeout){
+  var E=V.exam;if(!E||E.done)return;E.done=true;stopTimer();
+  var sc=0;E.ids.forEach(function(i){var a=E.ans[i];if(a&&a.c===correctIdx(byId[i]))sc++;});
+  E.score=sc;E.used=Math.round((Date.now()-E.start)/1000);E.timeout=!!timeout;
+  var d=new Date();S.last={score:sc,n:E.ids.length,label:(E.day?DAYNAME[E.day]:'كل الأيام')+' · '+d.toLocaleDateString("ar-SA")};save();
+  renderAll();window.scrollTo(0,0);
+}
+function renderResults(){
+  var E=V.exam,n=E.ids.length,per={};
+  E.ids.forEach(function(i){var q=byId[i];per[q.day]=per[q.day]||{n:0,ok:0,sk:0};per[q.day].n++;var a=E.ans[i];if(!a)per[q.day].sk++;else if(a.c===correctIdx(q))per[q.day].ok++;});
+  var pct=Math.round(100*E.score/n);
+  var h='<div class="box res"><h2>🏁 نتيجة الاختبار'+(E.timeout?' (انتهى الوقت)':'')+'</h2><div class="big" id="examScore" dir="ltr">'+E.score+' / '+n+' ('+pct+'%)</div><p>الوقت المستخدم: <b>'+fmt(E.used)+'</b> من '+fmt(n*60)+'</p><table><tr><th>اليوم</th><th>صح</th><th>من</th><th>بدون إجابة</th></tr>';
+  Object.keys(per).sort().forEach(function(d){h+='<tr><td>'+DAYNAME[d]+'</td><td>'+per[d].ok+'</td><td>'+per[d].n+'</td><td>'+per[d].sk+'</td></tr>';});
+  h+='</table><div class="row"><button class="btn dark" id="again">🔁 اختبار جديد</button><button class="btn" id="toPractice">📝 رجوع للتمرين</button></div></div>';
+  var wr=E.ids.filter(function(i){var a=E.ans[i];return !a||a.c!==correctIdx(byId[i]);});
+  h+='<h3>مراجعة الأخطاء ('+wr.length+')</h3>';
+  wr.forEach(function(i){var q=byId[i],a=E.ans[i];
+    h+='<div class="rev"><div class="q">'+esc(q.q)+'</div>'+(a?'<div class="a y">✗ '+esc(q.options[a.c])+'</div>':'<div class="a y">✗ لم تجب</div>')+'<div class="a c">✓ '+esc(q.options[correctIdx(q)])+'</div><p style="margin:4px 0;font-size:14px">'+bidi(q.explain_ar)+'</p></div>';});
+  $("main").innerHTML=h;
+  $("again").onclick=function(){V.exam=null;startExam();};
+  $("toPractice").onclick=function(){V.exam=null;enter("practice");};
+}
+document.addEventListener("keydown",function(e){
+  if(V.mode==="exam"||e.ctrlKey||e.metaKey||e.altKey)return;
+  var tg=e.target;if(tg&&(tg.tagName==="TEXTAREA"||tg.tagName==="INPUT"||tg.tagName==="SELECT"||tg.isContentEditable))return;
+  if(dlg&&dlg.open)return;
+  var k=e.key.toUpperCase(),i=LET.indexOf(k);
+  if(i>=0){var bs=document.querySelectorAll(".opt:not([disabled])");if(bs[i])bs[i].click();}
+  else if(e.key==="ArrowLeft"||k==="N"){var n=$("next");if(n&&!n.disabled)n.click();}
+  else if(e.key==="ArrowRight"||k==="P"){var p=$("prev");if(p&&!p.disabled)p.click();}
+});
+/* ---------- progress backup / transfer (نقل التقدم) ---------- */
+var dlg=$("syncDlg"),syncMsg=$("syncMsg");
+function smsg(t,cls){syncMsg.textContent=t;syncMsg.className="sync-msg "+(cls||"");}
+function b64u(bytes){var bin="";for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64u(str){str=str.replace(/-/g,"+").replace(/_/g,"/");while(str.length%4)str+="=";var bin=atob(str),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+function snapshot(){return {fmt:"ks2t",v:1,saved:new Date().toISOString(),upd:S.upd||0,ans:S.ans,last:S.last||null};}
+function pipeBytes(bytes,stream){var rs=new Blob([bytes]).stream().pipeThrough(stream);return new Response(rs).arrayBuffer().then(function(b){return new Uint8Array(b);});}
+function exportCode(){
+  var bytes=new TextEncoder().encode(JSON.stringify(snapshot()));
+  if(typeof CompressionStream==="function"){
+    return pipeBytes(bytes,new CompressionStream("deflate-raw")).then(function(z){return "KS2T.Z."+b64u(z);},function(){return "KS2T.J."+b64u(bytes);});
+  }
+  return Promise.resolve("KS2T.J."+b64u(bytes));
+}
+function exportFileText(){return JSON.stringify(snapshot(),null,1);}
+function decodeText(t){
+  t=String(t||"").trim();
+  if(!t)return Promise.reject(new Error("ما فيه شي للاستيراد. الصق الكود أو اختر ملف."));
+  if(t[0]==="{"){try{return Promise.resolve(JSON.parse(t));}catch(e){return Promise.reject(new Error("الملف أو النص مو JSON صحيح."));}}
+  var m=t.replace(/\s+/g,"").match(/KS2T\.(Z|J)\.([A-Za-z0-9\-_]+)/);
+  if(!m)return Promise.reject(new Error("الكود مو صحيح. لازم يبدأ بـ KS2T."));
+  var bytes;try{bytes=unb64u(m[2]);}catch(e){return Promise.reject(new Error("الكود ناقص أو فيه حروف غلط."));}
+  var p;
+  if(m[1]==="Z"){
+    if(typeof DecompressionStream!=="function")return Promise.reject(new Error("هذا المتصفح ما يفك الكود المضغوط. استخدم ملف ‎.json."));
+    p=pipeBytes(bytes,new DecompressionStream("deflate-raw"));
+  }else p=Promise.resolve(bytes);
+  return p.then(function(b){try{return JSON.parse(new TextDecoder().decode(b));}catch(e){throw new Error("الكود تالف، ما قدرت أقراه.");}},function(){throw new Error("الكود تالف أو ناقص (يمكن انقص منه جزء عند النسخ).");});
+}
+function validate(o){
+  if(!o||typeof o!=="object"||o.fmt!=="ks2t"||!o.ans||typeof o.ans!=="object")throw new Error("هذا مو ملف تقدم حق اختبار Stage 2 النظري.");
+  var ans={},skipped=0;
+  Object.keys(o.ans).forEach(function(id){
+    var q=byId[+id],a=o.ans[id];
+    if(!q||!a||typeof a!=="object"||typeof a.c!=="number"||a.c<0||a.c>3||a.c!==Math.floor(a.c)){skipped++;return;}
+    var rec={c:a.c,ok:a.c===correctIdx(q),t:typeof a.t==="number"?a.t:0};
+    if(Array.isArray(a.order)&&a.order.length===4&&a.order.slice().sort().join()==="0,1,2,3")rec.order=a.order.slice();
+    ans[+id]=rec;
+  });
+  var last=null;
+  if(o.last&&typeof o.last==="object"&&typeof o.last.score==="number"&&typeof o.last.n==="number")last={score:o.last.score,n:o.last.n,label:String(o.last.label||"")};
+  return {ans:ans,last:last,upd:typeof o.upd==="number"?o.upd:0,skipped:skipped};
+}
+function applyImport(v,mode){
+  var added=0,updated=0,kept=0;
+  if(mode==="replace"){
+    S={ans:v.ans,last:v.last,upd:S.upd||0};added=Object.keys(v.ans).length;
+  }else{
+    Object.keys(v.ans).forEach(function(id){
+      var cur=S.ans[id],inc=v.ans[id];
+      if(!cur){S.ans[id]=inc;added++;}
+      else if((inc.t||0)>(cur.t||0)){if(JSON.stringify([cur.c,cur.ok])!==JSON.stringify([inc.c,inc.ok]))updated++;S.ans[id]=inc;}
+      else kept++;
+    });
+    if(v.last&&(!S.last||(v.upd||0)>(S.upd||0)))S.last=v.last;
+  }
+  save();
+  V.order={};V.retry={};
+  if(V.mode==="exam"){stopTimer();V.exam=null;}
+  enter("practice");
+  return {added:added,updated:updated,kept:kept,total:Object.keys(v.ans).length};
+}
+function openSync(){smsg("");if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");}
+$("syncBtn").onclick=openSync;
+$("syncClose").onclick=function(){if(dlg.close)dlg.close();else dlg.removeAttribute("open");};
+$("expBtn").onclick=function(){exportCode().then(function(c){$("expCode").value=c;smsg("جاهز ("+c.length+" حرف). انسخه أو نزّل الملف.","good");});};
+$("copyBtn").onclick=function(){
+  var ta=$("expCode");
+  var ready=ta.value?Promise.resolve():exportCode().then(function(c){ta.value=c;});
+  ready.then(function(){
+    var fallback=function(){ta.focus();ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}smsg(ok?"تم نسخ الكود ✓":"الكود محدد، انسخه يدويًا (ضغطة مطوّلة ← نسخ).","good");};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(function(){smsg("تم نسخ الكود ✓","good");},fallback);else fallback();
+  });
+};
+$("dlBtn").onclick=function(){
+  try{
+    var blob=new Blob([exportFileText()],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="kaust-stage2-theory-progress.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);
+    smsg("تم تنزيل الملف kaust-stage2-theory-progress.json","good");
+  }catch(e){smsg("ما قدرت أنزّل الملف هنا. استخدم «نسخ الكود».","bad");}
+};
+var fileText=null;
+$("impFile").onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f){fileText=null;return;}var r=new FileReader();r.onload=function(){fileText=String(r.result);$("impCode").value="";smsg("تم اختيار الملف: "+f.name+" — اضغط «استيراد».");};r.onerror=function(){smsg("ما قدرت أقرأ الملف.","bad");};r.readAsText(f);};
+$("impCode").oninput=function(){fileText=null;$("impFile").value="";};
+$("impBtn").onclick=function(){
+  var mode=(document.querySelector("input[name=impMode]:checked")||{}).value||"merge";
+  var txt=fileText!=null?fileText:$("impCode").value;
+  decodeText(txt).then(function(o){return validate(o);}).then(function(v){
+    if(mode==="replace"&&!confirm("استبدال تقدمي الحالي بالتقدم المستورد؟"))return;
+    var r=applyImport(v,mode);
+    var msg;
+    if(mode==="replace")msg="تم الاستيراد ✓ (استبدال): استرجعت "+r.total+" إجابة.";
+    else msg="تم الاستيراد ✓ (دمج): استرجعت "+r.total+" إجابة — جديدة: "+r.added+"، محدّثة: "+r.updated+"، بقيت كما هي: "+r.kept+".";
+    if(v.skipped)msg+=" تجاهلت "+v.skipped+" عنصر غير معروف.";
+    smsg(msg,"good");
+    fileText=null;
+  }).catch(function(err){smsg(err&&err.message&&/[\u0621-\u064A]/.test(err.message)?err.message:"ما قدرت أستورد. تأكد من الكود أو الملف.","bad");});
+};
+
+/* first unanswered question when opening */
+enter("practice");
+function jumpFirst(){var f=V.list.findIndex(function(q){return !S.ans[q.id];});if(f>0){V.pos=f;renderPractice();}}
+jumpFirst();
+/* keep the mirrors fresh when the page is hidden or left */
+window.addEventListener("pagehide",function(){writeAll(S);});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")writeAll(S);});
+
+window.__quiz={ready:idbReady,Q:Q,S:function(){return S;},V:V,newOrder:newOrder,correctIdx:correctIdx};
+})();
+</script>
+</body>
+</html>
