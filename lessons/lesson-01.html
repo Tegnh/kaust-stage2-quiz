@@ -1,0 +1,372 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#efe6dc"><title>الدرس 01 — Day 1 · الشرائح 1–14</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet"><style>
+:root{--bone:#efe6dc;--paper:#f7f2e8;--ink:#241d17;--soft:#6d6255;--gold:#b08a4a;--gold-d:#94733f;--terra:#c4673f;--moss:#232b25;--line:rgba(36,29,23,.2);--ease:cubic-bezier(.2,.6,.2,1);--pad:clamp(1.15rem,5vw,4.5rem)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Cormorant Garamond",Georgia,serif;font-size:1.18rem;line-height:1.9;overflow-x:hidden;overflow-x:clip;min-height:100vh}
+[hidden]{display:none!important}
+::selection{background:var(--ink);color:var(--bone)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--gold-d);outline-offset:4px}
+h1,h2,h3,p,ul,ol,figure,dl{margin:0}
+.en{font-family:"Cormorant Garamond","Amiri",Georgia,serif;font-size:1.1em;font-weight:500;unicode-bidi:isolate;direction:ltr;display:inline-block;line-height:1.2}
+.caps{font-family:"Jost","Cormorant Garamond",sans-serif;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);line-height:1.6}
+.lbl{font-size:.9rem;color:var(--gold-d);font-weight:700;display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem;line-height:1.5}
+.lbl::before{content:"";width:1.6rem;height:1px;background:var(--gold)}
+.progress{display:none}
+@supports (animation-timeline:scroll()){.progress{position:fixed;inset:0 0 auto 0;z-index:60;display:block;height:2px;background:var(--gold);transform-origin:right;animation:prog linear both;animation-timeline:scroll(root)}@keyframes prog{from{transform:scaleX(0)}}}
+.skip{position:absolute;top:-5rem;right:50%;transform:translateX(50%);background:var(--ink);color:var(--bone);padding:.5rem 1.2rem;z-index:100}.skip:focus{top:.6rem}
+
+/* header */
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;margin-inline:var(--pad);padding-block:1.4rem 1.1rem;border-bottom:1px solid var(--line)}
+.hdr nav{display:flex;gap:clamp(.9rem,3vw,2.6rem);font-size:.95rem;letter-spacing:.04em;word-spacing:.15em}
+.hdr nav.end{justify-content:flex-end}
+.hdr nav a{padding-block:.3rem;background:linear-gradient(var(--gold),var(--gold)) right bottom/0% 1px no-repeat;transition:background-size .5s var(--ease),color .3s;white-space:nowrap}
+.hdr nav a:hover{background-size:100% 1px;color:var(--gold-d)}
+.mark{display:grid;justify-items:center;font-family:"Cormorant Garamond",serif;font-size:1.5rem;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;line-height:1;font-weight:400;direction:ltr}
+.mark small{font-family:"Jost",sans-serif;font-size:.5rem;letter-spacing:.5em;text-indent:.5em;color:var(--gold-d);margin-bottom:.4rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(2rem,5vw,4.5rem) var(--pad) clamp(2.5rem,5vw,4.5rem);max-width:78rem;margin-inline:auto}
+.hero .kick{animation:rise 1.6s .1s var(--ease) both}
+.hero h1{margin-top:1rem;font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:400;font-size:clamp(2.6rem,7.2vw,5.6rem);line-height:1.2;animation:settle 2s .2s var(--ease) both}
+.hero h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;color:var(--gold);font-size:1.12em;unicode-bidi:isolate;direction:ltr;display:inline-block;line-height:1}
+.rule{width:4.5rem;height:1px;background:var(--gold);margin:1.6rem 0;animation:grow 1.6s .8s var(--ease) both;transform-origin:right}
+.hero p.lede{color:var(--soft);max-width:28rem;animation:rise 1.6s .9s var(--ease) both}
+.facts{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.1rem;font-size:.98rem;animation:rise 1.6s 1s var(--ease) both}
+.facts span b{color:var(--gold-d);font-weight:700}
+.btn{position:relative;display:inline-block;margin-top:1.8rem;padding:.85rem 3rem;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-size:1.25rem;font-weight:700;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .6s var(--ease);animation:rise 1.6s 1.2s var(--ease) both;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .7s var(--ease);z-index:-1}
+.btn:hover,.btn:focus-visible,.btn[aria-expanded=true]{color:var(--bone)}
+.btn:hover::before,.btn:focus-visible::before,.btn[aria-expanded=true]::before{transform:none}
+.btn.small{margin:0;padding:.35rem 1.2rem;font-size:1rem;animation:none}
+.btn.gold{border-color:var(--gold-d)}.btn.gold::before{background:var(--gold-d)}
+
+/* arch */
+.arch{position:relative;width:min(100%,26rem);margin-inline:auto;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:#d8c9b1;animation:curtain 2.2s .5s var(--ease) both;box-shadow:0 40px 60px -42px rgba(36,29,23,.45)}
+.arch svg{display:block;width:100%;height:100%;scale:1.06;animation:drift 18s ease-in-out infinite alternate}
+.arch+figcaption{margin-top:.9rem;text-align:center;animation:rise 1.6s 1.4s var(--ease) both}
+@keyframes drift{to{scale:1.12;translate:0 -1.5%}}
+@keyframes curtain{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(1rem)}}
+@keyframes settle{from{opacity:0;letter-spacing:.04em;transform:translateY(.25em)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fadein{from{opacity:0;transform:translateY(2rem)}to{opacity:1;transform:none}}
+
+/* generic sections */
+.sec{padding:clamp(3rem,7vw,6rem) var(--pad);border-top:1px solid var(--line)}
+.read{max-width:46rem;margin-inline:auto}
+.wide{max-width:78rem;margin-inline:auto}
+.sec-h{display:grid;justify-items:center;text-align:center;gap:.7rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.sec-h h2{font-family:"Amiri",serif;font-weight:400;font-size:clamp(2rem,5vw,3.6rem);line-height:1.25}
+.sec-h h2 em{font-family:"Cormorant Garamond",serif;font-weight:300;color:var(--gold);font-style:italic;font-size:1.1em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.sec-h p{color:var(--soft);max-width:30rem}
+[data-reveal]{opacity:0;transform:translateY(2rem);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+[data-reveal][data-revealed]{opacity:1;transform:none}
+
+/* toc */
+.toc{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.toc a{border:1px solid var(--line);padding:.15rem 1rem;font-size:1rem;background:var(--paper);transition:border-color .3s,color .3s}
+.toc a:hover{border-color:var(--gold-d);color:var(--gold-d)}
+.toc a i{font-family:"Cormorant Garamond",serif;color:var(--gold-d);margin-inline-start:.4rem;font-size:1.05rem}
+
+/* concept */
+.concept{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid var(--line)}
+.concept:first-of-type{border-top:0}
+.concept .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:clamp(3.5rem,9vw,6rem);line-height:1;color:var(--gold);direction:ltr;text-align:right}
+.concept h2{font-weight:400;font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.3;margin:.4rem 0 .3rem}
+.concept .slides{font-size:.95rem;color:var(--soft);margin-bottom:1.4rem}
+.blk{margin-top:1.8rem}
+.blk p+p{margin-top:.8rem}
+.blk ul{padding-inline-start:1.3rem;margin-top:.5rem}.blk li{margin-top:.25rem}
+.def{background:var(--moss);color:var(--bone);padding:1.6rem clamp(1.1rem,3vw,2rem);position:relative;outline:1px solid rgba(239,232,220,.25);outline-offset:-.55rem}
+.def .lbl{color:#c8a568}.def .lbl::before{background:#c8a568}
+.def .eng{direction:ltr;text-align:left;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:clamp(1.3rem,3.6vw,1.65rem);line-height:1.4;margin:.4rem 0 1rem}
+.def .ar{color:rgba(239,232,220,.85);border-top:1px solid rgba(239,232,220,.2);padding-top:.9rem}
+.def .en{color:#e6d3a8}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
+.pair>div{background:var(--paper);outline:1px solid var(--line);padding:1rem 1.1rem;color:var(--ink)}
+.pair b.eq{display:block;direction:ltr;text-align:left;font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;margin-top:.2rem;line-height:1.35}
+.def .pair>div{background:rgba(239,232,220,.07);outline-color:rgba(239,232,220,.25);color:var(--bone)}
+.tbl-sm{width:100%;border-collapse:collapse;margin-top:1rem;font-size:1.02rem;background:var(--paper)}
+.tbl-sm th,.tbl-sm td{border:1px solid var(--line);padding:.45rem .8rem;text-align:start;vertical-align:top;line-height:1.6}
+.tbl-sm th{background:rgba(176,138,74,.14);font-weight:700}
+.try{border:1px dashed var(--gold-d);padding:1.1rem 1.2rem;background:rgba(247,242,232,.6)}
+.try .q{margin-bottom:.6rem}
+details.ans{margin-top:.8rem}
+details.ans summary{cursor:pointer;list-style:none;display:inline-block;border-bottom:1px solid var(--gold-d);color:var(--gold-d);font-weight:700;padding-bottom:.1rem;-webkit-tap-highlight-color:transparent}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans[open] summary{margin-bottom:.7rem}
+details.ans .a{background:var(--paper);padding:.9rem 1.1rem;outline:1px solid var(--line);animation:fadein .6s var(--ease)}
+pre.code{direction:ltr;text-align:left;background:var(--moss);color:#e9e1cf;padding:1.1rem 1.2rem;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.7;margin:.4rem 0 0;-webkit-overflow-scrolling:touch;tab-size:4}
+pre.code .c{color:#c8a568}
+.src{font-size:.85rem;color:var(--soft);margin-top:.4rem}
+.trap{background:var(--paper);outline:1px solid var(--line);border-inline-start:4px solid var(--terra);padding:1rem 1.2rem}
+.trap .lbl{color:var(--terra)}.trap .lbl::before{background:var(--terra)}
+.fig{margin-top:1.2rem;text-align:center}.fig svg{max-width:100%;height:auto;background:var(--paper);outline:1px solid var(--line)}
+.fig figcaption{font-size:.9rem;color:var(--soft);margin-top:.4rem}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin-top:1.1rem;direction:ltr}
+.flow span{border:1px solid var(--ink);background:var(--paper);padding:.15rem .9rem;font-family:"Cormorant Garamond",serif;font-size:1.2rem;font-weight:600}
+.flow i{font-style:normal;color:var(--gold-d)}
+.flow span.o{border-color:var(--terra);color:var(--terra)}
+
+/* summary */
+.sum{background:var(--moss);color:var(--bone);padding:clamp(3rem,7vw,6rem) var(--pad)}
+.sum ol{max-width:44rem;margin:0 auto;padding-inline-start:1.5rem}
+.sum li{margin-top:.7rem}
+.sum .en{color:#e6d3a8}
+.sum .sec-h h2,.sum .sec-h p{color:var(--bone)}
+
+/* glossary */
+.gl{width:100%;border-collapse:collapse;background:var(--paper);outline:1px solid var(--line)}
+.gl th{font-family:"Jost",sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);padding:.8rem 1rem;border-bottom:1px solid var(--ink);text-align:start;font-weight:400}
+.gl td{padding:.6rem 1rem;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+.gl td:first-child{direction:ltr;text-align:left;font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:600;white-space:nowrap}
+.gl td:nth-child(3){color:var(--soft);font-size:1.02rem}
+.scroll-x{overflow-x:auto}
+
+/* explain */
+.card{background:var(--paper);padding:clamp(1.5rem,5vw,3.5rem) clamp(1.1rem,5vw,3.5rem);outline:1px solid var(--line);outline-offset:-.7rem;box-shadow:0 40px 60px -40px rgba(36,29,23,.35)}
+.card textarea{width:100%;min-height:11rem;margin-top:1rem;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;font-size:1.15rem;color:var(--ink);padding:.5rem 0;resize:vertical;outline:none;line-height:1.9}
+.card textarea:focus{border-color:var(--gold-d);box-shadow:0 1px 0 var(--gold-d)}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:1rem}
+.muted{color:var(--soft);font-size:.92rem}
+.q-prompt{font-size:1.3rem;line-height:1.7}
+
+/* quiz */
+.quiz-q{margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.quiz-q:first-child{border-top:0;padding-top:0;margin-top:0}
+.quiz-q .qt{direction:ltr;text-align:left;font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;line-height:1.4}
+.quiz-q .qn{font-family:"Jost",sans-serif;font-size:.68rem;letter-spacing:.2em;color:var(--gold-d);margin-bottom:.3rem;direction:ltr;text-align:left}
+.opts{display:grid;gap:.6rem;margin-top:.9rem}
+.opt{direction:ltr;text-align:left;width:100%;border:1px solid var(--ink);background:var(--bone);color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:500;line-height:1.4;padding:.65rem 1rem;cursor:pointer;display:flex;gap:.8rem;transition:background .3s,color .3s,border-color .3s;-webkit-tap-highlight-color:transparent}
+.opt b{font-family:"Jost",sans-serif;font-size:.7rem;letter-spacing:.1em;color:var(--gold-d);padding-top:.35rem;min-width:1.2rem}
+.opt:not(:disabled):hover{background:var(--paper);border-color:var(--gold-d)}
+.opt:disabled{cursor:default}
+.opt.right{background:#2f5d3a;border-color:#2f5d3a;color:#fff}.opt.right b{color:#d9ecd9}
+.opt.wrong{background:#9a3a2a;border-color:#9a3a2a;color:#fff}.opt.wrong b{color:#f3d6cf}
+.opt.dim{opacity:.55}
+.fb{margin-top:.9rem;padding:.8rem 1rem;background:var(--paper);outline:1px solid var(--line);border-inline-start:4px solid var(--gold);animation:fadein .5s var(--ease)}
+.fb.ok{border-inline-start-color:#2f5d3a}.fb.bad{border-inline-start-color:#9a3a2a}
+.fb strong{display:block;margin-bottom:.2rem}
+.score{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);padding-top:1rem}
+.score .big{font-family:"Cormorant Garamond",serif;font-size:2.6rem;font-weight:300;line-height:1;direction:ltr}
+.score .big em{color:var(--gold);font-style:italic}
+
+/* footer */
+.ftr{background:var(--moss);color:var(--bone);padding:clamp(3rem,6vw,5rem) var(--pad) 1.6rem;text-align:center}
+.ftr .btn{color:var(--bone);border-color:var(--bone);margin:.4rem;animation:none;padding:.7rem 2rem;font-size:1.1rem}
+.ftr .btn::before{background:var(--bone)}.ftr .btn:hover{color:var(--ink)}
+.ftr .tip{max-width:34rem;margin:1.6rem auto 0;color:#cfc7b7}
+.ftr .col{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(239,232,220,.2);color:#a9a393;font-size:.85rem}
+
+/* index cards */
+.phase{display:flex;align-items:center;gap:1rem;margin:clamp(2.2rem,4vw,3.5rem) 0 1.2rem}
+.phase h3{font-size:1.15rem;font-weight:700;white-space:nowrap}
+.phase::after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.1rem}
+.lc{position:relative;display:flex;flex-direction:column;gap:.3rem;background:var(--paper);outline:1px solid var(--line);outline-offset:-.5rem;padding:1.4rem 1.4rem 1.2rem;min-height:11rem;box-shadow:0 18px 30px -26px rgba(36,29,23,.5);transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.lc.avail:hover{transform:translateY(-.35rem);box-shadow:0 34px 40px -26px rgba(36,29,23,.45)}
+.lc .n{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.6rem;font-weight:300;color:var(--gold);line-height:1;direction:ltr;text-align:right}
+.lc h4{font-size:1.2rem;line-height:1.55;font-weight:700;margin:.2rem 0}
+.lc .meta{font-size:.95rem;color:var(--soft);line-height:1.6}
+.lc .tag{position:absolute;top:1.1rem;left:1.1rem;font-size:.82rem;border:1px solid var(--line);padding:0 .6rem;background:var(--bone);line-height:1.6}
+.lc .tag.today{background:var(--terra);color:#fff;border-color:var(--terra)}
+.lc .tag.lab{border-style:dashed}
+.lc .acts{margin-top:auto;padding-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.lc .acts a,.lc .acts span{flex:1;min-width:6rem;text-align:center;border:1px solid var(--ink);padding:.15rem .6rem;font-weight:700;font-size:1rem;line-height:1.7}
+.lc .acts a{transition:background .4s,color .4s}.lc .acts a:hover{background:var(--ink);color:var(--bone)}
+.lc .acts span.locked{border-color:var(--line);color:#9b9183;border-style:dashed;font-weight:400}
+.lc.locked{background:#e9e1d4;box-shadow:none}.lc.locked h4,.lc.locked .n{opacity:.55}
+.lc.lab{background:transparent;outline-style:dashed}
+.lc.mock{background:var(--moss);color:var(--bone);outline-color:rgba(239,232,220,.3)}.lc.mock .meta{color:#c9c1b1}.lc.mock .tag{background:transparent;color:var(--bone);border-color:rgba(239,232,220,.4)}
+.lc.done::after{content:"";position:absolute;inset:auto auto 1.2rem 1.2rem}
+.badge{font-size:.85rem;color:#2f5d3a;font-weight:700}
+
+/* practical extras */
+.btn.colab{background:var(--ink);color:var(--bone);margin-top:1rem}
+.btn.colab::before{background:var(--gold-d)}
+.btn.colab:hover{color:#fff}
+
+@media (max-width:760px){
+ body{font-size:1.12rem}
+ .hdr{grid-template-columns:1fr 1fr;row-gap:1rem}
+ .hdr .mark{grid-column:1/-1;grid-row:1}
+ .hdr nav{font-size:.9rem}
+ .hero{grid-template-columns:1fr;text-align:center;justify-items:center}
+ .hero .rule{margin-inline:auto;transform-origin:center}
+ .hero .facts{justify-content:center}
+ .hero .arch{order:-1;width:min(78%,15rem)}
+ .hero .arch+figcaption{display:none}
+ .pair{grid-template-columns:1fr}
+ .gl,.gl tbody,.gl tr,.gl td{display:block}
+ .gl thead{display:none}
+ .gl tr{padding:.7rem .9rem;border-bottom:1px solid var(--ink)}
+ .gl td{border:0;padding:.1rem 0}
+ .gl td:first-child{white-space:normal;font-size:1.4rem}
+ .gl td:nth-child(3)::before{content:"مثال: ";color:var(--gold-d)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none}}
+
+.concept h2,.sec-h h2,.hero h1{text-wrap:balance}
+.try .q{overflow-wrap:anywhere}
+
+.steps,.sum ol{list-style:none;counter-reset:n;padding-inline-start:0!important}
+.steps li,.sum li{counter-increment:n;position:relative;padding-inline-start:2.4rem}
+.steps li::before,.sum li::before{content:counter(n);position:absolute;inset-inline-start:0;top:-.1rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.5rem;color:var(--gold-d)}
+.sum li::before{color:#c8a568}
+</style><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript></head><body><div class="progress" aria-hidden="true"></div><a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="hdr"><nav aria-label="التنقل"><a href="./">كل الدروس</a></nav><a class="mark" href="./" aria-label="الدروس اليومية"><small>KAUST ACADEMY</small>Stage 2</a><nav class="end" aria-label="روابط"><a href="https://tegnh.github.io/kaust-stage2-quiz/">الاختبار</a></nav></header><main id="main"><section class="hero" id="cover"><div><p class="caps kick">Lesson 01 · الأحد · 13 · ديسمبر · 2026</p><h1>أساس الـ <em>Machine Learning</em></h1><div class="rule"></div><p class="lede">الـ Model والـ Loss والـ Optimizer — قبل أي خوارزمية، لازم تفهم الدورة اللي تشتغل عليها كل نماذج الـ ML: بيانات ← Model ← Loss ← Optimizer، وتتكرر. هذا الدرس يبني الأساس اللي بيجي عليه كل شي في Stage 2.</p><p class="facts"><span>رقم الدرس: <b>01</b></span><span>التاريخ: <b>الأحد 13 ديسمبر 2026</b></span><span><b>Day 1 · الشرائح 1–14</b></span><span>المدة: <b>~60 دقيقة</b></span></p><button class="btn" id="enterBtn" type="button" aria-expanded="false" aria-controls="content">ادخل</button></div><figure><div class="arch"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="لوحة: شمس بلون الطين وإناء داكن فيه نبتة رفيعة"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d6c0"/><stop offset="1" stop-color="#d3c1a5"/></linearGradient><radialGradient id="sun" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#d27850"/><stop offset="1" stop-color="#b95a35"/></radialGradient><radialGradient id="brass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9d49a"/><stop offset="1" stop-color="#8f6f3c"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .14  0 0 0 0 .11  0 0 0 0 .09  0 0 0 .55 0"/></filter></defs><rect width="400" height="500" fill="url(#wall)"/><circle cx="200" cy="205" r="104" fill="url(#sun)"/><rect y="418" width="400" height="82" fill="#c9b595"/><rect y="416" width="400" height="3" fill="#a8916c" opacity=".6"/><ellipse cx="205" cy="424" rx="64" ry="8" fill="#241d17" opacity=".25"/><ellipse cx="318" cy="424" rx="22" ry="4" fill="#241d17" opacity=".2"/><circle cx="318" cy="404" r="19" fill="url(#brass)"/><path d="M200 292 C206 250 190 205 208 150 C214 128 212 112 204 92" fill="none" stroke="#241d17" stroke-width="2.2" stroke-linecap="round"/><g fill="#241d17"><ellipse cx="190" cy="236" rx="15" ry="5.5" transform="rotate(-38 190 236)"/><ellipse cx="216" cy="212" rx="15" ry="5.5" transform="rotate(34 216 212)"/><ellipse cx="193" cy="184" rx="14" ry="5" transform="rotate(-42 193 184)"/><ellipse cx="219" cy="160" rx="13" ry="5" transform="rotate(38 219 160)"/><ellipse cx="198" cy="132" rx="11" ry="4.4" transform="rotate(-45 198 132)"/><ellipse cx="212" cy="108" rx="9" ry="3.8" transform="rotate(30 212 108)"/></g><path d="M178 292 L222 292 L222 300 C250 318 262 352 258 384 C256 404 244 420 226 422 L176 422 C158 420 146 404 144 384 C140 352 152 318 178 300 Z" fill="#241d17"/><path d="M164 330 C158 352 160 380 166 398" fill="none" stroke="#6d6255" stroke-width="3" opacity=".35" stroke-linecap="round"/><rect width="400" height="500" filter="url(#grain)" opacity=".16"/></svg></div><figcaption class="caps">Lesson 01 — Day 1 · الشرائح 1–14</figcaption></figure></section><div id="content" hidden><section class="sec"><div class="read"><div class="sec-h"><p class="caps">N° 01 — The Lesson</p><h2>محتويات <em>الدرس</em></h2><p>8 مفاهيم. لكل مفهوم: ليش؟ ثم تشبيه، تعريف بصياغة الاختبار، مثال تحسبه بيدك، وفخ الاختبار.</p></div><nav class="toc" aria-label="فهرس الدرس"><a href="#c1"><i>01</i> وش هو الـ <span class="en" dir="ltr">Machine Learning</span>؟</a><a href="#c2"><i>02</i> أنواع البيانات: <span class="en" dir="ltr">Structured</span> و <span class="en" dir="ltr">Unstructured</span></a><a href="#c3"><i>03</i> أنواع الـ ML الثلاثة</a><a href="#c4"><i>04</i> العمود الأول: الـ <span class="en" dir="ltr">Hypothesis</span> (الـ <span class="en" dir="ltr">Model</span>)</a><a href="#c5"><i>05</i> العمود الثاني: الـ <span class="en" dir="ltr">Loss Function</span></a><a href="#c6"><i>06</i> العمود الثالث: الـ <span class="en" dir="ltr">Optimizer</span></a><a href="#c7"><i>07</i> كيف يشتغل الـ <span class="en" dir="ltr">Gradient Descent</span>؟</a><a href="#c8"><i>08</i> الدورة الكاملة: الـ <span class="en" dir="ltr">Learning Loop</span></a></nav><section class="concept" id="c1"><div class="num" data-reveal>01</div><h2 data-reveal>وش هو الـ <span class="en" dir="ltr">Machine Learning</span>؟</h2><p class="slides">الشريحة 4</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>تخيّل تبي برنامج يفرز الإيميلات إلى <span class="en" dir="ltr">spam</span> وغير spam. بالطريقة التقليدية لازم أنت تكتب مئات القواعد بيدك («إذا فيه كلمة مجاني ← spam»)، والمحتالين يغيّرون أسلوبهم كل يوم فتنكسر قواعدك. الفكرة الجديدة: بدل ما أنت تكتب القواعد، نعطي الكمبيوتر أمثلة (إيميلات + الجواب الصحيح لكل واحد) ونخليه <b>هو</b> يطلّع القواعد.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>الوصفة والطبّاخ. في البرمجة التقليدية أنا أعطيك الوصفة والمكونات وتطلع لك الأكلة. في الـ ML أعطيك أكلات جاهزة مع مكوناتها، وأنت تتذوق وتخمّن الوصفة، وبعدين تستخدم الوصفة اللي طلّعتها على أكلات جديدة.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">Machine Learning is the field of study that gives computers the ability to learn (using data) without being explicitly programmed.</p><p class="ar">الـ ML هو مجال يخلّي الكمبيوتر يتعلّم من البيانات بدون ما نبرمج له القواعد صراحةً.</p></div><div class="pair"><div><span class="muted">البرمجة التقليدية (Traditional)</span><b class="eq">Rules + Data = Answers</b></div><div><span class="muted">الـ Machine Learning</span><b class="eq">Data + Answers = Rules</b></div></div></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">عندك هذي الأمثلة على شكل (x ← y): ‏1←3، ‏2←5، ‏3←7. ما أعطيناك القاعدة. طلّعها بيدك، وبعدين توقّع قيمة y لما x = 10.</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a">القاعدة: <span class="en">y = 2x + 1</span> (كل ما x زاد 1، الـ y يزيد 2، وعند x=0 تطلع 1). عند x=10: ‏2×10+1 = <b>21</b>.<br>لاحظ: أعطيناك <span class="en">Data</span> (قيم x) + <span class="en">Answers</span> (قيم y) وأنت طلّعت <span class="en">Rules</span> — هذا بالضبط الـ ML. الـ Model يسوي نفس الشي لكن بشكل تلقائي ومع بيانات أكبر وأعقد.</div></details></div></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p>في الاختبار يعكسون الترتيب. التقليدي: <span class="en">Rules + Data = Answers</span>. الـ ML: <span class="en">Data + Answers = Rules</span>. يعني اللي «يطلع» في الـ ML هو الـ Rules. وانتبه: ML ما يعني بدون كود؛ يعني القواعد تتعلمها الآلة من البيانات.</p></div></div></section><section class="concept" id="c2"><div class="num" data-reveal>02</div><h2 data-reveal>أنواع البيانات: <span class="en" dir="ltr">Structured</span> و <span class="en" dir="ltr">Unstructured</span></h2><p class="slides">الشريحة 5</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>قبل ما تختار طريقة، لازم تعرف شكل بياناتك، لأن كل نوع بيانات له أدوات تناسبه. هذا سؤال سهل في الاختبار إذا حفظت التصنيف.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>ملف الإكسل مقابل مجلد الصور. جدول الإكسل مرتب صفوف وأعمدة وتقدر تفرزه مباشرة. مجلد صور أو تسجيلات صوتية ما فيه ترتيب جاهز، لازم تستخرج المعنى منه أول.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">Structured data is organized in rows and columns (tabular data, time-series). Unstructured data has complex formats (text, images and video, audio).</p><p class="ar">الـ Structured: صفوف وأعمدة (جداول، وبيانات مرتبطة بالوقت). الـ Unstructured: صيغ معقدة (نصوص، صور وفيديو، صوت).</p></div><table class="tbl-sm"><tr><th>النوع</th><th>أمثلة من الشرائح</th></tr><tr><td><span class="en">Tabular</span></td><td>Spreadsheets و SQL databases — الأعمدة = <span class="en">Features</span>، والصفوف = <span class="en">Samples</span></td></tr><tr><td><span class="en">Time-Series</span></td><td>أسعار الأسهم، الطقس، حساسات IoT</td></tr><tr><td><span class="en">Text</span></td><td>إيميلات، تغريدات، مستندات (NLP)</td></tr><tr><td><span class="en">Images &amp; Video</span></td><td>صور طبية، كاميرات مراقبة، Face ID</td></tr><tr><td><span class="en">Audio</span></td><td>أوامر صوتية، معالجة الموسيقى</td></tr></table><p style="margin-top:.8rem">ملاحظة الشريحة: الـ ML ممتاز مع الـ <span class="en">Structured</span>، والـ Deep Learning يسيطر على الـ <span class="en">Unstructured</span>.</p></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">صنّف كل واحد: (أ) جدول رواتب موظفين (ب) سعر سهم كل يوم (ج) تغريدات (د) صور أشعة (هـ) تسجيل صوتي لأوامر صوتية.</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a">(أ) Structured — Tabular. (ب) Structured — Time-Series (بيانات مرتبطة بالوقت). (ج) Unstructured — Text. (د) Unstructured — Images. (هـ) Unstructured — Audio.</div></details></div></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p>الـ <span class="en">Time-Series</span> تنحسب Structured مو Unstructured. وفي الجدول: الصفوف = <span class="en">Samples</span> والأعمدة = <span class="en">Features</span> (لا تعكسها).</p></div></div></section><section class="concept" id="c3"><div class="num" data-reveal>03</div><h2 data-reveal>أنواع الـ ML الثلاثة</h2><p class="slides">الشرائح 6–8</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>أول سؤال تسأله لنفسك قبل أي مشروع: هل عندي «إجابات صحيحة» (labels) لبياناتي؟ الجواب يحدد نوع التعلّم كله.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>المذاكرة. <span class="en">Supervised</span> = تذاكر من ورقة أسئلة معها الإجابات. <span class="en">Unsupervised</span> = أعطوك كومة أوراق بدون إجابات وتصنّفها حسب التشابه. <span class="en">Reinforcement</span> = طفل يتعلم لعبة بالتجربة: يصيب فيكسب نقطة، يخطئ فيخسر.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">Supervised: we have input data X and target labels y; the goal is to learn a mapping f(x) ≈ y. Unsupervised: we only have X (no labels); the goal is to discover hidden structures. Reinforcement: an agent takes actions in an environment to maximize cumulative reward.</p><p class="ar">المعنى: Supervised عندنا X و y ونتعلم الربط بينهم. Unsupervised عندنا X بس ونكتشف الأنماط. Reinforcement وكيل (Agent) يجرّب أفعال في بيئة (Environment) عشان يجمع أكبر مكافأة (Reward).</p></div><table class="tbl-sm"><tr><th>النوع</th><th>الهدف</th><th>مثال الشريحة</th></tr><tr><td><span class="en">Regression</span></td><td>توقّع قيمة مستمرة (رقم)</td><td>السعر (Price)</td></tr><tr><td><span class="en">Classification</span></td><td>توقّع فئة محددة</td><td>Spam Classification</td></tr><tr><td><span class="en">Clustering</span></td><td>تجميع الأمثلة المتشابهة</td><td>تقسيم العملاء (customer segmentation)</td></tr><tr><td><span class="en">Dimensionality Reduction</span></td><td>تقليل عدد الـ features</td><td>100D ← 2D للرسم</td></tr><tr><td><span class="en">Reinforcement</span></td><td>تعلّم بالتجربة والمكافأة</td><td>AlphaZero، Robot navigation، Trading bots، RLHF</td></tr></table></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">صنّف (Supervised-Regression / Supervised-Classification / Unsupervised-Clustering / Unsupervised-Dimensionality Reduction / Reinforcement): (أ) توقّع سعر شقة (ب) تحديد إذا الإيميل spam (ج) تقسيم عملاء متجر إلى مجموعات بدون تصنيف مسبق (د) تقليل 100 عمود إلى 2 للرسم (هـ) روبوت يتعلم يمشي بالتجربة والمكافأة.</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a">(أ) Supervised — Regression (الناتج رقم). (ب) Supervised — Classification (فئتين). (ج) Unsupervised — Clustering (ما فيه labels). (د) Unsupervised — Dimensionality Reduction. (هـ) Reinforcement Learning.</div></details></div></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p>الفرق بين <span class="en">Regression</span> و <span class="en">Classification</span> هو نوع الـ y: رقم مستمر = Regression، فئة محددة = Classification. وكلمة <span class="en">Clustering</span> دايماً معناها ما فيه labels. والـ <span class="en">RLHF</span> (ضبط النماذج اللغوية بتفضيلات البشر) مذكور في الشريحة كمثال على Reinforcement.</p></div></div></section><section class="concept" id="c4"><div class="num" data-reveal>04</div><h2 data-reveal>العمود الأول: الـ <span class="en" dir="ltr">Hypothesis</span> (الـ <span class="en" dir="ltr">Model</span>)</h2><p class="slides">الشرائح 9–10</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>عشان نتوقّع لازم نحتاج دالة تحوّل المدخلات إلى توقّع. وهذي الدالة لازم يكون فيها «أرقام قابلة للتعديل»، وإلا ما نقدر نخليها تتعلّم.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>الـ Model مثل جهاز فيه مفاتيح ضبط (knobs). شكل الجهاز هو نوع الـ Model، ومفاتيحه هي الـ <span class="en">parameters</span>. التدريب = ضبط المفاتيح لين يعطي أحسن نتيجة.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">The hypothesis (model) is the mathematical function that maps inputs to predictions: ŷ = f(x). It contains parameters (weights) that determine its behavior. A model is “trained” when these parameters are updated to fit data.</p><p class="ar">الـ Model دالة رياضية تحوّل المدخل x إلى توقّع ŷ (نقراها y-hat). فيها parameters (أوزان) تحدد سلوكها، ويصير «مدرَّب» لما تتحدث هذي الأوزان لتناسب البيانات.</p></div><table class="tbl-sm"><tr><th>الـ Model</th><th>الصيغة في الشريحة</th></tr><tr><td><span class="en">Linear Regression</span></td><td><span class="en">ŷ = wx + b</span></td></tr><tr><td><span class="en">Decision Tree</span></td><td><span class="en">ŷ = tree(x)</span></td></tr><tr><td><span class="en">Neural Network</span></td><td><span class="en">ŷ = σ(W₂ σ(W₁ x))</span></td></tr></table><p style="margin-top:.8rem">الـ Model ممكن يكون بسيط (Linear) أو معقد (Non-linear).</p></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">عندك Model: <span class="en" dir="ltr">ŷ = 2x + 1</span>. (1) وش هي الـ parameters؟ (2) لو <span class="en" dir="ltr">x = 5</span> كم <span class="en" dir="ltr">ŷ</span>؟ (3) لو القيمة الحقيقية <span class="en" dir="ltr">y = 12</span> كم الخطأ <span class="en" dir="ltr">(y − ŷ)</span>؟</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a">(1) الـ parameters هي w = 2 و b = 1. (2) ŷ = 2×5 + 1 = <b>11</b>. (3) الخطأ = 12 − 11 = <b>1</b>.</div></details></div></div><div class="blk" data-reveal><div class="lbl">كود مختصر</div><pre class="code" dir="ltr"><code>from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()          <span class="c"># instantiate: نسوي الـ Model (الـ Hypothesis)</span>
+model.fit(X_train, y_train)         <span class="c"># fit: هنا يتعلم الـ parameters من البيانات (التدريب)</span>
+y_pred = model.predict(X_test)      <span class="c"># predict: يطلع ŷ لبيانات جديدة</span></code></pre><p class="src">المصدر: Labs/Day_1/Day1_Lab1_ScikitLearnBasics.ipynb — خلية Linear Regression</p></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p>الـ <span class="en">parameters</span> هي اللي تتغير أثناء التدريب. وأي شي يحوّل x إلى ŷ ويحتوي parameters يسمى Hypothesis، سواء Linear أو Tree أو Neural Network.</p></div></div></section><section class="concept" id="c5"><div class="num" data-reveal>05</div><h2 data-reveal>العمود الثاني: الـ <span class="en" dir="ltr">Loss Function</span></h2><p class="slides">الشريحة 11</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>كيف يعرف الـ Model إنه غلطان وكم؟ نحتاج رقم واحد يلخّص كل الأخطاء، وإلا ما فيه شي نحسّنه.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>المصحّح (الشريحة تسميه <span class="en">The Critic</span>). يعطيك درجة خطأ: كل ما قلّت كان أحسن، مثل عدّاد الأخطاء في الاختبار.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">A loss function is a differentiable function J(θ) that quantifies the cost of the model's errors. Goal: find model parameters θ that minimize J(θ). Lower loss = better model.</p><p class="ar">دالة قابلة للاشتقاق J(θ) تحسب «تكلفة» أخطاء الـ Model. هدفنا نلقى θ اللي تقلل J(θ). كل ما قلّت الخسارة، الـ Model أحسن.</p></div><table class="tbl-sm"><tr><th>نوع المهمة</th><th>الـ Loss (حسب الشريحة)</th></tr><tr><td><span class="en">Regression</span></td><td><span class="en">Mean Squared Error (MSE)</span></td></tr><tr><td><span class="en">Classification</span></td><td><span class="en">Cross-Entropy Loss (Logloss)</span></td></tr></table><p style="margin-top:.8rem">الشريحة ترسم المسافات الحمراء بين النقطة الحقيقية وتوقّع الـ Model؛ الـ loss يجمع هذي المسافات (مطلقة أو مربعة).</p></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">عندك نقطتين: <span class="en" dir="ltr">(x=1, y=3)</span> و <span class="en" dir="ltr">(x=2, y=7)</span>. احسب MSE لـ <span class="en" dir="ltr">Model A: ŷ = 2x</span>، وبعدين لـ <span class="en" dir="ltr">Model B: ŷ = 2x + 1</span>. أي واحد أحسن؟  (الـ MSE = متوسط مربعات الأخطاء)</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a">Model A: التوقعات 2 و 4 ← الأخطاء 1 و 3 ← المربعات 1 و 9 ← MSE = (1+9)/2 = <b>5</b>.<br>Model B: التوقعات 3 و 5 ← الأخطاء 0 و 2 ← المربعات 0 و 4 ← MSE = (0+4)/2 = <b>2</b>.<br>Model B أحسن لأن الـ loss أقل.</div></details></div></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p><span class="en">MSE</span> للـ Regression و <span class="en">Cross-Entropy (Logloss)</span> للـ Classification. و«أقل Loss = أحسن Model». والـ loss لازم يكون <span class="en">differentiable</span> (قابل للاشتقاق) عشان نقدر نحسب الـ gradient منه.</p></div></div></section><section class="concept" id="c6"><div class="num" data-reveal>06</div><h2 data-reveal>العمود الثالث: الـ <span class="en" dir="ltr">Optimizer</span></h2><p class="slides">الشريحة 12</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>عرفنا إن الـ Model غلطان وكم الخطأ. طيب كيف نغيّر الـ parameters عشان الخطأ ينقص؟ نحتاج طريقة منظّمة لتحديث θ.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>المعلّم (الشريحة تسميه <span class="en">The Teacher</span>). المصحّح يعطيك الدرجة، والمعلّم يقول لك وين تعدّل عشان تتحسن.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">The optimizer is the algorithm that updates parameters θ to minimize loss J(θ).</p><p class="ar">الـ Optimizer خوارزمية تحدّث الـ parameters θ عشان تقلل الـ loss.</p></div><table class="tbl-sm"><tr><th>الطريقة</th><th>الإيجابيات</th><th>السلبيات</th></tr><tr><td><span class="en">Closed-Form Solution</span></td><td>تلقى الحل الدقيق مباشرة (instantly)</td><td>تشتغل بس مع المشاكل البسيطة؛ مستحيلة مع الـ Neural Networks</td></tr><tr><td><span class="en">Gradient Descent</span> (Iterative)</td><td>تشتغل مع أي Model؛ عامة للـ ML والـ DL</td><td>تحتاج تكرارات كثيرة (many iterations)</td></tr></table></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">تبي تدرّب Neural Network. تختار Closed-Form أو Gradient Descent؟ وليش؟</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a"><b>Gradient Descent</b>. لأن الـ Closed-Form حسب الشريحة «مستحيل» مع الـ Neural Networks ويشتغل بس مع المسائل البسيطة، بينما Gradient Descent عام ويشتغل مع أي Model، وثمنه إنه يحتاج تكرارات كثيرة.</div></details></div></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p>سؤال متكرر: أي Optimizer يصلح للـ Neural Networks؟ الجواب <span class="en">Gradient Descent</span> (iterative). والـ Closed-Form سريع بس محدود. لا تخلط بين الـ Loss (يقيس الخطأ) والـ Optimizer (يصلّحه).</p></div></div></section><section class="concept" id="c7"><div class="num" data-reveal>07</div><h2 data-reveal>كيف يشتغل الـ <span class="en" dir="ltr">Gradient Descent</span>؟</h2><p class="slides">الشريحة 13</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>الـ loss J(θ) منحنى، ونبي أوطأ نقطة فيه. بس ما نشوف المنحنى كله، نشوف الميل عند مكاننا الحالي فقط. فنمشي خطوة خطوة عكس الميل.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>واحد واقف في جبل وعيونه مغطّاة ويبي ينزل للوادي. يحس بميل الأرض تحت رجوله ويخطي خطوة باتجاه النزول، ويكرر. حجم الخطوة هو الـ <span class="en">learning rate</span>.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">Core idea: move parameters in the direction that reduces loss. 1) Compute loss. 2) Calculate gradient ∇J(θt) = ∂J/∂θ. 3) Update: θt+1 = θt − α∇J(θt). 4) Repeat until convergence (loss stops decreasing).</p><p class="ar">الفكرة: حرّك الـ parameters في الاتجاه اللي يقلل الـ loss. الخطوات: (1) احسب الـ loss (2) احسب الـ gradient أي الميل (3) حدّث θ بالمعادلة، و α هي الـ learning rate (4) كرر لين يتوقف الـ loss عن النقصان (convergence).</p></div><div class="pair"><div><span class="muted">معادلة التحديث</span><b class="eq">θ(t+1) = θ(t) − α · ∇J(θ(t))</b></div><div><span class="muted">α =</span> حجم الخطوة (learning rate)<br><span class="muted">∇J =</span> الـ gradient (الميل)</div></div><figure class="fig"><svg viewBox="0 0 300 175" role="img" aria-label="رسم يوضح نزول الـ gradient descent على منحنى J(θ)=θ²"><line x1="10" y1="160" x2="290" y2="160" stroke="#6d6255" stroke-width=".8"/><line x1="150" y1="8" x2="150" y2="160" stroke="#6d6255" stroke-width=".8" stroke-dasharray="3 3"/><polyline points="10.0,20.0 24.0,46.6 38.0,70.4 52.0,91.4 66.0,109.6 80.0,125.0 94.0,137.6 108.0,147.4 122.0,154.4 136.0,158.6 150.0,160.0 164.0,158.6 178.0,154.4 192.0,147.4 206.0,137.6 220.0,125.0 234.0,109.6 248.0,91.4 262.0,70.4 276.0,46.6 290.0,20.0" fill="none" stroke="#241d17" stroke-width="1.6"/><circle cx="262.0" cy="70.4" r="6" fill="#c4673f"/><circle cx="239.6" cy="102.7" r="5" fill="#b08a4a"/><circle cx="221.7" cy="123.3" r="5" fill="#b08a4a"/><circle cx="207.3" cy="136.5" r="5" fill="#b08a4a"/><text x="270.0" y="62.4" font-size="13" font-family="Cormorant Garamond,serif" fill="#241d17">θ0=4</text><text x="247.6" y="94.7" font-size="13" font-family="Cormorant Garamond,serif" fill="#241d17">θ1=3.2</text><text x="229.7" y="115.3" font-size="13" font-family="Cormorant Garamond,serif" fill="#241d17">θ2=2.56</text><text x="215.3" y="128.5" font-size="13" font-family="Cormorant Garamond,serif" fill="#241d17">θ3=2.048</text><text x="12" y="20" font-size="14" font-style="italic" font-family="Cormorant Garamond,serif">J(θ)=θ²</text><text x="262" y="174" font-size="12" font-family="Cormorant Garamond,serif">θ</text></svg><figcaption>كل خطوة تقرّبنا من القاع (θ=0): 4 ← 3.2 ← 2.56 ← 2.048</figcaption></figure></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">خذ <span class="en" dir="ltr">J(θ) = θ²</span> (الـ gradient = <span class="en" dir="ltr">2θ</span>). ابدأ من <span class="en" dir="ltr">θ = 4</span> و <span class="en" dir="ltr">α = 0.1</span>. احسب θ بعد خطوتين. وبعدين: ليش نطرح (−) ما نجمع؟ وش يصير لو <span class="en" dir="ltr">α = 0.5</span>؟ ولو <span class="en" dir="ltr">α = 1</span>؟</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a">الخطوة 1: gradient = 2×4 = 8 ← θ = 4 − 0.1×8 = <b>3.2</b>.<br>الخطوة 2: gradient = 2×3.2 = 6.4 ← θ = 3.2 − 0.1×6.4 = <b>2.56</b>. (نقترب من القاع θ=0)<br>نطرح لأن الـ gradient يشاور على اتجاه <b>الصعود</b>، ونحن نبي النزول.<br>α = 0.5: θ = 4 − 0.5×8 = 0 ← وصلنا القاع بخطوة وحدة (مثال مبسّط).<br>α = 1: θ = 4 − 1×8 = −4 ثم يرجع 4 ثم −4... يقفز ولا يستقر، يعني الخطوة كبيرة زيادة. (والخطوة الصغيرة جداً بطيئة.)</div></details></div></div><div class="blk" data-reveal><div class="lbl">كود مختصر</div><pre class="code" dir="ltr"><code>theta = 4.0     <span class="c"># قيمة البداية لـ θ</span>
+alpha = 0.1     <span class="c"># learning rate: حجم الخطوة</span>
+
+for step in range(3):
+    grad = 2 * theta                <span class="c"># الميل (gradient) للدالة J(θ) = θ²</span>
+    theta = theta - alpha * grad    <span class="c"># نتحرك عكس الميل</span>
+    print(step + 1, theta)
+
+<span class="c"># الناتج:</span>
+<span class="c"># 1 3.2</span>
+<span class="c"># 2 2.56</span>
+<span class="c"># 3 2.048</span></code></pre><p class="src">المصدر: مثال توضيحي مني للفكرة (مو من الـ Lab — الـ Lab ما فيه Gradient Descent يدوي)</p></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p>الإشارة <b>ناقص</b> لأننا نمشي عكس الـ gradient. والـ <span class="en">α</span> هي الـ learning rate (حجم الخطوة) مو الـ loss. ونتوقف لما يصير <span class="en">convergence</span>: الـ loss ما عاد ينقص. (وبالمعرفة العامة: α كبيرة زيادة تقفز فوق القاع، وصغيرة زيادة تبطّئ التدريب.)</p></div></div></section><section class="concept" id="c8"><div class="num" data-reveal>08</div><h2 data-reveal>الدورة الكاملة: الـ <span class="en" dir="ltr">Learning Loop</span></h2><p class="slides">الشريحة 14</p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>الحين عندنا الأجزاء الأربعة: Data و Model و Loss و Optimizer. لازم نعرف كيف تشتغل مع بعض في دورة وحدة، لأن كل تدريب لأي Model (حتى Neural Network) يمشي على نفس الدورة.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>تمرين رماية. ترمي السهم (forward)، تشوف بُعده عن الهدف (loss)، تعدّل وقفتك بناءً على الخطأ (backward + update)، وتعيد الرمي لين تصيب.</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr">Forward pass: Data → Model → Predictions → Compute loss. Backward pass: Calculate gradients → Update parameters. Repeat until loss converges (model learns)!</p><p class="ar">المرور الأمامي (Forward): البيانات تدخل الـ Model ويطلع التوقّع ثم نحسب الـ loss. المرور الخلفي (Backward): نحسب الـ gradients ثم نحدّث الـ parameters. نكرر لين الـ loss يتوقف عن النقصان.</p></div><div class="flow"><span>Data (x, y)</span><i>→</i><span>Model ŷ = fθ(x)</span><i>→</i><span>Loss J(θ)</span><i>→</i><span class="o">∇J (gradients)</span><i>→</i><span class="o">Optimizer: update θ</span><i>↺</i></div></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">رتّب هذي الخطوات بالترتيب الصحيح لدورة تدريب وحدة: (1) حدّث θ (2) احسب الـ loss J(θ) (3) أدخل x في الـ Model واطلع ŷ (4) احسب الـ gradients ∇J.</p><details class="ans"><summary>اظهر الحل بعد ما تحسبه</summary><div class="a">الترتيب: <b>3 ← 2 ← 4 ← 1</b>. أولاً Forward (3 ثم 2)، ثم Backward (4 ثم 1)، وبعدها نرجع للبداية ونكرر.</div></details></div></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p>الـ loss يُحسب في الـ <span class="en">Forward pass</span>. والـ gradients والتحديث في الـ <span class="en">Backward pass</span>. لا تحدّث θ قبل ما تحسب الـ gradients. ونكرر الدورة <b>حتى الـ convergence</b> مو مرة وحدة.</p></div></div></section></div></section><section class="sum"><div class="sec-h"><p class="caps">Summary</p><h2>الخلاصة في <em>6</em> أسطر</h2></div><ol><li>الـ ML: <span class="en">Data + Answers = Rules</span>، عكس التقليدي <span class="en">Rules + Data = Answers</span>.</li><li>البيانات: <span class="en">Structured</span> (جداول وسلاسل زمنية) و <span class="en">Unstructured</span> (نص وصور وصوت).</li><li>الأنواع: <span class="en">Supervised</span> (Regression / Classification) و <span class="en">Unsupervised</span> (Clustering / Dim. Reduction) و <span class="en">Reinforcement</span>.</li><li>الأعمدة الثلاثة: <span class="en">Model</span> (يتوقع ŷ) ← <span class="en">Loss</span> (يقيس الخطأ J(θ)) ← <span class="en">Optimizer</span> (يحدّث θ).</li><li><span class="en">Gradient Descent</span>: ‏θ ← θ − α∇J ونكرر لين الـ convergence، والـ Closed-Form مستحيل مع الـ Neural Networks.</li><li>الدورة: Forward (توقّع + loss) ثم Backward (gradients + update) ونكرر.</li></ol></section><section class="sec"><div class="wide"><div class="sec-h" data-reveal><p class="caps">Glossary</p><h2>قاموس <em>المصطلحات</em></h2><p>احفظ المصطلح بالإنجليزي مع معناه، لأن الاختبار بالإنجليزي.</p></div><div class="scroll-x" data-reveal><table class="gl"><thead><tr><th>English</th><th>المعنى بالعربي</th><th>مثال بسطر</th></tr></thead><tbody><tr><td>Machine Learning</td><td>نظام يتعلم القواعد من البيانات بدون برمجتها صراحةً</td><td>فرز spam من أمثلة إيميلات</td></tr><tr><td>Feature</td><td>عمود واحد من المدخلات يوصف العينة</td><td>عمر العميل، مساحة الشقة</td></tr><tr><td>Sample</td><td>صف واحد (مثال) في البيانات</td><td>عميل واحد في الجدول</td></tr><tr><td>Label / Target (y)</td><td>الإجابة الصحيحة اللي نبي نتوقعها</td><td>سعر الشقة الحقيقي</td></tr><tr><td>Structured Data</td><td>بيانات مرتبة صفوف وأعمدة</td><td>جدول رواتب، سعر سهم يومي</td></tr><tr><td>Unstructured Data</td><td>بيانات بصيغ معقدة (نص، صور، صوت)</td><td>تغريدات، صور أشعة</td></tr><tr><td>Supervised Learning</td><td>تعلّم بوجود X و y</td><td>توقع سعر شقة</td></tr><tr><td>Regression</td><td>توقّع قيمة مستمرة (رقم)</td><td>السعر</td></tr><tr><td>Classification</td><td>توقّع فئة محددة</td><td>spam أو لا</td></tr><tr><td>Unsupervised Learning</td><td>تعلّم بدون labels لاكتشاف الأنماط</td><td>تجميع العملاء</td></tr><tr><td>Clustering</td><td>تجميع الأمثلة المتشابهة</td><td>شرائح عملاء المتجر</td></tr><tr><td>Dimensionality Reduction</td><td>تقليل عدد الـ features مع الحفاظ على المعلومة</td><td>100D ← 2D للرسم</td></tr><tr><td>Reinforcement Learning</td><td>تعلّم بالتجربة والمكافأة عبر Agent وEnvironment</td><td>AlphaZero</td></tr><tr><td>Hypothesis (Model)</td><td>دالة تحوّل x إلى ŷ وفيها parameters</td><td>ŷ = wx + b</td></tr><tr><td>Parameters (weights)</td><td>أرقام داخل الـ Model تتغير أثناء التدريب</td><td>w و b</td></tr><tr><td>Loss Function J(θ)</td><td>دالة قابلة للاشتقاق تقيس تكلفة أخطاء الـ Model</td><td>MSE</td></tr><tr><td>MSE</td><td>متوسط مربعات الأخطاء (للـ Regression)</td><td>أخطاء 1 و 3 ← (1+9)/2 = 5</td></tr><tr><td>Cross-Entropy (Logloss)</td><td>الـ Loss المعتمد للـ Classification</td><td>توقع احتمال spam</td></tr><tr><td>Optimizer</td><td>خوارزمية تحدّث θ لتقليل الـ loss</td><td>Gradient Descent</td></tr><tr><td>Closed-Form Solution</td><td>حل مباشر دقيق، بس للمسائل البسيطة</td><td>غير ممكن للـ Neural Networks</td></tr><tr><td>Gradient</td><td>الميل ∂J/∂θ؛ يشاور على اتجاه زيادة الـ loss</td><td>2θ للدالة θ²</td></tr><tr><td>Learning Rate (α)</td><td>حجم الخطوة في كل تحديث</td><td>0.1</td></tr><tr><td>Convergence</td><td>وقت يتوقف الـ loss عن النقصان</td><td>نوقف التدريب</td></tr><tr><td>Forward Pass</td><td>البيانات ← Model ← توقعات ← loss</td><td>احسب ŷ ثم J</td></tr><tr><td>Backward Pass</td><td>حساب الـ gradients ثم تحديث الـ parameters</td><td>θ ← θ − α∇J</td></tr></tbody></table></div></div></section><section class="sec"><div class="read" data-reveal><div class="card"><p class="caps">Explain it</p><h2 style="font-weight:400;font-size:2rem;margin:.3rem 0 .6rem">اشرحها بكلامك</h2><p class="q-prompt">اشرح بكلامك: وش الفرق بين البرمجة التقليدية والـ Machine Learning؟ وكيف يشتغل الـ Model والـ Loss والـ Optimizer مع بعض في دورة التدريب؟ استخدم مثال من عندك (مو من الدرس).</p><textarea id="explainText" data-key="1" data-prefix="شرحي للدرس 1 — Machine Learning Foundations (شرائح 1–14):" placeholder="اكتب شرحك هنا بكلماتك…" aria-label="شرحك"></textarea><div class="row"><span class="muted" id="saveState">مسودتك تنحفظ تلقائياً في جهازك</span><button class="btn small gold" id="copyBtn" type="button">📋 انسخ شرحي</button></div><p class="muted" style="margin-top:.8rem">انسخ شرحك وأرسله لي لأصحح لك الأخطاء.</p></div></div></section><section class="sec"><div class="read" data-reveal><div class="sec-h"><p class="caps">Mini Quiz</p><h2>اختبار <em>مصغر</em></h2><p>5 أسئلة بالإنجليزي مثل الاختبار. بعد كل إجابة يظهر الشرح بالعربي.</p></div><div id="quiz" aria-live="polite"></div></div></section></div></main><footer class="ftr"><a class="btn" href="./">كل الدروس</a><a class="btn" href="https://tegnh.github.io/kaust-stage2-quiz/">افتح اختبار الـ 100 سؤال</a><a class="btn" href="practical-01.html">الدرس العملي ←</a><p class="tip">💡 تدرب على أسئلة Day 1 في الاختبار الكبير بعد هذا الدرس.</p><p class="col caps">KAUST Academy · Stage 2 · Lesson 01</p></footer><script>window.LESSON_QUIZ={"id":1,"questions":[{"q":"Which equation describes the traditional programming approach?","options":["Rules + Data = Answers","Data + Answers = Rules","Data + Rules = Model","Answers + Rules = Data"],"answer":"Rules + Data = Answers","explain":"التقليدي: أنت تكتب الـ \u003cspan class=\"en\">Rules\u003c/span> وتعطيها \u003cspan class=\"en\">Data\u003c/span> فتطلع \u003cspan class=\"en\">Answers\u003c/span>. أما الـ ML فهو العكس: \u003cspan class=\"en\">Data + Answers = Rules\u003c/span>."},{"q":"A system learns from labeled examples to predict the price of a house. This task is:","options":["Supervised learning — regression","Supervised learning — classification","Unsupervised learning — clustering","Reinforcement learning"],"answer":"Supervised learning — regression","explain":"فيه \u003cspan class=\"en\">labels\u003c/span> (الأسعار الحقيقية) يعني Supervised. والسعر رقم مستمر يعني \u003cspan class=\"en\">Regression\u003c/span> مو Classification."},{"q":"What does the loss function J(θ) do?","options":["It quantifies the cost of the model's errors","It updates the parameters θ","It maps the inputs x to predictions ŷ","It splits the data into train and test sets"],"answer":"It quantifies the cost of the model's errors","explain":"الـ \u003cspan class=\"en\">Loss\u003c/span> يقيس تكلفة الأخطاء (المصحّح). تحديث θ شغل الـ \u003cspan class=\"en\">Optimizer\u003c/span>، وتحويل x إلى ŷ شغل الـ \u003cspan class=\"en\">Model\u003c/span>."},{"q":"In gradient descent, θ = 5, the gradient ∇J = 2, and the learning rate α = 0.1. What is the new θ after one update?","options":["4.8","5.2","4.9","3"],"answer":"4.8","explain":"θ الجديدة = 5 − 0.1×2 = \u003cb>4.8\u003c/b>. الخيار 5.2 جمع بدل ما يطرح. الخيار 4.9 نسي يضرب في الـ gradient. الخيار 3 نسي الـ learning rate."},{"q":"Which step belongs to the backward pass of the learning loop?","options":["Calculate the gradients and update the parameters","Feed the data into the model to get predictions","Compute the loss between ŷ and the true y","Split the dataset into train and test"],"answer":"Calculate the gradients and update the parameters","explain":"حسب الشريحة 14: الـ \u003cspan class=\"en\">Forward pass\u003c/span> = البيانات ← Model ← توقعات ← loss. والـ \u003cspan class=\"en\">Backward pass\u003c/span> = حساب الـ gradients وتحديث الـ parameters."}]};</script><script>
+(function(){
+"use strict";
+var D=document;
+function $(s,r){return (r||D).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s));}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+window.__store=store;
+/* scroll reveal */
+function initReveal(){
+  var els=$$("[data-reveal]");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.setAttribute("data-revealed","");});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.setAttribute("data-revealed","");io.unobserve(en.target);}});},{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(e){io.observe(e);});
+  window.__revealAll=function(){els.forEach(function(e){e.setAttribute("data-revealed","");});};
+}
+/* enter */
+function initEnter(){
+  var b=$("#enterBtn"),c=$("#content");
+  if(!b||!c)return;
+  b.addEventListener("click",function(){
+    if(c.hidden){
+      c.hidden=false;
+      c.style.animation="fadein 1.1s cubic-bezier(.2,.6,.2,1) both";
+      b.setAttribute("aria-expanded","true");
+      b.textContent="أنت داخل الدرس \u2193";
+      initReveal();
+    }
+    setTimeout(function(){c.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});},60);
+  });
+}
+/* crypto shuffle */
+function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n,x;do{crypto.getRandomValues(a);x=a[0];}while(x>=lim);return x%n;}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+window.__shuffle=shuffle;
+/* quiz */
+function initQuiz(){
+  var root=$("#quiz"),data=window.LESSON_QUIZ;
+  if(!root||!data)return;
+  var L="ABCD",answered,correct,order;
+  function render(){
+    root.innerHTML="";answered=0;correct=0;
+    order=shuffle(data.questions.map(function(_,i){return i;}));
+    order.forEach(function(qi,pos){
+      var q=data.questions[qi],wrap=D.createElement("div");wrap.className="quiz-q";
+      var n=D.createElement("div");n.className="qn";n.textContent="QUESTION "+(pos+1)+" / "+order.length;
+      var t=D.createElement("div");t.className="qt";t.textContent=q.q;
+      var ul=D.createElement("div");ul.className="opts";
+      var fb=D.createElement("div");fb.setAttribute("aria-live","polite");
+      var opts=shuffle(q.options);
+      opts.forEach(function(text,k){
+        var o=D.createElement("button");o.type="button";o.className="opt";
+        var l=D.createElement("b");l.textContent=L[k];var s=D.createElement("span");s.textContent=text;
+        o.appendChild(l);o.appendChild(s);
+        o.addEventListener("click",function(){
+          var ok=(text===q.answer); /* check by content, not by position */
+          $$(".opt",ul).forEach(function(b){b.disabled=true;var bt=$("span",b).textContent;if(bt===q.answer)b.classList.add("right");else if(b===o)b.classList.add("wrong");else b.classList.add("dim");});
+          fb.className="fb "+(ok?"ok":"bad");
+          fb.innerHTML="<strong>"+(ok?"\u2713 صح":"\u2717 غلط")+"</strong>";
+          var p=D.createElement("div");p.innerHTML=q.explain;fb.appendChild(p);
+          answered++;if(ok)correct++;update();
+        });
+        ul.appendChild(o);
+      });
+      wrap.appendChild(n);wrap.appendChild(t);wrap.appendChild(ul);wrap.appendChild(fb);root.appendChild(wrap);
+    });
+    var sc=D.createElement("div");sc.className="score";sc.id="quizScore";
+    sc.innerHTML='<div><div class="muted" id="quizMsg">جاوب على الأسئلة الخمسة</div><div class="big"><span id="qCorrect">0</span> <em>/</em> '+data.questions.length+'</div></div>';
+    var rb=D.createElement("button");rb.type="button";rb.className="btn small";rb.id="quizRetry";rb.textContent="أعد المحاولة (ترتيب جديد)";rb.hidden=true;
+    rb.addEventListener("click",function(){render();root.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});});
+    sc.appendChild(rb);root.appendChild(sc);
+  }
+  function update(){
+    $("#qCorrect").textContent=correct;
+    if(answered===data.questions.length){
+      var m=correct===data.questions.length?"ممتاز! كل الإجابات صح":(correct>=4?"قريب جداً، راجع الغلط":(correct>=3?"مقبول، راجع الأفخاخ وأعد المحاولة":"أعد قراءة الدرس ثم جرّب مرة ثانية"));
+      $("#quizMsg").textContent=m;$("#quizRetry").hidden=false;
+      var all=store.get("kaust_s2_lessons_v1")||{};all[data.id]={score:correct,total:data.questions.length,at:Date.now()};store.set("kaust_s2_lessons_v1",all);
+    }
+  }
+  render();
+}
+/* explain */
+function initExplain(){
+  var ta=$("#explainText");if(!ta)return;
+  var key="kaust_s2_explain_"+ta.getAttribute("data-key"),cp=$("#copyBtn"),st=$("#saveState");
+  var d=store.get(key);if(d&&d.text)ta.value=d.text;
+  var t;ta.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){store.set(key,{text:ta.value,at:Date.now()});st.textContent="تم حفظ المسودة في جهازك";},400);});
+  cp.addEventListener("click",function(){
+    var txt=ta.getAttribute("data-prefix")+"\n\n"+ta.value;
+    function done(ok){cp.textContent=ok?"تم النسخ \u2713":"انسخ يدوياً (حدد النص)";setTimeout(function(){cp.textContent="📋 انسخ شرحي";},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},function(){fallback();});}else fallback();
+    function fallback(){var x=D.createElement("textarea");x.value=txt;x.style.cssText="position:fixed;opacity:0;top:0";D.body.appendChild(x);x.focus();x.select();x.setSelectionRange(0,99999);var ok=false;try{ok=D.execCommand("copy");}catch(e){}x.remove();done(ok);}
+  });
+}
+/* index */
+function arDate(iso){
+  var p=iso.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]));
+  var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],ms=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  return days[d.getUTCDay()]+" "+p[2]+" "+ms[p[1]-1]+" "+p[0];
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function en(s){return String(s).replace(/\[\[(.+?)\]\]/g,'<span class="en" dir="ltr">$1</span>');}
+function initIndex(){
+  var root=$("#lessonGrid"),L=window.LESSONS;if(!root||!L)return;
+  var today;try{today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"});}catch(e){today="";}
+  var prog=store.get("kaust_s2_lessons_v1")||{};
+  var html="",phase=null;
+  L.forEach(function(it){
+    if(it.phase!==phase){phase=it.phase;html+='</div><div class="phase" data-reveal><h3>'+en(esc(phase))+'</h3></div><div class="grid">';}
+    var isL=it.type==="lesson",cls="lc "+it.type,tag="",num="";
+    if(isL){
+      var avail=(it.theory&&it.theory.available)||(it.practical&&it.practical.available);
+      cls+=avail?" avail":" locked";
+      num='<div class="n">'+String(it.n).padStart(2,"0")+'</div>';
+      tag='<span class="tag'+(it.date===today?' today':'')+'">'+(it.date===today?"اليوم":(avail?"متاح":"قريباً"))+'</span>';
+    }else{
+      tag='<span class="tag '+(it.type==="lab"?"lab":"")+'">'+(it.type==="lab"?"Lab":"Mock")+'</span>';
+      if(it.date===today)tag='<span class="tag today">اليوم</span>';
+    }
+    var h='<article class="'+cls+'" data-reveal>'+tag+num+'<h4>'+en(esc(it.title))+'</h4><div class="meta">'+arDate(it.date)+'<br>'+en(esc(it.slides))+'</div>';
+    if(isL){
+      var b=prog[it.n];
+      h+='<div class="acts">';
+      [["theory","نظري"],["practical","عملي"]].forEach(function(k){
+        var v=it[k[0]];
+        if(v&&v.available)h+='<a href="'+v.href+'">'+k[1]+' \u2190</a>';
+        else h+='<span class="locked" aria-disabled="true">🔒 '+k[1]+' · قريباً</span>';
+      });
+      h+='</div>';
+      if(b)h+='<div class="badge">آخر نتيجة للاختبار المصغر: '+b.score+' / '+b.total+'</div>';
+    }
+    h+='</article>';html+=h;
+  });
+  root.innerHTML=html.replace(/^<\/div>/,"")+"</div>";
+  initReveal();
+}
+D.addEventListener("DOMContentLoaded",function(){initEnter();initQuiz();initExplain();initIndex();if(!$("#content"))initReveal();});
+})();
+</script></body></html>
