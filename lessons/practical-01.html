@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#efe6dc"><title>الدرس العملي 1 — pandas وتنظيف البيانات</title><meta name="description" content="الدرس العملي 1: اقرأ ملف CSV وافهم بياناتك (head, info, describe) وصلّح القيم الناقصة والصفوف المكررة، مع notebook جاهز على Colab بخمس Tasks بصيغة اختبار KAUST."><meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:site_name" content="KAUST Stage 2"><meta property="og:title" content="الدرس العملي 1 — pandas وتنظيف البيانات"><meta property="og:description" content="الدرس العملي 1: اقرأ ملف CSV وافهم بياناتك (head, info, describe) وصلّح القيم الناقصة والصفوف المكررة، مع notebook جاهز على Colab بخمس Tasks بصيغة اختبار KAUST."><meta property="og:url" content="https://tegnh.github.io/kaust-stage2-quiz/lessons/practical-01.html"><meta property="og:image" content="https://tegnh.github.io/kaust-stage2-quiz/lessons/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preload" href="fonts/amiri-arabic-normal-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/cormorant-latin-normal-300_600.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-normal-400.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#efe6dc"><title>الدرس العملي 1 — pandas وتنظيف البيانات</title><meta name="description" content="الدرس العملي 1: اقرأ ملف CSV وافهم بياناتك (head, info, describe) وصلّح القيم الناقصة والصفوف المكررة، مع notebook جاهز على Colab بخمس Tasks بصيغة اختبار KAUST."><meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:site_name" content="KAUST Stage 2"><meta property="og:title" content="الدرس العملي 1 — pandas وتنظيف البيانات"><meta property="og:description" content="الدرس العملي 1: اقرأ ملف CSV وافهم بياناتك (head, info, describe) وصلّح القيم الناقصة والصفوف المكررة، مع notebook جاهز على Colab بخمس Tasks بصيغة اختبار KAUST."><meta property="og:url" content="../index.htmllessons/practical-01.html"><meta property="og:image" content="../index.htmllessons/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preload" href="fonts/amiri-arabic-normal-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/cormorant-latin-normal-300_600.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-normal-400.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-latin-normal-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-normal-700.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-latin-normal-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -263,7 +263,104 @@ a.mark{min-height:44px;align-content:center}
 .hdr nav a{min-width:44px;justify-content:center;padding-inline:.6rem}
 #copyBtn{min-height:44px;min-width:44px}
 .flow span.o{color:var(--terra-text)}
-</style><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}#content[hidden]{display:block!important}.hero .btn#enterBtn{display:none}.hero *{animation:none!important}</style></noscript></head><body><div class="progress" aria-hidden="true"></div><a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="hdr"><nav aria-label="التنقل في الدروس"><a href="./">كل الدروس</a></nav><a class="mark" href="./" aria-label="الدروس اليومية"><small>KAUST ACADEMY</small>Stage 2</a><nav class="end" aria-label="روابط سريعة"><a href="https://tegnh.github.io/kaust-stage2-quiz/">الاختبار</a></nav></header><main id="main"><section class="hero" id="cover"><div><p class="caps kick">Practical 01 · الأحد · 13 · ديسمبر · 2026</p><h1>أول لمسة مع <em>pandas</em></h1><div class="rule"></div><p class="lede">اقرأ البيانات وافهمها ونظّفها — الدرس النظري عطاك الفكرة. هنا تلمس البيانات بيدك على <span class="en" dir="ltr" lang="en">Colab</span>: تقرأ <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">dataset</span></span>، تفهم شكلها، وتصلّح <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">missing values</span></span> <span class="nw"><span class="nw">والـ </span><span class="en" dir="ltr" lang="en">duplicates</span></span>. هذي أول خطوات أي مشروع <span class="en" dir="ltr" lang="en">ML</span>، وهي بالضبط شكل الأسئلة في اختبار <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">Colab</span></span> العملي.</p><p class="facts"><span>الدرس العملي: <b>01</b></span><span>التاريخ: <b>الأحد 13 ديسمبر 2026</b></span><span><b>5 <span class="en" dir="ltr" lang="en">Tasks</span></b> على <span class="en" dir="ltr" lang="en">Colab</span></span><span>المدة: <b>~60 دقيقة</b></span></p><button class="btn" id="enterBtn" type="button" aria-expanded="false" aria-controls="content">ادخل</button></div><figure><div class="arch"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="لوحة: شمس بلون الطين وإناء داكن فيه نبتة رفيعة"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d6c0"/><stop offset="1" stop-color="#d3c1a5"/></linearGradient><radialGradient id="sun" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#d27850"/><stop offset="1" stop-color="#b95a35"/></radialGradient><radialGradient id="brass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9d49a"/><stop offset="1" stop-color="#8f6f3c"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .14  0 0 0 0 .11  0 0 0 0 .09  0 0 0 .55 0"/></filter></defs><rect width="400" height="500" fill="url(#wall)"/><circle cx="200" cy="205" r="104" fill="url(#sun)"/><rect y="418" width="400" height="82" fill="#c9b595"/><rect y="416" width="400" height="3" fill="#a8916c" opacity=".6"/><ellipse cx="205" cy="424" rx="64" ry="8" fill="#241d17" opacity=".25"/><ellipse cx="318" cy="424" rx="22" ry="4" fill="#241d17" opacity=".2"/><circle cx="318" cy="404" r="19" fill="url(#brass)"/><path d="M200 292 C206 250 190 205 208 150 C214 128 212 112 204 92" fill="none" stroke="#241d17" stroke-width="2.2" stroke-linecap="round"/><g fill="#241d17"><ellipse cx="190" cy="236" rx="15" ry="5.5" transform="rotate(-38 190 236)"/><ellipse cx="216" cy="212" rx="15" ry="5.5" transform="rotate(34 216 212)"/><ellipse cx="193" cy="184" rx="14" ry="5" transform="rotate(-42 193 184)"/><ellipse cx="219" cy="160" rx="13" ry="5" transform="rotate(38 219 160)"/><ellipse cx="198" cy="132" rx="11" ry="4.4" transform="rotate(-45 198 132)"/><ellipse cx="212" cy="108" rx="9" ry="3.8" transform="rotate(30 212 108)"/></g><path d="M178 292 L222 292 L222 300 C250 318 262 352 258 384 C256 404 244 420 226 422 L176 422 C158 420 146 404 144 384 C140 352 152 318 178 300 Z" fill="#241d17"/><path d="M164 330 C158 352 160 380 166 398" fill="none" stroke="#6d6255" stroke-width="3" opacity=".35" stroke-linecap="round"/><rect width="400" height="500" filter="url(#grain)" opacity=".16"/></svg></div><figcaption class="caps">Practical 01 — Titanic · pandas</figcaption></figure></section><div id="content" hidden><section class="sec"><div class="read"><div class="sec-h"><p class="caps">N° 00 — How it works</p><h2>كيف <em class="ar">تشتغل</em> اليوم؟</h2></div><ol class="steps" style="padding-inline-start:1.4rem"><li>اقرأ المفاهيم الأربعة تحت (15 دقيقة) وجرّب الأمثلة بيدك.</li><li>افتح <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">notebook</span></span> على <span class="en" dir="ltr" lang="en">Colab</span> (الزر تحت) وحل <span class="nw">الـ </span>5 <span class="en" dir="ltr" lang="en">Tasks</span> <b>بدون</b> ما تشوف الحل.</li><li>لما تخلص، افتح قسم «الحل» وقارن. لا تنسخ، افهم الفرق.</li><li>اكتب شرحك في المربع الأخير وأرسله لي.</li></ol><p style="margin-top:1.2rem"><a class="btn colab" id="colabBtn" href="https://colab.research.google.com/github/Tegnh/kaust-stage2-quiz/blob/main/lessons/notebooks/practical-01.ipynb" target="_blank" rel="noopener">افتح في <span class="en" dir="ltr" lang="en">Colab</span> ↗</a></p><p class="muted" style="margin-top:.6rem">أو حمّل الملف: <a class="dl" href="notebooks/practical-01.ipynb" download><span class="en" dir="ltr" lang="en">practical-01.ipynb</span></a>. <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">dataset</span></span> (<span class="en" dir="ltr" lang="en">Titanic</span>، 891 صف) يتحمّل تلقائياً من نسخة داخل المستودع، وإذا ما انفتحت يستخدم <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">notebook</span></span> رابط <span class="en" dir="ltr" lang="en">datasciencedojo</span> العام كاحتياط.</p><nav class="toc" aria-label="فهرس الدرس" style="margin-top:2rem"><a href="#c1"><i>01</i> <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> وقراءة ملف <span class="en" dir="ltr" lang="en">CSV</span></a><a href="#c2"><i>02</i> نظرة أولى: <span class="en" dir="ltr" lang="en">head</span> و <span class="en" dir="ltr" lang="en">info</span> و <span class="en" dir="ltr" lang="en">describe</span></a><a href="#c3"><i>03</i> القيم الناقصة: <span class="en" dir="ltr" lang="en">Missing Values</span></a><a href="#c4"><i>04</i> الصفوف المكررة: <span class="en" dir="ltr" lang="en">Duplicates</span></a><a href="#tasks"><i>05</i> <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">Tasks</span></span></a><a href="#solution"><i>06</i> الحل</a></nav><section class="concept" id="c1"><div class="num" data-reveal>01</div><h2 data-reveal><span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> وقراءة ملف <span class="en" dir="ltr" lang="en">CSV</span></h2><p class="slides"><span class="en" dir="ltr" lang="en">Lab 2</span> · خلية <span class="en" dir="ltr" lang="en">Read the Data</span></p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>أي مشروع <span class="en" dir="ltr" lang="en">ML</span> يبدأ بجدول بيانات. إذا ما عرفت تفتح الجدول وتشوف حجمه، ما تقدر تسوي أي شي بعده. وفي اختبار <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">Colab</span></span> أول <span class="en" dir="ltr" lang="en">Task</span> غالباً هو قراءة الملف.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p><span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> مثل ورقة إكسل داخل بايثون: صفوف (<span class="en" dir="ltr" lang="en">Samples</span>) وأعمدة (<span class="en" dir="ltr" lang="en">Features</span>). والدالة <span class="en" dir="ltr" lang="en">read_csv</span> هي «افتح الملف».</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr" lang="en">A DataFrame is a two-dimensional table of data with labeled rows and columns. pd.read_csv() reads a CSV file into a DataFrame, and df.shape returns (number of rows, number of columns).</p><p class="ar"><span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> جدول بصفوف وأعمدة لها أسماء. الدالة <span class="en" dir="ltr" lang="en">read_csv</span> تحمّل ملف <span class="en" dir="ltr" lang="en">CSV</span> داخل <span class="en" dir="ltr" lang="en">DataFrame</span>، والخاصية <span class="en" dir="ltr" lang="en">shape</span> تعطيك (عدد الصفوف، عدد الأعمدة).</p></div></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">لو طبعت <span class="en" dir="ltr" lang="en">df.shape</span> وطلع <span class="en" dir="ltr" lang="en">(891, 12)</span>: كم عدد الركاب (<span class="en" dir="ltr" lang="en">Samples</span>)؟ وكم عدد الأعمدة (<span class="en" dir="ltr" lang="en">Features + Target</span>)؟</p><details class="ans"><summary>أظهر الحل بعد ما تحسبه</summary><div class="a">891 صف = 891 راكب (<span class="en" dir="ltr" lang="en">Samples</span>)، و12 عمود. ومن الدرس 1: الصفوف = <span class="en" dir="ltr" lang="en">Samples</span> والأعمدة = <span class="en" dir="ltr" lang="en">Features</span>، وواحد منها هو <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">target</span></span> وهو <span class="en" dir="ltr" lang="en">Survived</span>.</div></details></div></div><div class="blk" data-reveal><div class="lbl">كود مختصر</div><pre class="code" dir="ltr" lang="en"><code><span class="c" dir="rtl"># نقرأ ملف <span class="nw">الـ </span><span class="ltr" dir="ltr" lang="en">CSV</span> داخل <span class="ltr" dir="ltr" lang="en">DataFrame</span></span>df_cars = pd.read_csv(cars_path)
+
+/* ===== Stage 2 Interactive Upgrades (Light Warm Editorial) ===== */
+.hdr{position:sticky;top:0;z-index:45;background:rgba(239,230,220,.93);backdrop-filter:blur(8px);margin-inline:0;padding-inline:max(var(--pad),env(safe-area-inset-left),env(safe-area-inset-right))}
+.lesson-bar{
+  position:sticky;top:73px;z-index:40;
+  background:rgba(247,242,232,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:.55rem max(var(--pad),env(safe-area-inset-left),env(safe-area-inset-right));
+}
+.lesson-bar-in{max-width:78rem;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.2rem}
+.lb-meta{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-size:.95rem;font-weight:700}
+.lb-count{color:var(--gold-d);background:var(--bone);border:1px solid var(--line);padding:.15rem .65rem}
+.lb-steps{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.lb-pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:.25rem;
+  min-width:38px;height:36px;padding:0 .55rem;
+  border:1px solid var(--line);background:#fbf8f2;color:var(--soft);
+  font-family:"Jost",sans-serif;font-size:.82rem;font-weight:400;transition:all .2s;
+}
+.lb-pill:hover{border-color:var(--gold-d);color:var(--ink)}
+.lb-pill.done{background:#e4efe6;border-color:#2f5d3a;color:#2f5d3a;font-weight:700}
+.lb-pill.active{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink)}
+.concept-done-bar{
+  margin-top:2rem;padding-top:1.1rem;border-top:1px dashed var(--line);
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+}
+.done-btn{
+  display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.45rem 1.25rem;
+  border:1px solid var(--ink);background:var(--paper);color:var(--ink);
+  font-family:inherit;font-size:1.02rem;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.done-btn:hover{background:var(--ink);color:var(--bone)}
+.done-btn.is-done{background:#2f5d3a;border-color:#2f5d3a;color:#fff}
+.done-btn.is-done:hover{background:#244a2d}
+.next-btn{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.45rem 1.1rem;
+  border:1px solid var(--gold-d);color:var(--gold-d);background:transparent;font-weight:700;font-size:.98rem;
+}
+.next-btn:hover{background:var(--gold-d);color:#fff}
+
+/* Interactive Labs (ADEM Math inspired, warm editorial palette) */
+.lab-box{
+  margin-top:1.3rem;padding:1.25rem;
+  background:#fbf8f2;border:1px solid rgba(36,29,23,.28);
+  outline:1px solid var(--line);outline-offset:-.45rem;
+}
+.lab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.85rem}
+.lab-title{font-weight:700;color:var(--terra-text);font-size:1.08rem;display:flex;align-items:center;gap:.45rem}
+.lab-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;margin-bottom:1rem;padding:.75rem .9rem;background:var(--paper);border:1px solid var(--line)}
+.lab-ctrl{display:flex;flex-direction:column;gap:.2rem;min-width:10rem;flex:1}
+.lab-ctrl label{font-size:.92rem;font-weight:700;display:flex;justify-content:space-between}
+.lab-ctrl input[type=range]{width:100%;accent-color:var(--terra)}
+.lab-btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.lab-btn{
+  min-height:40px;padding:.3rem .9rem;border:1px solid var(--ink);background:var(--bone);
+  color:var(--ink);font-family:inherit;font-size:.96rem;font-weight:700;cursor:pointer;
+}
+.lab-btn:hover{background:var(--ink);color:var(--bone)}
+.lab-btn.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.lab-btn.primary{background:var(--ink);color:var(--bone)}
+.lab-svg{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line)}
+.lab-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.55rem;margin-top:.85rem}
+.lab-stat{background:var(--paper);border:1px solid var(--line);padding:.45rem .7rem}
+.lab-stat small{display:block;font-size:.8rem;color:var(--soft)}
+.lab-stat strong{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:600;direction:ltr;display:inline-block}
+.lab-msg{margin-top:.75rem;padding:.55rem .85rem;background:var(--paper);border-inline-start:3px solid var(--gold);font-size:.98rem}
+
+/* Flashcards in Glossary (Fahm inspired) */
+.gl-modes{display:flex;justify-content:center;gap:.5rem;margin-bottom:1.2rem}
+.fc-wrap{max-width:34rem;margin:0 auto}
+.fc-card{
+  min-height:14rem;background:#fbf8f2;border:1px solid rgba(36,29,23,.32);
+  outline:1px solid var(--line);outline-offset:-.55rem;
+  padding:2rem 1.6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  cursor:pointer;box-shadow:0 24px 44px -32px rgba(36,29,23,.45);transition:transform .2s;
+}
+.fc-card:hover{transform:translateY(-2px)}
+.fc-term{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:600;direction:ltr;color:var(--ink)}
+.fc-back{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--gold);width:100%}
+.fc-ar{font-size:1.15rem;font-weight:700;color:var(--ink)}
+.fc-ex{font-size:.98rem;color:var(--soft);margin-top:.35rem}
+.fc-nav{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;align-items:center;margin-top:1rem}
+
+/* Practical Tasks Checklist */
+.task-list{list-style:none!important;padding:0!important;margin:0!important;display:grid;gap:.75rem}
+.task-item{
+  display:flex;gap:.8rem;align-items:flex-start;padding:.85rem 1rem;
+  background:#fbf8f2;border:1px solid var(--line);transition:background .2s,border-color .2s;
+}
+.task-item.checked{background:#e4efe6;border-color:#2f5d3a}
+.task-chk{width:22px;height:22px;margin-top:.25rem;accent-color:#2f5d3a;flex:0 0 auto;cursor:pointer}
+.task-body{flex:1}
+
+@media (max-width:760px){
+  .lesson-bar{top:96px}
+}
+
+</style><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}#content[hidden]{display:block!important}.hero .btn#enterBtn{display:none}.hero *{animation:none!important}</style></noscript></head><body><div class="progress" aria-hidden="true"></div><a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="hdr"><nav aria-label="التنقل في الدروس"><a href="./">كل الدروس</a></nav><a class="mark" href="./" aria-label="الدروس اليومية"><small>KAUST ACADEMY</small>Stage 2</a><nav class="end" aria-label="روابط سريعة"><a href="../index.html">الاختبار</a></nav></header><main id="main"><section class="hero" id="cover"><div><p class="caps kick">Practical 01 · الأحد · 13 · ديسمبر · 2026</p><h1>أول لمسة مع <em>pandas</em></h1><div class="rule"></div><p class="lede">اقرأ البيانات وافهمها ونظّفها — الدرس النظري عطاك الفكرة. هنا تلمس البيانات بيدك على <span class="en" dir="ltr" lang="en">Colab</span>: تقرأ <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">dataset</span></span>، تفهم شكلها، وتصلّح <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">missing values</span></span> <span class="nw"><span class="nw">والـ </span><span class="en" dir="ltr" lang="en">duplicates</span></span>. هذي أول خطوات أي مشروع <span class="en" dir="ltr" lang="en">ML</span>، وهي بالضبط شكل الأسئلة في اختبار <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">Colab</span></span> العملي.</p><p class="facts"><span>الدرس العملي: <b>01</b></span><span>التاريخ: <b>الأحد 13 ديسمبر 2026</b></span><span><b>5 <span class="en" dir="ltr" lang="en">Tasks</span></b> على <span class="en" dir="ltr" lang="en">Colab</span></span><span>المدة: <b>~60 دقيقة</b></span></p><button class="btn" id="enterBtn" type="button" aria-expanded="false" aria-controls="content">ادخل</button></div><figure><div class="arch"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="لوحة: شمس بلون الطين وإناء داكن فيه نبتة رفيعة"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d6c0"/><stop offset="1" stop-color="#d3c1a5"/></linearGradient><radialGradient id="sun" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#d27850"/><stop offset="1" stop-color="#b95a35"/></radialGradient><radialGradient id="brass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9d49a"/><stop offset="1" stop-color="#8f6f3c"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .14  0 0 0 0 .11  0 0 0 0 .09  0 0 0 .55 0"/></filter></defs><rect width="400" height="500" fill="url(#wall)"/><circle cx="200" cy="205" r="104" fill="url(#sun)"/><rect y="418" width="400" height="82" fill="#c9b595"/><rect y="416" width="400" height="3" fill="#a8916c" opacity=".6"/><ellipse cx="205" cy="424" rx="64" ry="8" fill="#241d17" opacity=".25"/><ellipse cx="318" cy="424" rx="22" ry="4" fill="#241d17" opacity=".2"/><circle cx="318" cy="404" r="19" fill="url(#brass)"/><path d="M200 292 C206 250 190 205 208 150 C214 128 212 112 204 92" fill="none" stroke="#241d17" stroke-width="2.2" stroke-linecap="round"/><g fill="#241d17"><ellipse cx="190" cy="236" rx="15" ry="5.5" transform="rotate(-38 190 236)"/><ellipse cx="216" cy="212" rx="15" ry="5.5" transform="rotate(34 216 212)"/><ellipse cx="193" cy="184" rx="14" ry="5" transform="rotate(-42 193 184)"/><ellipse cx="219" cy="160" rx="13" ry="5" transform="rotate(38 219 160)"/><ellipse cx="198" cy="132" rx="11" ry="4.4" transform="rotate(-45 198 132)"/><ellipse cx="212" cy="108" rx="9" ry="3.8" transform="rotate(30 212 108)"/></g><path d="M178 292 L222 292 L222 300 C250 318 262 352 258 384 C256 404 244 420 226 422 L176 422 C158 420 146 404 144 384 C140 352 152 318 178 300 Z" fill="#241d17"/><path d="M164 330 C158 352 160 380 166 398" fill="none" stroke="#6d6255" stroke-width="3" opacity=".35" stroke-linecap="round"/><rect width="400" height="500" filter="url(#grain)" opacity=".16"/></svg></div><figcaption class="caps">Practical 01 — Titanic · pandas</figcaption></figure></section><div id="content" hidden><section class="sec"><div class="read"><div class="sec-h"><p class="caps">N° 00 — How it works</p><h2>كيف <em class="ar">تشتغل</em> اليوم؟</h2></div><ol class="steps" style="padding-inline-start:1.4rem"><li>اقرأ المفاهيم الأربعة تحت (15 دقيقة) وجرّب الأمثلة بيدك.</li><li>افتح <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">notebook</span></span> على <span class="en" dir="ltr" lang="en">Colab</span> (الزر تحت) وحل <span class="nw">الـ </span>5 <span class="en" dir="ltr" lang="en">Tasks</span> <b>بدون</b> ما تشوف الحل.</li><li>لما تخلص، افتح قسم «الحل» وقارن. لا تنسخ، افهم الفرق.</li><li>اكتب شرحك في المربع الأخير وأرسله لي.</li></ol><p style="margin-top:1.2rem"><a class="btn colab" id="colabBtn" href="https://colab.research.google.com/github/Tegnh/kaust-stage2-quiz/blob/main/lessons/notebooks/practical-01.ipynb" target="_blank" rel="noopener">افتح في <span class="en" dir="ltr" lang="en">Colab</span> ↗</a></p><p class="muted" style="margin-top:.6rem">أو حمّل الملف: <a class="dl" href="notebooks/practical-01.ipynb" download><span class="en" dir="ltr" lang="en">practical-01.ipynb</span></a>. <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">dataset</span></span> (<span class="en" dir="ltr" lang="en">Titanic</span>، 891 صف) يتحمّل تلقائياً من نسخة داخل المستودع، وإذا ما انفتحت يستخدم <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">notebook</span></span> رابط <span class="en" dir="ltr" lang="en">datasciencedojo</span> العام كاحتياط.</p><nav class="toc" aria-label="فهرس الدرس" style="margin-top:2rem"><a href="#c1"><i>01</i> <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> وقراءة ملف <span class="en" dir="ltr" lang="en">CSV</span></a><a href="#c2"><i>02</i> نظرة أولى: <span class="en" dir="ltr" lang="en">head</span> و <span class="en" dir="ltr" lang="en">info</span> و <span class="en" dir="ltr" lang="en">describe</span></a><a href="#c3"><i>03</i> القيم الناقصة: <span class="en" dir="ltr" lang="en">Missing Values</span></a><a href="#c4"><i>04</i> الصفوف المكررة: <span class="en" dir="ltr" lang="en">Duplicates</span></a><a href="#tasks"><i>05</i> <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">Tasks</span></span></a><a href="#solution"><i>06</i> الحل</a></nav><section class="concept" id="c1"><div class="num" data-reveal>01</div><h2 data-reveal><span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> وقراءة ملف <span class="en" dir="ltr" lang="en">CSV</span></h2><p class="slides"><span class="en" dir="ltr" lang="en">Lab 2</span> · خلية <span class="en" dir="ltr" lang="en">Read the Data</span></p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>أي مشروع <span class="en" dir="ltr" lang="en">ML</span> يبدأ بجدول بيانات. إذا ما عرفت تفتح الجدول وتشوف حجمه، ما تقدر تسوي أي شي بعده. وفي اختبار <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">Colab</span></span> أول <span class="en" dir="ltr" lang="en">Task</span> غالباً هو قراءة الملف.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p><span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> مثل ورقة إكسل داخل بايثون: صفوف (<span class="en" dir="ltr" lang="en">Samples</span>) وأعمدة (<span class="en" dir="ltr" lang="en">Features</span>). والدالة <span class="en" dir="ltr" lang="en">read_csv</span> هي «افتح الملف».</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr" lang="en">A DataFrame is a two-dimensional table of data with labeled rows and columns. pd.read_csv() reads a CSV file into a DataFrame, and df.shape returns (number of rows, number of columns).</p><p class="ar"><span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">DataFrame</span></span> جدول بصفوف وأعمدة لها أسماء. الدالة <span class="en" dir="ltr" lang="en">read_csv</span> تحمّل ملف <span class="en" dir="ltr" lang="en">CSV</span> داخل <span class="en" dir="ltr" lang="en">DataFrame</span>، والخاصية <span class="en" dir="ltr" lang="en">shape</span> تعطيك (عدد الصفوف، عدد الأعمدة).</p></div></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">لو طبعت <span class="en" dir="ltr" lang="en">df.shape</span> وطلع <span class="en" dir="ltr" lang="en">(891, 12)</span>: كم عدد الركاب (<span class="en" dir="ltr" lang="en">Samples</span>)؟ وكم عدد الأعمدة (<span class="en" dir="ltr" lang="en">Features + Target</span>)؟</p><details class="ans"><summary>أظهر الحل بعد ما تحسبه</summary><div class="a">891 صف = 891 راكب (<span class="en" dir="ltr" lang="en">Samples</span>)، و12 عمود. ومن الدرس 1: الصفوف = <span class="en" dir="ltr" lang="en">Samples</span> والأعمدة = <span class="en" dir="ltr" lang="en">Features</span>، وواحد منها هو <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">target</span></span> وهو <span class="en" dir="ltr" lang="en">Survived</span>.</div></details></div></div><div class="blk" data-reveal><div class="lbl">كود مختصر</div><pre class="code" dir="ltr" lang="en"><code><span class="c" dir="rtl"># نقرأ ملف <span class="nw">الـ </span><span class="ltr" dir="ltr" lang="en">CSV</span> داخل <span class="ltr" dir="ltr" lang="en">DataFrame</span></span>df_cars = pd.read_csv(cars_path)
 
 <span class="c" dir="rtl"># (عدد الصفوف, عدد الأعمدة)</span>print(f"Dataset shape: {df_cars.shape}")
 <span class="c" dir="rtl"># أول 5 صفوف</span>df_cars.head()</code></pre><p class="src">المصدر: <span class="en" dir="ltr" lang="en">Labs/Day_1/Day1_Lab2_EDA_DataPreprocessing.ipynb</span> — خلية <span class="en" dir="ltr" lang="en">Load the dataset</span> (المثال من <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">Lab</span></span> سيارات، والتمرين على <span class="en" dir="ltr" lang="en">Titanic</span>)</p></div><div class="blk" data-reveal><div class="trap"><div class="lbl">⚠ فخ الاختبار</div><p><span class="en" dir="ltr" lang="en">shape</span> خاصية (<span class="en" dir="ltr" lang="en">attribute</span>) مو دالة: تكتبها بدون أقواس <span class="en" dir="ltr" lang="en">df.shape</span>. وأول رقم = الصفوف، والثاني = الأعمدة (لا تعكسها).</p></div></div></section><section class="concept" id="c2"><div class="num" data-reveal>02</div><h2 data-reveal>نظرة أولى: <span class="en" dir="ltr" lang="en">head</span> و <span class="en" dir="ltr" lang="en">info</span> و <span class="en" dir="ltr" lang="en">describe</span></h2><p class="slides"><span class="en" dir="ltr" lang="en">Lab 2</span> · خلايا <span class="en" dir="ltr" lang="en">EDA</span></p><div class="blk" data-reveal><div class="lbl">ليش نحتاجها؟</div><p>قبل ما تنظف أو تدرّب، لازم تفهم بياناتك: وش الأعمدة؟ وش نوع كل عمود؟ فيه خانات فاضية؟ الأرقام معقولة؟ هذي <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">EDA</span></span>، والدوال الثلاث هي أول ثلاث نظرات.</p></div><div class="blk" data-reveal><div class="lbl">تشبيه بسيط</div><p>زي ما تفحص سيارة قبل الشراء: <span class="en" dir="ltr" lang="en">head</span> = تنظر للشكل الخارجي، <span class="en" dir="ltr" lang="en">info</span> = تقرأ ورقة المواصفات (نوع كل قطعة وهل كلها موجودة)، <span class="en" dir="ltr" lang="en">describe</span> = تشوف العدّاد والأرقام (المتوسط، الأكبر، الأصغر).</p></div><div class="blk" data-reveal><div class="def"><div class="lbl">التعريف الرسمي (بصياغة الاختبار)</div><p class="eng" dir="ltr" lang="en">head() shows the first rows. info() prints the column names, data types, and the number of non-null values. describe() gives summary statistics (count, mean, std, min, quartiles, max) for the numeric columns.</p><p class="ar"><span class="en" dir="ltr" lang="en">head</span> يعرض أول الصفوف. <span class="en" dir="ltr" lang="en">info</span> يطبع أسماء الأعمدة وأنواعها وعدد القيم غير الفاضية (<span class="en" dir="ltr" lang="en">non-null</span>). <span class="en" dir="ltr" lang="en">describe</span> يعطي إحصائيات (<span class="en" dir="ltr" lang="en">count</span> و <span class="en" dir="ltr" lang="en">mean</span> و <span class="en" dir="ltr" lang="en">std</span> و <span class="en" dir="ltr" lang="en">min</span> و <span class="en" dir="ltr" lang="en">max</span>) للأعمدة الرقمية.</p></div></div><div class="blk" data-reveal><div class="try"><div class="lbl">جرّبها بيدك</div><p class="q">في ناتج <span class="en" dir="ltr" lang="en">info()</span> <span class="nw"><span class="nw">للـ </span><span class="en" dir="ltr" lang="en">Titanic</span></span>: <span class="nw">الـ </span><b><span class="en" dir="ltr" lang="en">Age</span></b> فيه «714 <span class="en" dir="ltr" lang="en">non-null</span>» <span class="nw">والـ </span><b><span class="en" dir="ltr" lang="en">Cabin</span></b> فيه «204 <span class="en" dir="ltr" lang="en">non-null</span>» من أصل 891 صف. كم قيمة ناقصة في كل واحد؟ وكم نسبتها؟</p><details class="ans"><summary>أظهر الحل بعد ما تحسبه</summary><div class="a"><span class="en" dir="ltr" lang="en">Age: 891 − 714 = <b>177</b></span> ناقصة ← <span class="en" dir="ltr" lang="en">177 ÷ 891 ≈ <b>19.87%</b></span>.<br><span class="en" dir="ltr" lang="en">Cabin: 891 − 204 = <b>687</b></span> ناقصة ← <span class="en" dir="ltr" lang="en">687 ÷ 891 ≈ <b>77.10%</b></span>.<br>لاحظ كيف <span class="en" dir="ltr" lang="en">info()</span> وحده كفى يكشف <span class="nw"><span class="nw">الـ </span><span class="en" dir="ltr" lang="en">missing values</span></span>.</div></details></div></div><div class="blk" data-reveal><div class="lbl">كود مختصر</div><pre class="code" dir="ltr" lang="en"><code><span class="c" dir="rtl"># أنواع الأعمدة وعدد <span class="nw">الـ </span><span class="ltr" dir="ltr" lang="en">non-null</span> (بدون <span class="ltr" dir="ltr" lang="en">print</span>!)</span>df_cars.info()
@@ -303,7 +400,7 @@ df_dup = pd.concat([df, df.head(3)], ignore_index=True)
 print("Duplicates after adding 3 copies:", int(df_dup.duplicated().sum()))
 
 df_dup = df_dup.drop_duplicates()
-print("Shape after removing duplicates:", df_dup.shape)</code></pre><p style="margin-top:.7rem"><b>المتوقع:</b> <span class="en" dir="ltr" lang="en">Duplicated rows in df: 0</span> ثم <span class="en" dir="ltr" lang="en">Duplicates after adding 3 copies: 3</span> ثم <span class="en" dir="ltr" lang="en">Shape after removing duplicates: (891, 11)</span></p></div></details><p class="muted" style="margin-top:1.2rem">الحل كامل ومجرّب في: <a class="dl" href="notebooks/practical-01-solution.ipynb" download><span class="en" dir="ltr" lang="en">practical-01-solution.ipynb</span></a></p></div></section><section class="sec"><div class="read" data-reveal><div class="card"><p class="caps">Explain it</p><h2 style="font-weight:400;font-size:2rem;margin:.3rem 0 .6rem">اشرحها بكلامك</h2><p class="q-prompt">اشرح بكلامك: ليش نعبّي <span class="nw">الـ </span><b><span class="en" dir="ltr" lang="en">Age</span></b> <span class="nw"><span class="nw">بالـ </span><span class="en" dir="ltr" lang="en">median</span></span> مو <span class="nw"><span class="nw">بالـ </span><span class="en" dir="ltr" lang="en">mean</span></span>؟ وليش نحذف عمود <span class="nw">الـ </span><b><span class="en" dir="ltr" lang="en">Cabin</span></b> بدل ما نعبّيه؟ ووش الفرق بين <span class="en" dir="ltr" lang="en">isnull().sum()</span> و <span class="en" dir="ltr" lang="en">duplicated().sum()</span>؟</p><textarea id="explainText" data-key="p1" data-prefix="شرحي للدرس العملي 1 — pandas وتنظيف البيانات:" placeholder="اكتب شرحك هنا بكلماتك…" aria-label="شرحك"></textarea><div class="row"><span class="muted" id="saveState">مسودتك تنحفظ تلقائياً في جهازك</span><button class="btn small gold" id="copyBtn" type="button">📋 انسخ شرحي</button></div><p class="muted" style="margin-top:.8rem">انسخ شرحك وأرسله لي لأصحح لك الأخطاء.</p></div></div></section></div></main><footer class="ftr"><a class="btn" href="./">كل الدروس</a><a class="btn" href="lesson-01.html">الدرس النظري 1</a><a class="btn" href="https://tegnh.github.io/kaust-stage2-quiz/">افتح اختبار <span class="nw">الـ </span>100 سؤال</a><p class="tip">💡 بعد ما تخلص، جاوب على أسئلة <span class="en" dir="ltr" lang="en">Day 1</span> في الاختبار الكبير.</p><p class="col caps">KAUST Academy · Stage 2 · Practical 01</p></footer><script>
+print("Shape after removing duplicates:", df_dup.shape)</code></pre><p style="margin-top:.7rem"><b>المتوقع:</b> <span class="en" dir="ltr" lang="en">Duplicated rows in df: 0</span> ثم <span class="en" dir="ltr" lang="en">Duplicates after adding 3 copies: 3</span> ثم <span class="en" dir="ltr" lang="en">Shape after removing duplicates: (891, 11)</span></p></div></details><p class="muted" style="margin-top:1.2rem">الحل كامل ومجرّب في: <a class="dl" href="notebooks/practical-01-solution.ipynb" download><span class="en" dir="ltr" lang="en">practical-01-solution.ipynb</span></a></p></div></section><section class="sec"><div class="read" data-reveal><div class="card"><p class="caps">Explain it</p><h2 style="font-weight:400;font-size:2rem;margin:.3rem 0 .6rem">اشرحها بكلامك</h2><p class="q-prompt">اشرح بكلامك: ليش نعبّي <span class="nw">الـ </span><b><span class="en" dir="ltr" lang="en">Age</span></b> <span class="nw"><span class="nw">بالـ </span><span class="en" dir="ltr" lang="en">median</span></span> مو <span class="nw"><span class="nw">بالـ </span><span class="en" dir="ltr" lang="en">mean</span></span>؟ وليش نحذف عمود <span class="nw">الـ </span><b><span class="en" dir="ltr" lang="en">Cabin</span></b> بدل ما نعبّيه؟ ووش الفرق بين <span class="en" dir="ltr" lang="en">isnull().sum()</span> و <span class="en" dir="ltr" lang="en">duplicated().sum()</span>؟</p><textarea id="explainText" data-key="p1" data-prefix="شرحي للدرس العملي 1 — pandas وتنظيف البيانات:" placeholder="اكتب شرحك هنا بكلماتك…" aria-label="شرحك"></textarea><div class="row"><span class="muted" id="saveState">مسودتك تنحفظ تلقائياً في جهازك</span><button class="btn small gold" id="copyBtn" type="button">📋 انسخ شرحي</button></div><p class="muted" style="margin-top:.8rem">انسخ شرحك وأرسله لي لأصحح لك الأخطاء.</p></div></div></section></div></main><footer class="ftr"><a class="btn" href="./">كل الدروس</a><a class="btn" href="lesson-01.html">الدرس النظري 1</a><a class="btn" href="../index.html">افتح اختبار <span class="nw">الـ </span>100 سؤال</a><p class="tip">💡 بعد ما تخلص، جاوب على أسئلة <span class="en" dir="ltr" lang="en">Day 1</span> في الاختبار الكبير.</p><p class="col caps">KAUST Academy · Stage 2 · Practical 01</p></footer><script>
 (function(){
 "use strict";
 var D=document;
@@ -444,4 +541,173 @@ function initIndex(){
 }
 D.addEventListener("DOMContentLoaded",function(){initEnter();initQuiz();initExplain();initIndex();if(!$("#content"))initReveal();});
 })();
-</script></body></html>
+</script><!-- Stage 2 Sticky Lesson Progress -->
+
+<script>
+(function(){
+"use strict";
+var MAP_KEY="kaust_s2_map_v1";
+function getMap(){try{var m=JSON.parse(localStorage.getItem(MAP_KEY));if(m&&typeof m==="object")return m;}catch(e){}return {};}
+function saveMap(m){try{localStorage.setItem(MAP_KEY,JSON.stringify(m));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+
+var pageType="practical";
+var lessonId="p1";
+var lessonNum=1;
+var taskKey="p1";
+
+/* Open content immediately & keep Enter button smooth */
+var content=$("#content"), enterBtn=$("#enterBtn");
+if(content){
+  content.hidden=false;
+  if(window.__revealAll)window.__revealAll();
+  $("[data-reveal]").forEach(function(el){el.setAttribute("data-revealed","");});
+}
+if(enterBtn){
+  enterBtn.setAttribute("aria-expanded","true");
+  enterBtn.textContent="انتقل إلى المحتوى \u2193";
+  enterBtn.addEventListener("click",function(){
+    if(content)content.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+
+/* Sticky Lesson Progress Bar */
+var concepts=$("section.concept");
+function renderBar(){
+  var bar=$("#lessonBar");
+  if(!bar)return;
+  var m=getMap();
+  if(pageType==="theory"){
+    var cmap=(m.concepts&&m.concepts[lessonNum])||{};
+    var done=concepts.filter(function(c){return !!cmap[c.id];}).length;
+    var pills=concepts.map(function(c,idx){
+      var ok=!!cmap[c.id];
+      return '<a class="lb-pill'+(ok?' done':'')+'" href="#'+c.id+'" title="المفهوم '+(idx+1)+'">'+(ok?'✓ ':'')+String(idx+1).padStart(2,'0')+'</a>';
+    }).join("");
+    bar.innerHTML='<div class="lesson-bar-in"><div class="lb-meta"><a href="./" style="color:var(--gold-d)">← خريطة Stage 2</a><span class="lb-count">المفاهيم: '+done+' / '+concepts.length+'</span></div><div class="lb-steps" aria-label="خطوات الدرس">'+pills+'</div></div>';
+  }else{
+    var tmap=(m.tasks&&m.tasks[taskKey])||{};
+    var tDone=[1,2,3,4,5].filter(function(i){return !!tmap["t"+i];}).length;
+    var pills=[1,2,3,4,5].map(function(i){
+      var ok=!!tmap["t"+i];
+      return '<a class="lb-pill'+(ok?' done':'')+'" href="#tasks">'+(ok?'✓ ':'')+'T'+i+'</a>';
+    }).join("");
+    bar.innerHTML='<div class="lesson-bar-in"><div class="lb-meta"><a href="./" style="color:var(--gold-d)">← خريطة Stage 2</a><span class="lb-count">Tasks المكتملة: '+tDone+' / 5</span></div><div class="lb-steps" aria-label="المهام العملية">'+pills+'</div></div>';
+  }
+}
+
+var hdr=$("header.hdr");
+if(hdr){
+  var bar=document.createElement("div");
+  bar.className="lesson-bar";bar.id="lessonBar";
+  hdr.insertAdjacentElement("afterend",bar);
+  function syncBarTop(){bar.style.top=hdr.offsetHeight+"px";}
+  syncBarTop();
+  window.addEventListener("resize",syncBarTop);
+  renderBar();
+}
+
+/* Per-Concept Completion Buttons */
+if(concepts.length){
+  var m0=getMap();
+  var cmap0=(pageType==="theory"?(m0.concepts&&m0.concepts[lessonNum]):(m0.concepts&&m0.concepts[taskKey]))||{};
+  concepts.forEach(function(sec,idx){
+    var nextSec=concepts[idx+1];
+    var wrap=document.createElement("div");wrap.className="concept-done-bar";
+    var btn=document.createElement("button");btn.type="button";btn.className="done-btn"+(cmap0[sec.id]?" is-done":"");
+    btn.textContent=cmap0[sec.id]?"✓ مكتمل (اضغط للإلغاء)":"✓ أنهيت هذا المفهوم";
+    btn.onclick=function(){
+      var m=getMap();
+      if(!m.concepts)m.concepts={};
+      var key=pageType==="theory"?lessonNum:taskKey;
+      if(!m.concepts[key])m.concepts[key]={};
+      if(m.concepts[key][sec.id]){
+        delete m.concepts[key][sec.id];
+        btn.classList.remove("is-done");
+        btn.textContent="✓ أنهيت هذا المفهوم";
+      }else{
+        m.concepts[key][sec.id]=1;
+        btn.classList.add("is-done");
+        btn.textContent="✓ مكتمل (اضغط للإلغاء)";
+        if(nextSec){setTimeout(function(){nextSec.scrollIntoView({behavior:"smooth",block:"start"});},220);}
+      }
+      saveMap(m);renderBar();
+    };
+    wrap.appendChild(btn);
+    if(nextSec){
+      var nb=document.createElement("a");nb.className="next-btn";nb.href="#"+nextSec.id;nb.textContent="المفهوم التالي ↓";
+      wrap.appendChild(nb);
+    }else if(pageType==="theory"){
+      var qb=document.createElement("a");qb.className="next-btn";qb.href="#quiz";qb.textContent="إلى الاختبار المصغر ↓";
+      wrap.appendChild(qb);
+    }
+    sec.appendChild(wrap);
+  });
+}
+
+/* Practical 5-Task Interactive Checklist */
+if(pageType==="practical"){
+  var ul=$("#tasks ul.steps");
+  if(ul){
+    ul.classList.add("task-list");
+    var mInit=getMap(),tInit=(mInit.tasks&&mInit.tasks[taskKey])||{};
+    $("li",ul).forEach(function(li,idx){
+      var tid="t"+(idx+1);
+      var item=document.createElement("div");item.className="task-item"+(tInit[tid]?" checked":"");
+      var chk=document.createElement("input");chk.type="checkbox";chk.className="task-chk";chk.checked=!!tInit[tid];chk.id="chk_"+tid;chk.setAttribute("aria-label","Task "+(idx+1));
+      var body=document.createElement("label");body.className="task-body";body.setAttribute("for","chk_"+tid);body.innerHTML=li.innerHTML;
+      chk.onchange=function(){
+        var m=getMap();if(!m.tasks)m.tasks={};if(!m.tasks[taskKey])m.tasks[taskKey]={};
+        if(chk.checked)m.tasks[taskKey][tid]=1;else delete m.tasks[taskKey][tid];
+        saveMap(m);item.classList.toggle("checked",chk.checked);renderBar();
+      };
+      item.appendChild(chk);item.appendChild(body);
+      li.innerHTML="";li.style.marginTop="0";li.appendChild(item);
+    });
+  }
+}
+
+/* Glossary Flashcard Mode (Fahm inspired) */
+var glTable=$("table.gl");
+if(glTable && pageType==="theory"){
+  var rows=$("tbody tr",glTable).map(function(tr){
+    var tds=$("td",tr);
+    return {en:tds[0]?tds[0].textContent.trim():"",ar:tds[1]?tds[1].innerHTML:"",ex:tds[2]?tds[2].innerHTML:""};
+  }).filter(function(r){return r.en;});
+  if(rows.length){
+    var scrollWrap=glTable.closest(".scroll-x");
+    var modeBar=document.createElement("div");modeBar.className="gl-modes";
+    modeBar.innerHTML='<button type="button" class="lab-btn on" id="glTblBtn">📋 جدول المصطلحات ('+rows.length+')</button><button type="button" class="lab-btn" id="glFcBtn">🃏 بطاقات المراجعة (Flashcards)</button>';
+    scrollWrap.parentNode.insertBefore(modeBar,scrollWrap);
+
+    var fcBox=document.createElement("div");fcBox.className="fc-wrap";fcBox.hidden=true;
+    scrollWrap.parentNode.insertBefore(fcBox,scrollWrap.nextSibling);
+
+    var idx=0,flipped=false,cards=rows.slice();
+    function renderCard(){
+      var c=cards[idx];
+      fcBox.innerHTML='<div class="fc-card" id="fcCard" role="button" tabindex="0" aria-label="اضغط لقلب البطاقة"><div class="caps" style="margin-bottom:.6rem">Card '+(idx+1)+' / '+cards.length+' · اضغط لقلب البطاقة</div><div class="fc-term">'+c.en+'</div>'+(flipped?'<div class="fc-back"><div class="fc-ar">'+c.ar+'</div><div class="fc-ex">مثال: '+c.ex+'</div></div>':'<div style="margin-top:.9rem;color:var(--gold-d);font-size:.95rem">اضغط لإظهار المعنى بالعربي ↻</div>')+'</div><div class="fc-nav"><button type="button" class="lab-btn" id="fcPrev">→ السابق</button><button type="button" class="lab-btn primary" id="fcFlip">'+(flipped?'إخفاء المعنى':'اقلب البطاقة')+'</button><button type="button" class="lab-btn" id="fcNext">التالي ←</button><button type="button" class="lab-btn" id="fcShuf">🔀 خلط</button></div>';
+      $("#fcCard",fcBox).onclick=function(){flipped=!flipped;renderCard();};
+      $("#fcCard",fcBox).onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flipped=!flipped;renderCard();}};
+      $("#fcFlip",fcBox).onclick=function(){flipped=!flipped;renderCard();};
+      $("#fcPrev",fcBox).onclick=function(){idx=(idx-1+cards.length)%cards.length;flipped=false;renderCard();};
+      $("#fcNext",fcBox).onclick=function(){idx=(idx+1)%cards.length;flipped=false;renderCard();};
+      $("#fcShuf",fcBox).onclick=function(){
+        for(var i=cards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cards[i];cards[i]=cards[j];cards[j]=t;}
+        idx=0;flipped=false;renderCard();
+      };
+    }
+    $("#glTblBtn").onclick=function(){
+      $("#glTblBtn").classList.add("on");$("#glFcBtn").classList.remove("on");
+      scrollWrap.hidden=false;fcBox.hidden=true;
+    };
+    $("#glFcBtn").onclick=function(){
+      $("#glFcBtn").classList.add("on");$("#glTblBtn").classList.remove("on");
+      scrollWrap.hidden=true;fcBox.hidden=false;renderCard();
+    };
+  }
+}
+})();
+</script>
+</body></html>
