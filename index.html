@@ -80,6 +80,8 @@ bdi{unicode-bidi:isolate}
 .topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-bottom:3px solid var(--ink);padding:8px 12px;margin:0}
 .topbar .tt{font-weight:800;font-size:15px}
 .topbar .btn{background:var(--acc);white-space:nowrap}
+.lessonsLink{display:block;margin:10px 12px 0;text-align:center;border:3px solid var(--ink);border-radius:8px;background:#fff3c4;color:var(--ink);padding:8px 12px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.lessonsLink:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .hint{margin:0;padding:6px 12px;background:#fffbe6;border-bottom:2px solid var(--ink);font-size:13px;font-weight:600;text-align:center}
 dialog.sync{border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;box-shadow:6px 6px 0 var(--ink)}
 dialog.sync::backdrop{background:rgba(0,0,0,.45)}
@@ -99,7 +101,7 @@ dialog.sync[open]:not(:modal){position:fixed;top:15px;z-index:50}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="tt">اختبار Stage 2 النظري</span><button class="btn" id="syncBtn" aria-haspopup="dialog">💾 نقل التقدم</button></div>
+<div class="topbar"><span class="tt">اختبار Stage 2 النظري</span><button class="btn" id="syncBtn" aria-haspopup="dialog">💾 نقل التقدم</button></div><a class="lessonsLink" href="lessons/">📚 الدروس اليومية (نظري + عملي)</a>
 <p class="hint" id="saveHint">إذا فتحت الملف داخل التطبيق، احفظ تقدمك بكود قبل ما تطلع</p>
 <div class="wrap" id="app">
 <h1>اختبار KAUST Stage 2 – الجانب النظري</h1>
