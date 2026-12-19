@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العملي 5 · Loss Functions في الكود</title>
+<meta name="claude:search" content="درس عملي عربي لتحضير المرحلة الثانية من كاوست أكاديمي: 5 مهام على Colab لحساب MSE و MAE و Binary Cross-Entropy بيدك وفي PyTorch. بطاقات ستيكر باستيل بحدود سوداء وظلال صلبة على خلفية كريمية، مع أرقام من الحل المجرّب والحل الكامل مطوي.">
+<meta name="description" content="العملي 5: نكتب MSE و MAE و Cross-Entropy بيدنا، ونشوف أثر القيم الشاذة، ونستخدم نفس الخسائر في PyTorch.">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/readex-arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;src:url(fonts/readex-arabic-var.woff2) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;src:url(fonts/readex-latin-var.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage-latin-var.woff2) format("woff2-variations")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url(fonts/jetbrains-latin-var.woff2) format("woff2-variations")}
+
+:root{
+  color-scheme:light;
+  --bg:#FFF6E9;--ink:#111111;--pink:#FF8FB1;--mint:#BDF0D0;--peach:#FFC9A8;--lilac:#D9CCFF;--butter:#FFE77A;--card:#FFFFFF;--dim:#4A4A4A;--faint:rgba(17,17,17,.12);
+  --b:4px;--sh:9px;--r:26px;
+  --ar:"Readex Pro",Tahoma,sans-serif;--en:"Bricolage Grotesque","Readex Pro",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media(min-width:760px){:root{--b:5px;--sh:12px;--r:32px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 var(--ar);overflow-x:clip;font-variant-numeric:lining-nums}
+bdi,.en{font-family:var(--en);font-weight:600;unicode-bidi:isolate}
+code,pre,.mono{font-family:var(--mono);font-weight:500}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:900px;margin-inline:auto;padding-inline:18px}
+
+/* sticker base */
+.st{position:relative;background:var(--c,var(--card));border:var(--b) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh) var(--sh) 0 var(--ink);transform:rotate(var(--rot,0deg))}
+[dir=rtl] .st{box-shadow:calc(var(--sh) * -1) var(--sh) 0 var(--ink)}
+.mint{--c:var(--mint)}.peach{--c:var(--peach)}.lilac{--c:var(--lilac)}.butter{--c:var(--butter)}.pinkc{--c:var(--pink)}.white{--c:var(--card)}
+.pill{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:.15em 1em;border:var(--b) solid var(--ink);border-radius:999px;background:var(--c,var(--card));font:800 15px/1.2 var(--en);text-decoration:none;color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.pop{background:var(--pink);border:3px solid var(--ink);border-radius:12px;padding:0 .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(--b) solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px;flex-wrap:wrap}
+.top .stage{transform:rotate(-3deg)}
+.top .grow{flex:1}
+.prog{height:8px;background:var(--faint)}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .1s linear}
+
+/* hero */
+.hero{padding-block:36px 28px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hero h1{font:800 clamp(34px,7vw,60px)/1.15 var(--ar);margin:0 0 18px;letter-spacing:0}
+.hero h1 .big{font-family:var(--en);font-size:1.12em;display:inline-block;margin-top:.15em;padding:0 .3em;transform:rotate(-2deg)}
+.hero .lede{font-size:19px;max-width:62ch;margin:0 0 26px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin-block:8px 6px}
+.chain .st{padding:16px 18px 14px}
+.chain .n{font:800 14px/1 var(--en);display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:.35em .7em;background:var(--card)}
+.chain h3{font:800 24px/1.2 var(--en);margin:.45em 0 .15em}
+.chain p{margin:0;font-size:15px;line-height:1.6}
+.chain .now{outline:4px dashed var(--ink);outline-offset:6px}
+
+/* toc */
+.toc{padding:18px 20px;margin-block:30px 10px}
+.toc h2{font:700 20px/1.3 var(--ar);margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.toc a{font-weight:600;font-family:var(--ar);font-size:15px}
+
+/* concepts */
+section.c{padding-block:34px 8px}
+.chead{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.tag{flex:none;display:grid;place-items:center;width:58px;height:58px;border:var(--b) solid var(--ink);border-radius:18px;background:var(--c);font:800 22px/1 var(--en);box-shadow:-5px 5px 0 var(--ink);transform:rotate(-4deg)}
+.chead h2{font:700 clamp(24px,4.4vw,34px)/1.35 var(--ar);margin:0}
+.chead .sl{display:block;font:600 14px/1.5 var(--ar);color:var(--dim);margin-top:4px}
+.why{font-size:18px;margin:0 0 20px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-block:8px 26px}
+.box{padding:18px 20px}
+.box h3{font:700 17px/1.4 var(--ar);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.box p{margin:0}
+.box p+p{margin-top:8px}
+.def .enl{direction:ltr;text-align:left;font:600 17px/1.6 var(--en);margin:0 0 8px;padding-bottom:8px;border-bottom:3px dashed var(--faint)}
+.formula{direction:ltr;text-align:center;font:500 clamp(17px,3.6vw,22px)/1.6 var(--mono);padding:14px 12px;margin:0 0 22px;overflow-x:auto}
+.formula small{display:block;font:500 15px/1.6 var(--ar);direction:rtl;color:var(--dim)}
+.ic{width:22px;height:22px;flex:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:16px}
+.tbl{padding:6px;margin:0 0 24px;overflow-x:auto}
+th,td{padding:10px 12px;text-align:start;border-bottom:3px solid var(--faint)}
+tr:last-child td{border-bottom:0}
+th{font:700 15px/1.4 var(--ar)}
+td.num,th.num{font-family:var(--mono);direction:ltr;text-align:center}
+.hl td{background:var(--pink)}
+.hl td:first-child{border-start-start-radius:14px;border-end-start-radius:14px}
+.hl td:last-child{border-start-end-radius:14px;border-end-end-radius:14px}
+
+/* try = flip card */
+details.try{margin:0 0 22px;padding:0;overflow:hidden}
+details.try>summary{list-style:none;cursor:pointer;padding:16px 20px;min-height:44px;display:flex;gap:10px;align-items:flex-start;font-weight:600}
+details.try>summary::-webkit-details-marker{display:none}
+details.try>summary .q{flex:1}
+details.try>summary .go{flex:none;font:800 14px/1 var(--en);border:3px solid var(--ink);border-radius:999px;padding:.45em .8em;background:var(--card);white-space:nowrap}
+details.try[open]>summary .go{background:var(--ink);color:var(--bg)}
+details.try .ans{margin:0 16px 16px;padding:14px 16px;border:3px solid var(--ink);border-radius:18px;background:var(--card)}
+details.try[open] .ans{animation:flip .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{from{transform:perspective(700px) rotateX(-75deg);opacity:0}to{transform:none;opacity:1}}
+.trap{padding:16px 20px;margin:0 0 10px}
+.trap b.t{font-family:var(--ar)}
+.trap:hover,.trap:focus-within{animation:shake .6s}
+
+/* code */
+pre{direction:ltr;text-align:left;margin:0;padding:16px 18px;overflow-x:auto;font-size:15px;line-height:1.7}
+.code{margin:0 0 22px;overflow:hidden}
+.code .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:var(--b) solid var(--ink);background:var(--butter);font:800 14px/1 var(--en)}
+.code .bar span{flex:1}
+.code .bar button{min-height:44px}
+.cmt{color:#5b4b00}
+.arc{display:block;direction:rtl;text-align:right;font-family:var(--ar);color:var(--dim);font-size:14px}
+
+/* lab */
+.lab{padding:20px;margin:0 0 24px}
+.lab label{font-weight:700;display:block;margin-bottom:6px}
+.lab input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.bars{display:grid;gap:12px;margin-top:8px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center}
+.brow .lb{font:700 15px/1.3 var(--en);direction:ltr;text-align:right}
+.track{height:34px;border:3px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-inline-end:3px solid var(--ink);transition:width .2s}
+.brow .v{font:500 16px/1 var(--mono);direction:ltr;text-align:left}
+.lab .say{margin:12px 0 0;font-weight:600;min-height:3.6em}
+
+/* buttons */
+.btn{font:700 16px/1.2 var(--ar);min-height:48px;padding:.6em 1.3em;border:var(--b) solid var(--ink);border-radius:999px;background:var(--c,var(--card));color:var(--ink);cursor:pointer;box-shadow:-5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,-2px);box-shadow:-7px 7px 0 var(--ink)}
+.btn:active{transform:translate(-3px,3px);box-shadow:-1px 1px 0 var(--ink)}
+.btn.small{font-size:14px;min-height:44px;padding:.4em .9em;box-shadow:-3px 3px 0 var(--ink)}
+
+/* summary, glossary */
+.sum{padding:22px 22px 18px;margin-block:10px 26px}
+.sum ol{margin:0;padding-inline-start:1.3em}
+.sum li{margin-bottom:6px}
+.gl td:first-child{font-family:var(--en);font-weight:700;direction:ltr;text-align:right;white-space:nowrap}
+
+/* explain */
+.explain{padding:22px}
+textarea{width:100%;min-height:190px;font:400 17px/1.8 var(--ar);padding:14px;border:var(--b) solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+.muted{color:var(--dim);font-size:15px}
+
+/* quiz */
+.qz{display:grid;gap:30px}
+.q{padding:20px}
+.q .qn{font:800 14px/1 var(--en);display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:.35em .7em;background:var(--card);margin-bottom:10px}
+.q .qt{font-weight:600;margin:0 0 14px}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:start;font:400 16px/1.6 var(--ar);padding:12px 14px;min-height:48px;border:3px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt .l{flex:none;font:800 15px/1.6 var(--en);width:1.8em;height:1.8em;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;line-height:1}
+.opt span:last-child{direction:ltr;text-align:left;flex:1;font-family:var(--en);font-weight:500}
+.opt:not(:disabled):hover{background:var(--butter)}
+.opt.right{background:var(--mint)}
+.opt.wrong{background:var(--peach);animation:shake .6s}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:var(--card)}
+.fb:empty{display:none}
+.score{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px}
+.score .big{font:800 46px/1 var(--en)}
+
+footer{margin-top:50px;border-top:var(--b) solid var(--ink);padding-block:22px 40px}
+footer p{margin:0 0 6px;font-size:15px;color:var(--dim)}
+
+/* motion: land / wobble / shake */
+.js [data-land]{opacity:0}
+.js [data-land].in{animation:land .75s cubic-bezier(.2,.9,.3,1) both}
+@keyframes land{0%{opacity:0;transform:translateY(-70px) rotate(calc(var(--rot,0deg) + 12deg)) scale(.72)}45%{opacity:1;transform:translateY(8px) rotate(calc(var(--rot,0deg) - 3deg)) scale(1.04)}70%{transform:translateY(-3px) rotate(calc(var(--rot,0deg) + 1deg)) scale(.99)}100%{opacity:1;transform:rotate(var(--rot,0deg))}}
+.tag:hover,.chead:hover .tag{animation:wob 1s}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}20%{transform:rotate(6deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(3deg)}80%{transform:rotate(-5deg)}}
+@keyframes shake{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-land]{opacity:1}}
+@media(max-width:600px){body{font-size:16px}.why{font-size:17px}.brow{grid-template-columns:5.6em minmax(0,1fr) 3.8em}.gl td:first-child{white-space:normal}}
+@media print{.top{position:static}.js [data-land]{opacity:1}}
+</style>
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px;margin:0 0 26px;padding:0;list-style:none}
+.steps li{padding:16px 18px}
+.steps b{display:block;font:800 15px/1 var(--en);margin-bottom:6px}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0 0 10px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.task{padding:18px 20px;margin:0 0 24px}
+.task h3{font:700 19px/1.4 var(--ar);margin:0 0 8px}
+.task .en-t{direction:ltr;text-align:left;font:500 15px/1.7 var(--en);margin:10px 0 0;padding-top:10px;border-top:3px dashed var(--faint)}
+details.sol{margin:0 0 22px}
+details.sol>summary{cursor:pointer;list-style:none;padding:16px 20px;min-height:48px;font-weight:700}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol .in{padding:0 16px 16px}
+.out{border-top:var(--b) solid var(--ink);background:var(--butter);margin:0}
+</style>
+<noscript><style>.js [data-land]{opacity:1}</style></noscript>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="top">
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="wrap">
+    <span class="pill stage" lang="en" dir="ltr">ST2 · DAY 2</span>
+    <span class="grow"></span>
+    <a class="pill" href="index.html#lessons">كل الدروس</a>
+    <span class="pill dark" lang="en" dir="ltr">PRACTICAL 05</span>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+
+<section class="hero">
+  <div class="meta">
+    <span class="pill white">السبت 19 ديسمبر 2026</span>
+    <span class="pill butter">5 <bdi>Tasks</bdi> على <bdi>Colab</bdi></span>
+    <span class="pill lilac">المدة: حوالي 60 دقيقة</span>
+  </div>
+  <h1>نحسب الخطأ بيدنا <span class="big pop">Loss in code</span></h1>
+  <p class="lede">في النظري عرفنا ليش <bdi>MSE</bdi> للأرقام و <bdi>Cross-Entropy</bdi> للتصنيف. اليوم نكتبها بأنفسنا بـ <bdi>NumPy</bdi>، ونتأكد منها بـ <bdi>sklearn</bdi>، ونستخدمها في <bdi>PyTorch</bdi> مثل سؤال <bdi>Q2</bdi> في الاختبار.</p>
+  <ol class="steps">
+    <li class="st mint" data-land style="--rot:-1.5deg"><b dir="ltr">01</b>اقرأ الأرقام تحت (10 دقائق)</li>
+    <li class="st peach" data-land style="--rot:1.5deg"><b dir="ltr">02</b>افتح الـ <bdi>notebook</bdi> على <bdi>Colab</bdi> وحل بدون ما تشوف الحل</li>
+    <li class="st lilac" data-land style="--rot:-1deg"><b dir="ltr">03</b>قارن مع الحل المطوي تحت</li>
+    <li class="st butter" data-land style="--rot:1deg"><b dir="ltr">04</b>أرسل لي رابط الـ <bdi>Colab</bdi> أو الكود مع المخرجات، وشرحك</li>
+  </ol>
+  <div class="cta">
+    <a class="btn pinkc" href="https://colab.research.google.com/github/Tegnh/kaust-stage2-quiz/blob/main/lessons/notebooks/practical-05.ipynb">افتح في <bdi>Colab</bdi></a>
+    <span class="muted">أو حمّل الملف: <a href="notebooks/practical-05.ipynb">practical-05.ipynb</a>. البيانات تتحمّل من نسخة داخل المستودع.</span>
+  </div>
+</section>
+
+<section class="c" id="c1">
+  <div class="chead"><span class="tag" style="--c:var(--mint)">01</span><h2>الـ <bdi>KFold</bdi> يعطيك متوسط 5 أرقام<span class="sl">Task 1 و 2 · الدرس النظري 5</span></h2></div>
+  <p class="why">مثال الدرس يطلع نفس الرقم بدالتك وبـ <bdi>sklearn</bdi>: <bdi>MSE = 12.3333</bdi> و <bdi>MAE = 2.3333</bdi>. بعدها على بيانات الطلاب، كل <bdi>fold</bdi> يعطي رقم مختلف شوي، ونطبع المتوسط مثل ما يطلب الاختبار («<bdi>Print the averaged score across all folds</bdi>»).</p>
+  <div class="st white tbl" data-land style="--rot:-.3deg"><table>
+    <thead><tr><th>من الحل</th><th class="num">MAE</th><th class="num">MSE</th></tr></thead>
+    <tbody><tr><td>أفضل <bdi>fold</bdi> (3)</td><td class="num">4.0250</td><td class="num">24.3980</td></tr>
+    <tr><td>أسوأ <bdi>fold</bdi> (5)</td><td class="num">4.6721</td><td class="num">34.8327</td></tr>
+    <tr class="hl"><td>المتوسط</td><td class="num">4.2659</td><td class="num">28.9947</td></tr></tbody></table></div>
+  <details class="st butter try" data-land style="--rot:.5deg"><summary><span class="q">جرّب: ليش <bdi>MSE ≈ 29</bdi> والـ <bdi>MAE ≈ 4.3</bdi> بس؟ هل الموديل يغلط 29 درجة؟</span><span class="go">اقلب</span></summary><div class="ans">لا. <bdi>MSE</bdi> وحدته «درجة مربّعة». لو أخذت الجذر (<bdi>RMSE</bdi>) يطلع حوالي <bdi>5.4</bdi> درجة، قريب من <bdi>MAE</bdi>. عشان كذا <bdi>MAE</bdi> أسهل في الشرح: «الموديل يغلط بحوالي 4.3 درجة».</div></details>
+</section>
+
+<section class="c" id="c2">
+  <div class="chead"><span class="tag" style="--c:var(--peach)">02</span><h2>5 توقعات غلط تكفي تفجّر <bdi>MSE</bdi><span class="sl">Task 3</span></h2></div>
+  <p class="why">نزيد 60 على أول 5 توقعات من 200 في آخر <bdi>fold</bdi>. نفس الخطأ بالضبط، بس كل مقياس يتأثر بشكل مختلف.</p>
+  <div class="st white tbl" data-land style="--rot:.3deg"><table>
+    <thead><tr><th></th><th class="num">قبل</th><th class="num">بعد</th><th class="num">كبر</th></tr></thead>
+    <tbody><tr><td><bdi>MAE</bdi></td><td class="num">4.6721</td><td class="num">6.1098</td><td class="num">×1.31</td></tr>
+    <tr class="hl"><td><bdi>MSE</bdi></td><td class="num">34.8327</td><td class="num">130.2799</td><td class="num">×3.74</td></tr></tbody></table></div>
+  <div class="st peach trap" data-land style="--rot:-.8deg" tabindex="0"><b class="t">الخلاصة للاختبار:</b> <bdi>MAE</bdi> أقل حساسية للقيم الشاذة. لو المطلوب «<bdi>Evaluate using MAE ONLY</bdi>» مثل <bdi>Q1</bdi>، لا تطبع <bdi>MSE</bdi> معه.</div>
+</section>
+
+<section class="c" id="c3">
+  <div class="chead"><span class="tag" style="--c:var(--lilac)">03</span><h2><bdi>Cross-Entropy</bdi>: هل الموديل أحسن من التخمين؟<span class="sl">Task 4</span></h2></div>
+  <p class="why">دالتك تطلع نفس <bdi>log_loss</bdi> بالضبط: <bdi>0.4483</bdi>. والموديل اللي يقول <bdi>p = 0.5</bdi> لكل راكب يطلع <bdi>0.6931</bdi>، وهو نفس <bdi>−log(0.5)</bdi> من الدرس. يعني الموديل تعلّم شي.</p>
+  <div class="st peach trap" data-land style="--rot:.8deg" tabindex="0"><b class="t">فخ الكود:</b> لازم تقص <bdi>p</bdi> بـ <bdi>np.clip(p, 1e-15, 1 - 1e-15)</bdi>. لو موديل قال <bdi>p = 0</bdi> بالضبط، <bdi>log(0)</bdi> يطلع <bdi>-inf</bdi> والمتوسط كله يخرب.</div>
+</section>
+
+<section class="c" id="c4">
+  <div class="chead"><span class="tag" style="--c:var(--butter)">04</span><h2>في <bdi>PyTorch</bdi>: نفس الأرقام، وفخ واحد<span class="sl">Task 5</span></h2></div>
+  <div class="st white tbl" data-land style="--rot:-.3deg"><table>
+    <thead><tr><th>الدالة</th><th class="num">النتيجة</th></tr></thead>
+    <tbody><tr><td><bdi>nn.MSELoss</bdi></td><td class="num">12.3333</td></tr>
+    <tr><td><bdi>nn.BCELoss</bdi></td><td class="num">0.4149</td></tr>
+    <tr><td><bdi>nn.CrossEntropyLoss</bdi> على <bdi>logits</bdi></td><td class="num">0.4644</td></tr>
+    <tr class="hl"><td>نفسها على <bdi>softmax</bdi> (غلط)</td><td class="num">0.8267</td></tr></tbody></table></div>
+  <p class="why"><bdi>CrossEntropyLoss</bdi> يسوي <bdi>softmax</bdi> من داخله. لو سويته أنت قبل، ينحسب مرتين ويطلع رقم غلط بدون أي رسالة خطأ.</p>
+</section>
+
+<section class="c" id="tasks">
+  <div class="chead"><span class="tag" style="--c:var(--pink)">05</span><h2>الـ <bdi>Tasks</bdi><span class="sl">نفس صياغة الـ notebook</span></h2></div>
+  <div class="st mint task" data-land style="--rot:-0.6deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 1</span><bdi>MSE</bdi> و <bdi>MAE</bdi> بيدك</h3><p style="margin:0">تكتب الدالتين بـ <bdi>NumPy</bdi> وتتأكد إنها تطلع نفس أرقام <bdi>sklearn</bdi> على مثال الدرس.</p><p class="en-t">MSE and MAE by hand: (a) write two functions with NumPy: mse(y_true, y_pred) = mean of (y_true - y_pred) ** 2, and mae(y_true, y_pred) = mean of abs(y_true - y_pred), (b) test them on y_true = [3, 5, 10] and y_pred = [2, 5, 4], (c) check that they equal mean_squared_error and mean_absolute_error from scikit-learn</p></div><div class="st lilac task" data-land style="--rot:0.5deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 2</span><bdi>KFold</bdi> مع <bdi>Linear Regression</bdi></h3><p style="margin:0">تتوقع درجة الطالب، وتحسب <bdi>MAE</bdi> و <bdi>MSE</bdi> بدوالك في كل <bdi>fold</bdi>، وتطبع المتوسط.</p><p class="en-t">KFold with a regression model: (a) read STUDENT_URL into df, (b) put these columns in X: study_hours_per_day, social_media_hours, netflix_hours, attendance_percentage, sleep_hours, exercise_frequency, mental_health_rating, and exam_score in y, (c) use KFold(n_splits=5, shuffle=True, random_state=42), (d) in each fold train a LinearRegression and compute MAE and MSE with your functions, (e) print the averaged MAE and MSE across all folds</p></div><div class="st butter task" data-land style="--rot:-0.4deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 3</span>القيم الشاذة: مين يتأثر؟</h3><p style="margin:0">تخرّب 5 توقعات بزيادة 60 وتشوف كم مرة كبر كل مقياس.</p><p class="en-t">Outliers: MSE vs MAE: using y_test and y_pred from the last fold of Task 2, (a) make a copy y_bad of y_pred and add 60 to its first 5 values (5 very wrong predictions), (b) print MAE and MSE before and after, (c) print how many times each one grew (after / before), and write in a comment which metric is less sensitive to outliers</p></div><div class="st peach task" data-land style="--rot:0.6deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 4</span><bdi>Binary Cross-Entropy</bdi> بيدك</h3><p style="margin:0">على <bdi>Titanic</bdi> مع <bdi>StratifiedKFold</bdi>، تقارن دالتك مع <bdi>log_loss</bdi>، وتقارن الموديل بموديل يقول 0.5 دايماً.</p><p class="en-t">Binary Cross-Entropy by hand: (a) read TITANIC_URL into titanic, fill Age with its median, encode Sex as male = 1, female = 0, (b) use X = titanic[[&quot;Pclass&quot;, &quot;Sex&quot;, &quot;Age&quot;, &quot;SibSp&quot;, &quot;Parch&quot;, &quot;Fare&quot;]] and y = titanic[&quot;Survived&quot;], (c) write bce(y_true, p) = -mean(y*log(p) + (1-y)*log(1-p)), clipping p to [1e-15, 1 - 1e-15] first, (d) use StratifiedKFold(n_splits=5, shuffle=True, random_state=42) and a LogisticRegression(max_iter=1000); in each fold take p = predict_proba(X_test)[:, 1] and compute your bce and log_loss from scikit-learn, (e) print both averages, and the loss of a model that always says p = 0.5</p></div><div class="st mint task" data-land style="--rot:-0.5deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 5</span>نفس الخسائر في <bdi>PyTorch</bdi></h3><p style="margin:0"><bdi>MSELoss</bdi> و <bdi>BCELoss</bdi> و <bdi>CrossEntropyLoss</bdi>، وتشوف الفخ لما تعطي <bdi>CrossEntropyLoss</bdi> احتمالات بدل <bdi>logits</bdi>.</p><p class="en-t">The same losses in PyTorch: (a) compute nn.MSELoss() on predictions [2., 5., 4.] and targets [3., 5., 10.], (b) compute nn.BCELoss() on p = [0.9, 0.2, 0.4] and y = [1., 0., 1.], (c) compute nn.CrossEntropyLoss() on the logits [[1.0, 2.0, 0.5]] with target class [1], and check it equals -log(softmax(logits)[1]), (d) trap: pass softmax(logits) instead of the logits to nn.CrossEntropyLoss() and print the (wrong) result</p></div>
+</section>
+
+<section class="c" id="sol">
+  <div class="chead"><span class="tag" style="--c:var(--mint)">✓</span><h2>الحل<span class="sl">مجرّب بالتشغيل، والمخرجات تحت كل كود</span></h2></div>
+  <details class="st white sol"><summary>افتح الحل بعد ما تخلص</summary><div class="in"><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 1</span><button class="btn small" type="button" data-copy="s1">انسخ</button></div><pre id="s1">from sklearn.metrics import mean_squared_error, mean_absolute_error
+
+def mse(y_true, y_pred):
+    y_true, y_pred = np.asarray(y_true, dtype=float), np.asarray(y_pred, dtype=float)
+    return np.mean((y_true - y_pred) ** 2)
+
+def mae(y_true, y_pred):
+    y_true, y_pred = np.asarray(y_true, dtype=float), np.asarray(y_pred, dtype=float)
+    return np.mean(np.abs(y_true - y_pred))
+
+y_true = [3, 5, 10]
+y_pred = [2, 5, 4]
+print(&quot;MSE by hand:&quot;, round(mse(y_true, y_pred), 4), &quot;| sklearn:&quot;, round(mean_squared_error(y_true, y_pred), 4))
+print(&quot;MAE by hand:&quot;, round(mae(y_true, y_pred), 4), &quot;| sklearn:&quot;, round(mean_absolute_error(y_true, y_pred), 4))</pre><pre class="out">MSE by hand: 12.3333 | sklearn: 12.3333
+MAE by hand: 2.3333 | sklearn: 2.3333</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 2</span><button class="btn small" type="button" data-copy="s2">انسخ</button></div><pre id="s2">from sklearn.model_selection import KFold
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv(STUDENT_URL)
+features = [&quot;study_hours_per_day&quot;, &quot;social_media_hours&quot;, &quot;netflix_hours&quot;,
+            &quot;attendance_percentage&quot;, &quot;sleep_hours&quot;, &quot;exercise_frequency&quot;, &quot;mental_health_rating&quot;]
+X = df[features]
+y = df[&quot;exam_score&quot;]
+
+kf = KFold(n_splits=5, shuffle=True, random_state=42)
+maes, mses = [], []
+for fold, (tr, te) in enumerate(kf.split(X), 1):
+    model = LinearRegression()
+    model.fit(X.iloc[tr], y.iloc[tr])
+    y_test = y.iloc[te].values
+    y_pred = model.predict(X.iloc[te])
+    maes.append(mae(y_test, y_pred))
+    mses.append(mse(y_test, y_pred))
+    print(f&quot;Fold {fold}: MAE = {maes[-1]:.4f} | MSE = {mses[-1]:.4f}&quot;)
+
+print(&quot;Average MAE:&quot;, round(np.mean(maes), 4))
+print(&quot;Average MSE:&quot;, round(np.mean(mses), 4))</pre><pre class="out">Fold 1: MAE = 4.1139 | MSE = 25.7506
+Fold 2: MAE = 4.0418 | MSE = 28.3683
+Fold 3: MAE = 4.0250 | MSE = 24.3980
+Fold 4: MAE = 4.4768 | MSE = 31.6240
+Fold 5: MAE = 4.6721 | MSE = 34.8327
+Average MAE: 4.2659
+Average MSE: 28.9947</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 3</span><button class="btn small" type="button" data-copy="s3">انسخ</button></div><pre id="s3">y_bad = y_pred.copy()
+y_bad[:5] = y_bad[:5] + 60   # 5 very wrong predictions
+
+mae_before, mae_after = mae(y_test, y_pred), mae(y_test, y_bad)
+mse_before, mse_after = mse(y_test, y_pred), mse(y_test, y_bad)
+print(&quot;MAE before:&quot;, round(mae_before, 4), &quot;| after:&quot;, round(mae_after, 4), &quot;| grew x&quot;, round(mae_after / mae_before, 4))
+print(&quot;MSE before:&quot;, round(mse_before, 4), &quot;| after:&quot;, round(mse_after, 4), &quot;| grew x&quot;, round(mse_after / mse_before, 4))
+# MAE is less sensitive to outliers: it counts a big error by its size, while MSE squares it.</pre><pre class="out">MAE before: 4.6721 | after: 6.1098 | grew x 1.3077
+MSE before: 34.8327 | after: 130.2799 | grew x 3.7402</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 4</span><button class="btn small" type="button" data-copy="s4">انسخ</button></div><pre id="s4">from sklearn.model_selection import StratifiedKFold
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import log_loss
+
+titanic = pd.read_csv(TITANIC_URL)
+titanic[&quot;Age&quot;] = titanic[&quot;Age&quot;].fillna(titanic[&quot;Age&quot;].median())
+titanic[&quot;Sex&quot;] = titanic[&quot;Sex&quot;].map({&quot;male&quot;: 1, &quot;female&quot;: 0})
+X = titanic[[&quot;Pclass&quot;, &quot;Sex&quot;, &quot;Age&quot;, &quot;SibSp&quot;, &quot;Parch&quot;, &quot;Fare&quot;]]
+y = titanic[&quot;Survived&quot;]
+
+def bce(y_true, p, eps=1e-15):
+    y_true = np.asarray(y_true, dtype=float)
+    p = np.clip(np.asarray(p, dtype=float), eps, 1 - eps)
+    return -np.mean(y_true * np.log(p) + (1 - y_true) * np.log(1 - p))
+
+skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+mine, sk = [], []
+for tr, te in skf.split(X, y):
+    clf = LogisticRegression(max_iter=1000)
+    clf.fit(X.iloc[tr], y.iloc[tr])
+    p = clf.predict_proba(X.iloc[te])[:, 1]
+    mine.append(bce(y.iloc[te], p))
+    sk.append(log_loss(y.iloc[te], p))
+
+print(&quot;Average BCE by hand:&quot;, round(np.mean(mine), 4))
+print(&quot;Average sklearn log_loss:&quot;, round(np.mean(sk), 4))
+print(&quot;Always p = 0.5:&quot;, round(bce(y, np.full(len(y), 0.5)), 4))</pre><pre class="out">Average BCE by hand: 0.4483
+Average sklearn log_loss: 0.4483
+Always p = 0.5: 0.6931</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 5</span><button class="btn small" type="button" data-copy="s5">انسخ</button></div><pre id="s5">import torch
+import torch.nn as nn
+
+# (a) regression
+print(&quot;MSELoss:&quot;, round(nn.MSELoss()(torch.tensor([2., 5., 4.]), torch.tensor([3., 5., 10.])).item(), 4))
+
+# (b) binary classification (the model already ends with Sigmoid)
+print(&quot;BCELoss:&quot;, round(nn.BCELoss()(torch.tensor([0.9, 0.2, 0.4]), torch.tensor([1., 0., 1.])).item(), 4))
+
+# (c) multi-class: give RAW logits and the class index
+logits = torch.tensor([[1.0, 2.0, 0.5]])
+target = torch.tensor([1])
+ce = nn.CrossEntropyLoss()(logits, target).item()
+by_hand = -torch.log(torch.softmax(logits, dim=1)[0, 1]).item()
+print(&quot;CrossEntropyLoss:&quot;, round(ce, 4), &quot;| -log(softmax)[1]:&quot;, round(by_hand, 4))
+
+# (d) trap: softmax first, then CrossEntropyLoss (softmax runs twice)
+wrong = nn.CrossEntropyLoss()(torch.softmax(logits, dim=1), target).item()
+print(&quot;Wrong (softmax passed in):&quot;, round(wrong, 4))</pre><pre class="out">MSELoss: 12.3333
+BCELoss: 0.4149
+CrossEntropyLoss: 0.4644 | -log(softmax)[1]: 0.4644
+Wrong (softmax passed in): 0.8267</pre></div></div></details>
+</section>
+
+<section class="c" id="explain">
+  <div class="chead"><span class="tag" style="--c:var(--lilac)">✎</span><h2>اشرحها بكلامك<span class="sl">أقيّمه من 10 مع الـ Tasks</span></h2></div>
+  <div class="st white explain" data-land style="--rot:-.3deg">
+    <label for="explainText"><b>في 4 أسطر:</b> وش لاحظت في <bdi>Task 3</bdi>؟ وليش لازم نعطي <bdi>CrossEntropyLoss</bdi> الـ <bdi>logits</bdi>؟</label>
+    <p class="muted">المسودة تنحفظ في جهازك. انسخه وأرسله لي مع رابط الـ <bdi>Colab</bdi> أو الكود والمخرجات.</p>
+    <textarea id="explainText" data-key="p5" data-prefix="شرحي للدرس العملي 5 — Loss Functions في الكود (MSE و MAE و Cross-Entropy و PyTorch):"></textarea>
+    <div class="row"><button class="btn pinkc" type="button" id="copyBtn">انسخ شرحي</button><span class="muted" id="saveState" aria-live="polite"></span></div>
+  </div>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+  <p>ملاحظات مذاكرة مبنية على شرائح كاوست أكاديمي، المرحلة الثانية (<bdi>Day 2</bdi>). غير رسمية.</p>
+  <p lang="en" dir="ltr" style="text-align:right">github.com/Tegnh</p>
+</div></footer>
+<script>
+{
+const D=document,$=(s,r)=>(r||D).querySelector(s),$$=(s,r)=>[...(r||D).querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const lands=$$("[data-land]");
+if(reduce||!("IntersectionObserver" in window)){lands.forEach(e=>e.classList.add("in"))}
+else{const io=new IntersectionObserver(es=>{let i=0;es.forEach(en=>{if(en.isIntersecting){const el=en.target;el.style.animationDelay=(i++*0.12)+"s";el.classList.add("in");io.unobserve(el)}})},{rootMargin:"0px 0px -8% 0px"});lands.forEach(e=>io.observe(e))}
+const pg=$("#prog");const onScroll=()=>{const h=D.documentElement,m=h.scrollHeight-h.clientHeight;pg.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%"};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const copy=(txt,btn,label)=>{const done=ok=>{btn.textContent=ok?"تم النسخ ✓":"حدد النص وانسخه";setTimeout(()=>btn.textContent=label,2200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}else done(false)};
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy($("#"+b.dataset.copy).textContent,b,"انسخ")));
+const ta=$("#explainText"),key="kaust_s2_explain_"+ta.dataset.key,st=$("#saveState");
+const d0=store.get(key);if(d0&&d0.text)ta.value=d0.text;
+let tm;ta.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{store.set(key,{text:ta.value,at:Date.now()});st.textContent="تم حفظ المسودة في جهازك"},400)});
+$("#copyBtn").addEventListener("click",e=>copy(ta.dataset.prefix+"\n\n"+ta.value,e.currentTarget,"انسخ شرحي"));
+}
+</script>
+</body>
+</html>
