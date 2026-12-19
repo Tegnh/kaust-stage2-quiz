@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 6 · Linear Regression و Normal Equation و Gradient Descent</title>
+<meta name="claude:search" content="درس عربي تفاعلي لتحضير المرحلة الثانية من كاوست أكاديمي عن Linear Regression: كتابة الموديل بالمصفوفات، الـ Normal Equation، والـ Gradient Descent مع الـ Learning Rate. بطاقات ستيكر باستيل بحدود سوداء وظلال صلبة على خلفية كريمية، مع أمثلة محسوبة واختبار مصغر من 7 أسئلة.">
+<meta name="description" content="الدرس 6 من دروس التجهيز للمرحلة الثانية: الموديل، Linear Regression بالمصفوفات، Normal Equation و Gradient Descent (Day 2 · الشرائح 19–38).">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/readex-arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;src:url(fonts/readex-arabic-var.woff2) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;src:url(fonts/readex-latin-var.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage-latin-var.woff2) format("woff2-variations")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url(fonts/jetbrains-latin-var.woff2) format("woff2-variations")}
+
+:root{
+  color-scheme:light;
+  --bg:#FFF6E9;--ink:#111111;--pink:#FF8FB1;--mint:#BDF0D0;--peach:#FFC9A8;--lilac:#D9CCFF;--butter:#FFE77A;--card:#FFFFFF;--dim:#4A4A4A;--faint:rgba(17,17,17,.12);
+  --b:4px;--sh:9px;--r:26px;
+  --ar:"Readex Pro",Tahoma,sans-serif;--en:"Bricolage Grotesque","Readex Pro",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media(min-width:760px){:root{--b:5px;--sh:12px;--r:32px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 var(--ar);overflow-x:clip;font-variant-numeric:lining-nums}
+bdi,.en{font-family:var(--en);font-weight:600;unicode-bidi:isolate}
+code,pre,.mono{font-family:var(--mono);font-weight:500}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:900px;margin-inline:auto;padding-inline:18px}
+
+/* sticker base */
+.st{position:relative;background:var(--c,var(--card));border:var(--b) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh) var(--sh) 0 var(--ink);transform:rotate(var(--rot,0deg))}
+[dir=rtl] .st{box-shadow:calc(var(--sh) * -1) var(--sh) 0 var(--ink)}
+.mint{--c:var(--mint)}.peach{--c:var(--peach)}.lilac{--c:var(--lilac)}.butter{--c:var(--butter)}.pinkc{--c:var(--pink)}.white{--c:var(--card)}
+.pill{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:.15em 1em;border:var(--b) solid var(--ink);border-radius:999px;background:var(--c,var(--card));font:800 15px/1.2 var(--en);text-decoration:none;color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.pop{background:var(--pink);border:3px solid var(--ink);border-radius:12px;padding:0 .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(--b) solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px;flex-wrap:wrap}
+.top .stage{transform:rotate(-3deg)}
+.top .grow{flex:1}
+.prog{height:8px;background:var(--faint)}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .1s linear}
+
+/* hero */
+.hero{padding-block:36px 28px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hero h1{font:800 clamp(34px,7vw,60px)/1.15 var(--ar);margin:0 0 18px;letter-spacing:0}
+.hero h1 .big{font-family:var(--en);font-size:1.12em;display:inline-block;margin-top:.15em;padding:0 .3em;transform:rotate(-2deg)}
+.hero .lede{font-size:19px;max-width:62ch;margin:0 0 26px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin-block:8px 6px}
+.chain .st{padding:16px 18px 14px}
+.chain .n{font:800 14px/1 var(--en);display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:.35em .7em;background:var(--card)}
+.chain h3{font:800 24px/1.2 var(--en);margin:.45em 0 .15em}
+.chain p{margin:0;font-size:15px;line-height:1.6}
+.chain .now{outline:4px dashed var(--ink);outline-offset:6px}
+
+/* toc */
+.toc{padding:18px 20px;margin-block:30px 10px}
+.toc h2{font:700 20px/1.3 var(--ar);margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.toc a{font-weight:600;font-family:var(--ar);font-size:15px}
+
+/* concepts */
+section.c{padding-block:34px 8px}
+.chead{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.tag{flex:none;display:grid;place-items:center;width:58px;height:58px;border:var(--b) solid var(--ink);border-radius:18px;background:var(--c);font:800 22px/1 var(--en);box-shadow:-5px 5px 0 var(--ink);transform:rotate(-4deg)}
+.chead h2{font:700 clamp(24px,4.4vw,34px)/1.35 var(--ar);margin:0}
+.chead .sl{display:block;font:600 14px/1.5 var(--ar);color:var(--dim);margin-top:4px}
+.why{font-size:18px;margin:0 0 20px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-block:8px 26px}
+.box{padding:18px 20px}
+.box h3{font:700 17px/1.4 var(--ar);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.box p{margin:0}
+.box p+p{margin-top:8px}
+.def .enl{direction:ltr;text-align:left;font:600 17px/1.6 var(--en);margin:0 0 8px;padding-bottom:8px;border-bottom:3px dashed var(--faint)}
+.formula{direction:ltr;text-align:center;font:500 clamp(17px,3.6vw,22px)/1.6 var(--mono);padding:14px 12px;margin:0 0 22px;overflow-x:auto}
+.formula small{display:block;font:500 15px/1.6 var(--ar);direction:rtl;color:var(--dim)}
+.ic{width:22px;height:22px;flex:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:16px}
+.tbl{padding:6px;margin:0 0 24px;overflow-x:auto}
+th,td{padding:10px 12px;text-align:start;border-bottom:3px solid var(--faint)}
+tr:last-child td{border-bottom:0}
+th{font:700 15px/1.4 var(--ar)}
+td.num,th.num{font-family:var(--mono);direction:ltr;text-align:center}
+.hl td{background:var(--pink)}
+.hl td:first-child{border-start-start-radius:14px;border-end-start-radius:14px}
+.hl td:last-child{border-start-end-radius:14px;border-end-end-radius:14px}
+
+/* try = flip card */
+details.try{margin:0 0 22px;padding:0;overflow:hidden}
+details.try>summary{list-style:none;cursor:pointer;padding:16px 20px;min-height:44px;display:flex;gap:10px;align-items:flex-start;font-weight:600}
+details.try>summary::-webkit-details-marker{display:none}
+details.try>summary .q{flex:1}
+details.try>summary .go{flex:none;font:800 14px/1 var(--en);border:3px solid var(--ink);border-radius:999px;padding:.45em .8em;background:var(--card);white-space:nowrap}
+details.try[open]>summary .go{background:var(--ink);color:var(--bg)}
+details.try .ans{margin:0 16px 16px;padding:14px 16px;border:3px solid var(--ink);border-radius:18px;background:var(--card)}
+details.try[open] .ans{animation:flip .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{from{transform:perspective(700px) rotateX(-75deg);opacity:0}to{transform:none;opacity:1}}
+.trap{padding:16px 20px;margin:0 0 10px}
+.trap b.t{font-family:var(--ar)}
+.trap:hover,.trap:focus-within{animation:shake .6s}
+
+/* code */
+pre{direction:ltr;text-align:left;margin:0;padding:16px 18px;overflow-x:auto;font-size:15px;line-height:1.7}
+.code{margin:0 0 22px;overflow:hidden}
+.code .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:var(--b) solid var(--ink);background:var(--butter);font:800 14px/1 var(--en)}
+.code .bar span{flex:1}
+.code .bar button{min-height:44px}
+.cmt{color:#5b4b00}
+.arc{display:block;direction:rtl;text-align:right;font-family:var(--ar);color:var(--dim);font-size:14px}
+
+/* lab */
+.lab{padding:20px;margin:0 0 24px}
+.lab label{font-weight:700;display:block;margin-bottom:6px}
+.lab input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.bars{display:grid;gap:12px;margin-top:8px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center}
+.brow .lb{font:700 15px/1.3 var(--en);direction:ltr;text-align:right}
+.track{height:34px;border:3px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-inline-end:3px solid var(--ink);transition:width .2s}
+.brow .v{font:500 16px/1 var(--mono);direction:ltr;text-align:left}
+.lab .say{margin:12px 0 0;font-weight:600;min-height:3.6em}
+
+/* buttons */
+.btn{font:700 16px/1.2 var(--ar);min-height:48px;padding:.6em 1.3em;border:var(--b) solid var(--ink);border-radius:999px;background:var(--c,var(--card));color:var(--ink);cursor:pointer;box-shadow:-5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,-2px);box-shadow:-7px 7px 0 var(--ink)}
+.btn:active{transform:translate(-3px,3px);box-shadow:-1px 1px 0 var(--ink)}
+.btn.small{font-size:14px;min-height:44px;padding:.4em .9em;box-shadow:-3px 3px 0 var(--ink)}
+
+/* summary, glossary */
+.sum{padding:22px 22px 18px;margin-block:10px 26px}
+.sum ol{margin:0;padding-inline-start:1.3em}
+.sum li{margin-bottom:6px}
+.gl td:first-child{font-family:var(--en);font-weight:700;direction:ltr;text-align:right;white-space:nowrap}
+
+/* explain */
+.explain{padding:22px}
+textarea{width:100%;min-height:190px;font:400 17px/1.8 var(--ar);padding:14px;border:var(--b) solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+.muted{color:var(--dim);font-size:15px}
+
+/* quiz */
+.qz{display:grid;gap:30px}
+.q{padding:20px}
+.q .qn{font:800 14px/1 var(--en);display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:.35em .7em;background:var(--card);margin-bottom:10px}
+.q .qt{font-weight:600;margin:0 0 14px}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:start;font:400 16px/1.6 var(--ar);padding:12px 14px;min-height:48px;border:3px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt .l{flex:none;font:800 15px/1.6 var(--en);width:1.8em;height:1.8em;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;line-height:1}
+.opt span:last-child{direction:ltr;text-align:left;flex:1;font-family:var(--en);font-weight:500}
+.opt:not(:disabled):hover{background:var(--butter)}
+.opt.right{background:var(--mint)}
+.opt.wrong{background:var(--peach);animation:shake .6s}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:var(--card)}
+.fb:empty{display:none}
+.score{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px}
+.score .big{font:800 46px/1 var(--en)}
+
+footer{margin-top:50px;border-top:var(--b) solid var(--ink);padding-block:22px 40px}
+footer p{margin:0 0 6px;font-size:15px;color:var(--dim)}
+
+/* motion: land / wobble / shake */
+.js [data-land]{opacity:0}
+.js [data-land].in{animation:land .75s cubic-bezier(.2,.9,.3,1) both}
+@keyframes land{0%{opacity:0;transform:translateY(-70px) rotate(calc(var(--rot,0deg) + 12deg)) scale(.72)}45%{opacity:1;transform:translateY(8px) rotate(calc(var(--rot,0deg) - 3deg)) scale(1.04)}70%{transform:translateY(-3px) rotate(calc(var(--rot,0deg) + 1deg)) scale(.99)}100%{opacity:1;transform:rotate(var(--rot,0deg))}}
+.tag:hover,.chead:hover .tag{animation:wob 1s}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}20%{transform:rotate(6deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(3deg)}80%{transform:rotate(-5deg)}}
+@keyframes shake{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-land]{opacity:1}}
+@media(max-width:600px){body{font-size:16px}.why{font-size:17px}.brow{grid-template-columns:5.6em minmax(0,1fr) 3.8em}.gl td:first-child{white-space:normal}}
+@media print{.top{position:static}.js [data-land]{opacity:1}}
+</style>
+<noscript><style>.js [data-land]{opacity:1}</style></noscript>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="top">
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="wrap">
+    <span class="pill stage" lang="en" dir="ltr">ST2 · DAY 2</span>
+    <span class="grow"></span>
+    <a class="pill" href="index.html#lessons">كل الدروس</a>
+    <span class="pill dark" lang="en" dir="ltr">LESSON 06</span>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<section class="hero">
+  <div class="meta">
+    <span class="pill white">الأحد 20 ديسمبر 2026</span>
+    <span class="pill butter">Day 2 · الشرائح 19–38</span>
+    <span class="pill mint">نظري</span>
+  </div>
+  <h1>كيف نلقى أفضل خط؟ <span class="big pop">Linear Regression</span></h1>
+  <p class="lede">أمس عرفنا الـ <bdi>Loss</bdi>. اليوم نركّب الموديل نفسه: <bdi>Linear Regression</bdi>، نكتبه بالمصفوفات، ونلقى أفضل أوزان بطريقتين: الحل المباشر (<bdi>Normal Equation</bdi>) والخطوات الصغيرة (<bdi>Gradient Descent</bdi>).</p>
+  <div class="chain" aria-label="الركائز الثلاث للتعلّم">
+    <div class="st mint now bob" data-land style="--rot:-2deg"><span class="n" dir="ltr">01</span><h3>Model</h3><p><bdi>ŷ = Xw</bdi> <b>درس اليوم</b></p></div>
+    <div class="st peach" data-land style="--rot:1.5deg"><span class="n" dir="ltr">02</span><h3>Loss</h3><p><bdi>MSE</bdi> من الدرس 5</p></div>
+    <div class="st lilac" data-land style="--rot:-1deg"><span class="n" dir="ltr">03</span><h3>Optimizer</h3><p><bdi>Normal Equation</bdi> أو <bdi>Gradient Descent</bdi></p></div>
+  </div>
+</section>
+
+<nav class="st white toc" aria-label="محتويات الدرس" data-land style="--rot:-.5deg">
+  <h2>محتويات الدرس</h2>
+  <ol>
+    <li><a class="pill mint" href="#c1">01 · وش هو الموديل</a></li>
+    <li><a class="pill peach" href="#c2">02 · <bdi>ML</bdi> ضد <bdi>DL</bdi></a></li>
+    <li><a class="pill lilac" href="#c3">03 · <bdi>Linear Regression</bdi></a></li>
+    <li><a class="pill butter" href="#c4">04 · <bdi>ŷ = Xw</bdi></a></li>
+    <li><a class="pill peach" href="#c5">05 · <bdi>Convex</bdi></a></li>
+    <li><a class="pill mint" href="#c6">06 · <bdi>Normal Equation</bdi></a></li>
+    <li><a class="pill lilac" href="#c7">07 · <bdi>Gradient Descent</bdi></a></li>
+    <li><a class="pill butter" href="#c8">08 · في الكود</a></li>
+    <li><a class="pill white" href="#sum">الخلاصة</a></li>
+    <li><a class="pill white" href="#explain">اشرحها بكلامك</a></li>
+    <li><a class="pill pinkc" href="#quiz">الاختبار المصغر</a></li>
+  </ol>
+</nav>
+
+<!-- 01 -->
+<section class="c" id="c1">
+  <div class="chead"><span class="tag" style="--c:var(--mint)">01</span><h2>وش هو الـ <bdi>Model</bdi>؟ وليش التعقيد مهم؟<span class="sl">الشرائح 19–21</span></h2></div>
+  <p class="why">الموديل دالة مبسّطة للواقع: تاخذ <bdi>x</bdi> وتطلع <bdi>ŷ</bdi> عن طريق <bdi>Parameters</bdi> نتعلمها، نسميها <bdi>θ</bdi> أو <bdi>w</bdi>. المهم نختار عائلة موديل تناسب العلاقة: مساحة البيت والسعر علاقة بسيطة تقريباً خطية، أما بكسلات صورة و«هذي قطة» فعلاقة معقدة جداً.</p>
+  <div class="st white formula" data-land style="--rot:.5deg">ŷ = f(x ; θ)<small>الموديل يطلع توقع من المدخل باستخدام أوزان متعلَّمة</small></div>
+  <div class="duo">
+    <div class="st butter box" data-land style="--rot:-1deg"><h3>تشبيه</h3><p>لو تبي ترسم طريق مستقيم، المسطرة تكفي. لو الطريق جبلي ملتوي، المسطرة ما تنفع (<bdi>Underfitting</bdi>)، ولو استخدمت خيط يمر على كل حصاة صغيرة يصير رسمك غلط في أي طريق ثاني (<bdi>Overfitting</bdi>).</p></div>
+    <div class="st white box def" data-land style="--rot:1deg"><p class="enl">A model is a simplified mathematical representation of reality that maps inputs x to predictions ŷ using learned parameters θ.</p><p>الهدف: نلقى الدالة اللي تقلل الفرق بين التوقع والحقيقة، بدون ما تكون أبسط أو أعقد من اللازم.</p></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="c" id="c2">
+  <div class="chead"><span class="tag" style="--c:var(--peach)">02</span><h2><bdi>Machine Learning</bdi> ضد <bdi>Deep Learning</bdi> وصندوق الأدوات<span class="sl">الشرائح 22–24</span></h2></div>
+  <div class="st white tbl" data-land style="--rot:-.3deg">
+    <table>
+      <thead><tr><th></th><th><bdi>ML</bdi> التقليدي</th><th><bdi>Deep Learning</bdi></th></tr></thead>
+      <tbody>
+        <tr><td>البيانات</td><td>منظمة (جداول)</td><td>غير منظمة: صور، نص، صوت</td></tr>
+        <tr class="hl"><td>الـ <bdi>Features</bdi></td><td>نصنعها بيدنا (<bdi>Feature Engineering</bdi>)</td><td>يستخرجها لحاله عبر الطبقات</td></tr>
+        <tr><td>الموارد</td><td>خفيف وغالباً مفهوم</td><td>يحتاج بيانات وحوسبة كثير</td></tr>
+        <tr><td>أمثلة</td><td><bdi>Linear Regression</bdi>، <bdi>SVM</bdi>، <bdi>Trees</bdi></td><td><bdi>MLP</bdi>، <bdi>CNN</bdi>، <bdi>Transformer</bdi></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="duo">
+    <div class="st lilac box" data-land style="--rot:1deg"><h3>صندوق أدوات اليوم الثاني</h3><p><b>خطية:</b> <bdi>Linear</bdi> و <bdi>Logistic Regression</bdi></p><p><b>على المسافة:</b> <bdi>KNN</bdi></p><p><b>على الـ Kernel:</b> <bdi>SVM</bdi></p><p><b>على الأشجار:</b> <bdi>Decision Tree</bdi> و <bdi>Random Forest</bdi> و <bdi>Gradient Boosting</bdi></p></div>
+    <div class="st peach trap" data-land style="--rot:-1deg" tabindex="0"><b class="t">فخ الاختبار:</b> سؤال بنك المساعد (45) يقلب الجملة: «<bdi>Deep Learning requires manual feature engineering</bdi>». هذا غلط. الـ <bdi>DL</bdi> هو اللي <b>يستخرج</b> الـ <bdi>Features</bdi> تلقائياً.</div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="c" id="c3">
+  <div class="chead"><span class="tag" style="--c:var(--lilac)">03</span><h2>الـ <bdi>Linear Regression</bdi>: الهدف مجموع موزون للـ <bdi>Features</bdi><span class="sl">الشريحة 25</span></h2></div>
+  <div class="st white formula" data-land style="--rot:-.5deg">ŷ = w₀ + w₁x₁ + w₂x₂ + … + w_d·x_d<small><bdi>w₁…w_d</bdi> أوزان (أهمية كل <bdi>Feature</bdi>)، و <bdi>w₀</bdi> الـ <bdi>Bias</bdi> (نقطة التقاطع)</small></div>
+  <div class="duo">
+    <div class="st mint box" data-land style="--rot:1deg"><h3>مثال بالأرقام</h3><p>سعر بيت (بالألف) = <bdi>50 + 2 × المساحة + 10 × الغرف</bdi></p><p>بيت 120 م² و 3 غرف: <bdi>50 + 240 + 30 = 320</bdi> ألف.</p><p>الوزن 2 يعني كل متر زيادة يرفع السعر ألفين.</p></div>
+    <div class="st butter box" data-land style="--rot:-1deg"><h3>ليش نحبه؟ وليش لا؟</h3><p><b>ميزة:</b> مفهوم، الأوزان تقول لك أهمية كل <bdi>Feature</bdi> مباشرة.</p><p><b>عيب:</b> <bdi>High Bias</bdi>، ما يقدر يمثل علاقة غير خطية فيصير <bdi>Underfitting</bdi>.</p></div>
+  </div>
+  <details class="st peach try" data-land style="--rot:.5deg"><summary><span class="q">جرّب: نفس الموديل، بيت 100 م² و 2 غرف. كم السعر؟ وكم يزيد لو زادت غرفة؟</span><span class="go">اقلب</span></summary><div class="ans"><bdi>50 + 200 + 20 = 270</bdi> ألف. غرفة زيادة ترفعه بـ <bdi>w₂ = 10</bdi> بالضبط، يعني 280 ألف. هذا معنى إن الوزن «يقول أهمية الـ Feature».</div></details>
+</section>
+
+<!-- 04 -->
+<section class="c" id="c4">
+  <div class="chead"><span class="tag" style="--c:var(--butter)">04</span><h2>بالمصفوفات: <bdi>ŷ = Xw</bdi><span class="sl">الشرائح 26–27 · <bdi>Vectorization</bdi></span></h2></div>
+  <p class="why">بدل ما نكتب مجموع طويل، نستخدم 3 خطوات: (1) <b>حيلة الـ Bias:</b> نضيف <bdi>Feature</bdi> وهمي <bdi>x₀ = 1</bdi>، فيصير <bdi>w₀</bdi> وزن عادي. (2) عينة وحدة تصير ضرب نقطي <bdi>ŷ = wᵀx</bdi>. (3) كل الـ <bdi>N</bdi> عينات مرة وحدة: <bdi>ŷ = Xw</bdi>.</p>
+  <div class="st white tbl" data-land style="--rot:.3deg">
+    <table>
+      <thead><tr><th>العينة</th><th class="num">x₀ (Bias)</th><th class="num">x₁</th><th class="num">y</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+        <tr><td>2</td><td class="num">1</td><td class="num">2</td><td class="num">5</td></tr>
+        <tr><td>3</td><td class="num">1</td><td class="num">3</td><td class="num">7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">هذي البيانات الصغيرة نستخدمها في باقي الدرس. شكل <bdi>X</bdi> هو <bdi>(N, d+1) = (3, 2)</bdi> بسبب عمود الواحدات.</p>
+  <details class="st lilac try" data-land style="--rot:-.5deg"><summary><span class="q">جرّب: عندك 1000 بيت و 4 <bdi>Features</bdi>. وش شكل <bdi>X</bdi> و <bdi>w</bdi> بعد حيلة الـ Bias؟</span><span class="go">اقلب</span></summary><div class="ans"><bdi>X</bdi> شكلها <bdi>(1000, 5)</bdi> و <bdi>w</bdi> طولها 5 (<bdi>w₀</bdi> + 4 أوزان)، فـ <bdi>Xw</bdi> تطلع 1000 توقع مرة وحدة.</div></details>
+</section>
+
+<!-- 05 -->
+<section class="c" id="c5">
+  <div class="chead"><span class="tag" style="--c:var(--peach)">05</span><h2>الـ <bdi>MSE</bdi> هنا <bdi>Convex</bdi>: قاع واحد بس<span class="sl">الشرائح 28–34</span></h2></div>
+  <div class="st white formula" data-land style="--rot:.4deg">J(w) = (1/N) · ‖Xw − y‖²<small>نفس <bdi>MSE</bdi> من الدرس 5، بس مكتوب بالمصفوفات</small></div>
+  <p class="why">مع الموديلات الخطية، شكل <bdi>J(w)</bdi> مثل وعاء (<bdi>Convex</bdi>). يعني فيه قاع واحد، وأي نقطة تقعد فيها هي الـ <bdi>Global Minimum</bdi>، ما فيه <bdi>Local Minimum</bdi> يضيّعك. عشان كذا عندنا طريقتين نوصل فيها للقاع: نحسبه مباشرة، أو ننزل له خطوة خطوة.</p>
+  <div class="st peach trap" data-land style="--rot:-.8deg" tabindex="0"><b class="t">فخ:</b> الضمان هذا للموديلات الخطية مع <bdi>MSE</bdi>. الشبكات العصبية مو <bdi>Convex</bdi>، فـ <bdi>Gradient Descent</bdi> هناك ممكن يوقف في قاع محلي (الدرس 12).</div>
+</section>
+
+<!-- 06 -->
+<section class="c" id="c6">
+  <div class="chead"><span class="tag" style="--c:var(--mint)">06</span><h2>الطريقة A: الـ <bdi>Normal Equation</bdi><span class="sl">الشرائح 35–37</span></h2></div>
+  <p class="why">في القاع الميل صفر. نشتق <bdi>J</bdi>، نساويه بصفر، ونحل لـ <bdi>w</bdi>:</p>
+  <div class="st white formula" data-land style="--rot:-.4deg">∇J = (2/N)·Xᵀ(Xw − y) = 0  ⇒  XᵀXw = Xᵀy  ⇒  w = (XᵀX)⁻¹Xᵀy</div>
+  <div class="duo">
+    <div class="st butter box" data-land style="--rot:1deg"><h3>على بياناتنا الصغيرة</h3><p><bdi>XᵀX = [[3, 6], [6, 14]]</bdi></p><p><bdi>Xᵀy = [15, 34]</bdi></p><p><bdi>w = (XᵀX)⁻¹Xᵀy = [1, 2]</bdi></p><p>يعني <bdi>ŷ = 1 + 2x</bdi>، ويمر على النقاط الثلاث بالضبط، فـ <bdi>MSE = 0</bdi>.</p></div>
+    <div class="st white tbl" data-land style="--rot:-1deg;margin:0"><table><thead><tr><th>ميزة</th><th>عيب</th></tr></thead><tbody><tr><td>حل دقيق بخطوة وحدة (<bdi>closed-form</bdi>)</td><td>عكس المصفوفة بطيء جداً <bdi>O(d³)</bdi> مع <bdi>Features</bdi> كثيرة</td></tr><tr><td>ما فيه <bdi>learning rate</bdi> ولا تكرار</td><td>يفشل لو <bdi>XᵀX</bdi> ما لها معكوس (<bdi>singular</bdi>)</td></tr></tbody></table></div>
+  </div>
+  <details class="st lilac try" data-land style="--rot:.5deg"><summary><span class="q">جرّب: عندك عمودين متطابقين (المساحة بالمتر، ونفسها مكررة). ليش الـ <bdi>Normal Equation</bdi> يتعطل؟</span><span class="go">اقلب</span></summary><div class="ans">العمودين المتطابقين يخلون <bdi>XᵀX</bdi> <bdi>singular</bdi>، يعني ما لها معكوس، فما نقدر نحسب <bdi>(XᵀX)⁻¹</bdi>. نفس المشكلة لو عدد الـ <bdi>Features</bdi> أكبر من عدد العينات.</div></details>
+</section>
+
+<!-- 07 -->
+<section class="c" id="c7">
+  <div class="chead"><span class="tag" style="--c:var(--lilac)">07</span><h2>الطريقة B: الـ <bdi>Gradient Descent</bdi><span class="sl">الشريحة 38</span></h2></div>
+  <p class="why">بدل ما نقفز للحل، نمشي خطوات صغيرة عكس الـ <bdi>Gradient</bdi>، لأن الـ <bdi>Gradient</bdi> يأشر لاتجاه أكبر زيادة في الـ <bdi>Loss</bdi>. حجم الخطوة هو الـ <bdi>Learning Rate α</bdi>.</p>
+  <div class="st white formula" data-land style="--rot:-.4deg">w_new = w_old − α · ∇J(w)<small>نكررها لين الـ <bdi>Loss</bdi> يوقف ينزل</small></div>
+  <div class="st white tbl" data-land style="--rot:.3deg">
+    <table>
+      <thead><tr><th>خطوة وحدة من <bdi>w = [0, 0]</bdi></th><th class="num">w بعدها</th><th class="num">J</th></tr></thead>
+      <tbody>
+        <tr><td>البداية</td><td class="num">[0, 0]</td><td class="num">27.67</td></tr>
+        <tr><td><bdi>α = 0.1</bdi></td><td class="num">[1, 2.27]</td><td class="num">0.33</td></tr>
+        <tr class="hl"><td><bdi>α = 0.5</bdi> (كبير)</td><td class="num">[5, 11.33]</td><td class="num">571.85</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">الـ <bdi>Gradient</bdi> في البداية <bdi>[−10, −22.67]</bdi>. مع <bdi>α = 0.1</bdi> نزل الـ <bdi>Loss</bdi> من 27.67 إلى 0.33. مع <bdi>α = 0.5</bdi> نطّ فوق القاع وصار الـ <bdi>Loss</bdi> أكبر 20 مرة.</p>
+  <div class="duo">
+    <div class="st mint box" data-land style="--rot:-1deg"><h3>الـ <bdi>Learning Rate</bdi></h3><p><b>كبير:</b> يتجاوز القاع ويتذبذب أو ينفجر (<bdi>diverge</bdi>).</p><p><b>صغير:</b> ينزل صح بس بطيء جداً.</p><p>هو <bdi>Hyperparameter</bdi>: نحدده قبل التدريب، مو يتعلمه الموديل.</p></div>
+    <div class="st butter box" data-land style="--rot:1deg"><h3>ليش نستخدمه؟</h3><p>فعّال جداً مع البيانات والـ <bdi>Features</bdi> الكبيرة، وما يحتاج عكس مصفوفة.</p><p>وهو نفس اللي يدرّب الشبكات العصبية في <bdi>PyTorch</bdi>.</p></div>
+  </div>
+  <details class="st peach try" data-land style="--rot:-.5deg"><summary><span class="q">جرّب: موديلك يتدرب والـ <bdi>Loss</bdi> يطلع <bdi>nan</bdi> بعد كم خطوة. وش أول شي تغيره؟</span><span class="go">اقلب</span></summary><div class="ans">قلّل الـ <bdi>Learning Rate</bdi>. الـ <bdi>nan</bdi> غالباً يعني الخطوات كبيرة والأوزان انفجرت. وثاني شي: حجّم الـ <bdi>Features</bdi> (<bdi>StandardScaler</bdi>)، لأن <bdi>Feature</bdi> أرقامه كبيرة يخلي الـ <bdi>Gradient</bdi> ضخم.</div></details>
+</section>
+
+<!-- 08 -->
+<section class="c" id="c8">
+  <div class="chead"><span class="tag" style="--c:var(--butter)">08</span><h2>في الكود: <bdi>NumPy</bdi> و <bdi>sklearn</bdi><span class="sl">ربط بالعملي 6</span></h2></div>
+  <div class="st white code" data-land style="--rot:-.3deg">
+    <div class="bar"><span>linear_regression.py</span><button class="btn small" type="button" data-copy="code1">انسخ</button></div>
+<pre id="code1">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+x = np.array([1., 2., 3.]); y = np.array([3., 5., 7.])
+X = np.c_[np.ones(len(x)), x]               <span class="cmt"># bias trick: column of ones</span>
+
+w = np.linalg.inv(X.T @ X) @ X.T @ y        <span class="cmt"># Normal Equation</span>
+print(w)                                    <span class="cmt"># [1. 2.]</span>
+
+w = np.zeros(2); alpha = 0.1                <span class="cmt"># Gradient Descent</span>
+for step in range(1000):
+    grad = 2 / len(y) * X.T @ (X @ w - y)
+    w = w - alpha * grad
+print(w.round(4))                           <span class="cmt"># [1. 2.]</span>
+
+model = LinearRegression().fit(x.reshape(-1, 1), y)
+print(model.intercept_, model.coef_)        <span class="cmt"># 1.0 [2.]  (w0 and w1)</span></pre>
+  </div>
+  <div class="st peach trap" data-land style="--rot:-.8deg" tabindex="0"><b class="t">فخ الكود:</b> <bdi>sklearn</bdi> يبي <bdi>X</bdi> ثنائي الأبعاد، فـ <bdi>x.reshape(-1, 1)</bdi> لـ <bdi>Feature</bdi> واحد. وما تضيف عمود الواحدات بنفسك مع <bdi>LinearRegression</bdi>، هو يحسب <bdi>intercept_</bdi> لحاله.</div>
+</section>
+
+<!-- summary -->
+<section class="c" id="sum">
+  <div class="chead"><span class="tag" style="--c:var(--pink)">✓</span><h2>الخلاصة في 6 أسطر</h2></div>
+  <div class="st mint sum" data-land style="--rot:-.4deg">
+    <ol>
+      <li>الموديل <bdi>ŷ = f(x; θ)</bdi>، ونختار تعقيده بين <bdi>Underfitting</bdi> و <bdi>Overfitting</bdi>.</li>
+      <li><bdi>ML</bdi> للجداول مع <bdi>Feature Engineering</bdi>، و <bdi>DL</bdi> يستخرج الـ <bdi>Features</bdi> لحاله.</li>
+      <li><bdi>Linear Regression</bdi>: <bdi>ŷ = w₀ + Σ wᵢxᵢ</bdi>، وبالمصفوفات <bdi>ŷ = Xw</bdi> مع عمود واحدات.</li>
+      <li><bdi>MSE</bdi> للموديل الخطي <bdi>Convex</bdi>، فالقاع الوحيد هو الـ <bdi>Global Minimum</bdi>.</li>
+      <li><bdi>Normal Equation</bdi>: <bdi>w = (XᵀX)⁻¹Xᵀy</bdi>، دقيق بس <bdi>O(d³)</bdi> ويفشل مع <bdi>singular</bdi>.</li>
+      <li><bdi>Gradient Descent</bdi>: <bdi>w ← w − α∇J</bdi>، والـ <bdi>α</bdi> الكبير يفجّر الـ <bdi>Loss</bdi>.</li>
+    </ol>
+  </div>
+  <div class="st white tbl gl" data-land style="--rot:.3deg">
+    <table>
+      <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+      <tbody>
+        <tr><td>Bias / Intercept</td><td><bdi>w₀</bdi>، قيمة التوقع لما كل الـ <bdi>Features</bdi> صفر</td></tr>
+        <tr><td>Vectorization</td><td>نكتب الحسابات كضرب مصفوفات بدل حلقات</td></tr>
+        <tr><td>Convex</td><td>دالة شكلها وعاء، قاعها الوحيد هو الأدنى</td></tr>
+        <tr><td>Closed-form</td><td>حل مباشر بمعادلة، بدون تكرار</td></tr>
+        <tr><td>Singular</td><td>مصفوفة ما لها معكوس</td></tr>
+        <tr><td>Learning Rate (α)</td><td>حجم الخطوة في <bdi>Gradient Descent</bdi></td></tr>
+        <tr><td>Diverge</td><td>الـ <bdi>Loss</bdi> يكبر بدل ما ينزل</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- explain -->
+<section class="c" id="explain">
+  <div class="chead"><span class="tag" style="--c:var(--lilac)">✎</span><h2>اشرحها بكلامك<span class="sl">هذا الجزء أقيّمه من 10</span></h2></div>
+  <div class="st white explain" data-land style="--rot:-.3deg">
+    <label for="explainText"><b>اشرح في 4 إلى 6 أسطر:</b> (1) وش فايدة عمود الواحدات في <bdi>X</bdi>؟ (2) متى تفضّل <bdi>Gradient Descent</bdi> على <bdi>Normal Equation</bdi>؟ (3) وش يصير لو الـ <bdi>Learning Rate</bdi> كبير؟ استخدم مثال بالأرقام من عندك.</label>
+    <p class="muted">المسودة تنحفظ في جهازك. لما تخلص اضغط «انسخ شرحي» وأرسله لي مع نتيجة الاختبار.</p>
+    <textarea id="explainText" data-key="6" data-prefix="شرحي للدرس 6 — Linear Regression و Normal Equation و Gradient Descent (Day 2 شرائح 19–38):"></textarea>
+    <div class="row"><button class="btn pinkc" type="button" id="copyBtn">انسخ شرحي</button><span class="muted" id="saveState" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<!-- quiz -->
+<section class="c" id="quiz">
+  <div class="chead"><span class="tag" style="--c:var(--pink)">?</span><h2>اختبار مصغر<span class="sl">5 عن درس اليوم + 2 مراجعة · بمستوى بنك أسئلة المساعد</span></h2></div>
+  <div class="qz" id="qz"><p class="muted">الاختبار يحتاج JavaScript.</p></div>
+</section>
+
+</div>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <p>ملاحظات مذاكرة مبنية على شرائح كاوست أكاديمي، المرحلة الثانية (<bdi>Day 2</bdi>). غير رسمية.</p>
+    <p lang="en" dir="ltr" style="text-align:right">github.com/Tegnh</p>
+  </div>
+</footer>
+
+<script>
+{
+const D=document,$=(s,r)=>(r||D).querySelector(s),$$=(s,r)=>[...(r||D).querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* land on scroll */
+const lands=$$("[data-land]");
+if(reduce||!("IntersectionObserver" in window)){lands.forEach(e=>e.classList.add("in"))}
+else{const io=new IntersectionObserver(es=>{let i=0;es.forEach(en=>{if(en.isIntersecting){const el=en.target;el.style.animationDelay=(i++*0.12)+"s";el.classList.add("in");io.unobserve(el)}})},{rootMargin:"0px 0px -8% 0px"});lands.forEach(e=>io.observe(e))}
+
+/* reading progress */
+const pg=$("#prog");
+const onScroll=()=>{const h=D.documentElement;const m=h.scrollHeight-h.clientHeight;pg.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%"};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* copy buttons */
+const copy=(txt,btn,label)=>{const done=ok=>{btn.textContent=ok?"تم النسخ ✓":"حدد النص وانسخه";setTimeout(()=>btn.textContent=label,2200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}else done(false)};
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy($("#"+b.dataset.copy).textContent,b,"انسخ")));
+
+/* explain */
+const ta=$("#explainText"),key="kaust_s2_explain_"+ta.dataset.key,st=$("#saveState");
+const d0=store.get(key);if(d0&&d0.text)ta.value=d0.text;
+let tm;ta.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{store.set(key,{text:ta.value,at:Date.now()});st.textContent="تم حفظ المسودة في جهازك"},400)});
+$("#copyBtn").addEventListener("click",e=>copy(ta.dataset.prefix+"\n\n"+ta.value,e.currentTarget,"انسخ شرحي"));
+
+/* quiz (same storage format as earlier lessons) */
+const data={id:6,questions:[
+ {q:"You need to fit a linear regression on a dataset with 200,000 features. Why is the Normal Equation usually a poor choice here?",
+  options:["Inverting XᵀX costs about O(d³), which is too slow for so many features","MSE stops being convex when the number of features is very large","The Normal Equation can only be used for binary classification problems","It requires choosing a learning rate that is hard to tune at this scale"],answer:"Inverting XᵀX costs about O(d³), which is too slow for so many features",
+  explain:"الشريحة 37: عيب الـ <bdi>Normal Equation</bdi> عكس مصفوفة حجمها <bdi>d × d</bdi>. ما فيه <bdi>learning rate</bdi> أصلاً، و <bdi>MSE</bdi> يبقى <bdi>Convex</bdi>."},
+ {q:"For linear regression trained with MSE, what does the convexity of the loss function guarantee?",
+  options:["Any minimum the optimizer reaches is the global minimum","Gradient Descent converges in a single step for any learning rate","The training loss will always reach exactly zero","The model will never overfit the training data"],answer:"Any minimum the optimizer reaches is the global minimum",
+  explain:"الوعاء له قاع واحد. ما يضمن <bdi>Loss</bdi> صفر (البيانات فيها ضوضاء)، ولا يمنع الـ <bdi>Overfitting</bdi>، والخطوة الوحيدة تعتمد على <bdi>α</bdi>."},
+ {q:"While training with Gradient Descent, the loss grows larger every epoch and finally becomes NaN. What is the most likely cause?",
+  options:["The learning rate is too large, so each update overshoots the minimum","The learning rate is too small, so the weights barely change between epochs","The dataset is too small to compute a gradient","The loss function is MAE instead of MSE"],answer:"The learning rate is too large, so each update overshoots the minimum",
+  explain:"مثل مثال الدرس: <bdi>α = 0.5</bdi> رفع الـ <bdi>Loss</bdi> من 27.67 إلى 571.85 في خطوة وحدة. الـ <bdi>α</bdi> الصغير يبطّئ بس، ما يفجّر."},
+ {q:"Why do we add a column of ones to the feature matrix X before writing the model as ŷ = Xw?",
+  options:["So the bias w₀ becomes a weight in w and is learned with the rest","So every feature is scaled to the same range before training","So the matrix XᵀX always becomes invertible","So the model can capture non-linear relationships between the features"],answer:"So the bias w₀ becomes a weight in w and is learned with the rest",
+  explain:"حيلة الـ <bdi>Bias</bdi> (الشريحة 27): <bdi>x₀ = 1</bdi> فـ <bdi>w₀ × 1 = w₀</bdi>. ما تحجّم البيانات، ولا تضمن المعكوس، ولا تخلي الموديل غير خطي."},
+ {q:"Two features in your housing data are exact copies of each other (area in m² repeated twice). What happens when you apply the Normal Equation?",
+  options:["XᵀX becomes singular, so its inverse cannot be computed","The duplicated feature simply receives twice the correct weight","The Normal Equation automatically drops the duplicated column","The loss becomes non-convex and has several local minima"],answer:"XᵀX becomes singular, so its inverse cannot be computed",
+  explain:"عمودين متطابقين يخلون المصفوفة <bdi>singular</bdi>، وهذا العيب الثاني في الشريحة 37."},
+ {q:"[Review] Why is Accuracy often a misleading metric for imbalanced datasets (e.g., 99% healthy, 1% sick)?",
+  options:["A model that always predicts the majority class still scores 99%","It cannot process negative values that appear in the input features","It needs every feature normalized between 0 and 1 first","It is not differentiable, so it cannot be used for training"],answer:"A model that always predicts the majority class still scores 99%",
+  explain:"نفس سؤال 6 في بنك المساعد. (مراجعة الدرس 3)"},
+ {q:"[Review] In multi-class classification with one-hot labels, the model gives the true class a probability of 0.7. What is the categorical cross-entropy for this sample?",
+  options:["About 0.36","About 0.09","About 0.70","About 1.20"],answer:"About 0.36",
+  explain:"<bdi>−ln(0.7) ≈ 0.357</bdi>، مثال الشريحة 18. (مراجعة الدرس 5)"}
+]};
+const root=$("#qz");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let correct=0,answered=0;
+const bestText=()=>{const a=store.get("kaust_s2_lessons_v1")||{},p=a[data.id];return p&&p.best!=null?"أفضل نتيجة لك: "+p.best+" / "+data.questions.length:""};
+const update=()=>{$("#qc").textContent=correct;
+  if(answered===data.questions.length){const n=data.questions.length;
+    $("#qm").textContent=correct===n?"ممتاز! كل الإجابات صح":correct>=n-1?"قريب جداً، راجع الغلط":correct>=n-2?"مقبول، راجع الأفخاخ وأعد المحاولة":"أعد قراءة الدرس ثم جرّب مرة ثانية";
+    $("#qr").hidden=false;const all=store.get("kaust_s2_lessons_v1")||{},prev=all[data.id]||{},best=Math.max(correct,prev.best||0);
+    all[data.id]={score:correct,best:best,total:n,at:Date.now()};store.set("kaust_s2_lessons_v1",all);$("#qb").textContent="أفضل نتيجة لك: "+best+" / "+n}};
+const render=()=>{correct=0;answered=0;
+  const cols=["--mint","--lilac","--butter","--peach","--mint","--lilac","--butter"],rots=[-.6,.6,-.4,.5,-.5,.4,-.4];
+  root.innerHTML=shuffle(data.questions).map((q,i)=>`<div class="st q" style="--c:var(${cols[i]});--rot:${rots[i]}deg"><span class="qn" dir="ltr">Q${i+1}</span><p class="qt" dir="ltr" lang="en" style="text-align:left;font-family:var(--en)">${esc(q.q)}</p><ul class="opts">${shuffle(q.options).map((o,k)=>`<li><button class="opt" type="button" data-q="${data.questions.indexOf(q)}"><span class="l" dir="ltr">${"ABCD"[k]}</span><span>${esc(o)}</span></button></li>`).join("")}</ul><div class="fb" aria-live="polite"></div></div>`).join("")
+   +`<div class="st white score"><div><div class="muted" id="qm">جاوب على كل الأسئلة</div><div class="big" dir="ltr"><span id="qc">0</span> / ${data.questions.length}</div><div class="muted" id="qb">${bestText()}</div></div><button class="btn butter" type="button" id="qr" hidden>أعد المحاولة (ترتيب جديد)</button></div>`;
+  $$(".q",root).forEach(card=>{const btns=$$(".opt",card);btns.forEach(b=>b.addEventListener("click",()=>{
+    const q=data.questions[+b.dataset.q],txt=b.lastElementChild.textContent,ok=txt===q.answer;
+    btns.forEach(x=>{x.disabled=true;const t=x.lastElementChild.textContent;x.classList.add(t===q.answer?"right":x===b?"wrong":"dim")});
+    const fb=$(".fb",card);fb.innerHTML="<strong>"+(ok?"✓ صح":"✗ غلط")+"</strong><div>"+q.explain+"</div>";
+    answered++;if(ok)correct++;update()}))});
+  $("#qr").addEventListener("click",()=>{render();root.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
+};
+render();
+}
+</script>
+</body>
+</html>

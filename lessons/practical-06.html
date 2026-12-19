@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العملي 6 · Normal Equation و Gradient Descent</title>
+<meta name="claude:search" content="درس عملي عربي لتحضير المرحلة الثانية من كاوست أكاديمي: 5 مهام على Colab تحسب فيها أوزان Linear Regression بالـ Normal Equation والـ Gradient Descent، وتجرب الـ Learning Rate، وتقيّم بـ KFold. بطاقات ستيكر باستيل بحدود سوداء وظلال صلبة على خلفية كريمية، والحل المجرّب مطوي.">
+<meta name="description" content="العملي 6: نحسب أوزان Linear Regression بالـ Normal Equation والـ Gradient Descent، ونشوف أثر الـ Learning Rate، ونقيّم بـ KFold.">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/readex-arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;src:url(fonts/readex-arabic-var.woff2) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;src:url(fonts/readex-latin-var.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage-latin-var.woff2) format("woff2-variations")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url(fonts/jetbrains-latin-var.woff2) format("woff2-variations")}
+
+:root{
+  color-scheme:light;
+  --bg:#FFF6E9;--ink:#111111;--pink:#FF8FB1;--mint:#BDF0D0;--peach:#FFC9A8;--lilac:#D9CCFF;--butter:#FFE77A;--card:#FFFFFF;--dim:#4A4A4A;--faint:rgba(17,17,17,.12);
+  --b:4px;--sh:9px;--r:26px;
+  --ar:"Readex Pro",Tahoma,sans-serif;--en:"Bricolage Grotesque","Readex Pro",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media(min-width:760px){:root{--b:5px;--sh:12px;--r:32px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 var(--ar);overflow-x:clip;font-variant-numeric:lining-nums}
+bdi,.en{font-family:var(--en);font-weight:600;unicode-bidi:isolate}
+code,pre,.mono{font-family:var(--mono);font-weight:500}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:900px;margin-inline:auto;padding-inline:18px}
+
+/* sticker base */
+.st{position:relative;background:var(--c,var(--card));border:var(--b) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh) var(--sh) 0 var(--ink);transform:rotate(var(--rot,0deg))}
+[dir=rtl] .st{box-shadow:calc(var(--sh) * -1) var(--sh) 0 var(--ink)}
+.mint{--c:var(--mint)}.peach{--c:var(--peach)}.lilac{--c:var(--lilac)}.butter{--c:var(--butter)}.pinkc{--c:var(--pink)}.white{--c:var(--card)}
+.pill{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:.15em 1em;border:var(--b) solid var(--ink);border-radius:999px;background:var(--c,var(--card));font:800 15px/1.2 var(--en);text-decoration:none;color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.pop{background:var(--pink);border:3px solid var(--ink);border-radius:12px;padding:0 .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(--b) solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px;flex-wrap:wrap}
+.top .stage{transform:rotate(-3deg)}
+.top .grow{flex:1}
+.prog{height:8px;background:var(--faint)}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .1s linear}
+
+/* hero */
+.hero{padding-block:36px 28px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hero h1{font:800 clamp(34px,7vw,60px)/1.15 var(--ar);margin:0 0 18px;letter-spacing:0}
+.hero h1 .big{font-family:var(--en);font-size:1.12em;display:inline-block;margin-top:.15em;padding:0 .3em;transform:rotate(-2deg)}
+.hero .lede{font-size:19px;max-width:62ch;margin:0 0 26px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin-block:8px 6px}
+.chain .st{padding:16px 18px 14px}
+.chain .n{font:800 14px/1 var(--en);display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:.35em .7em;background:var(--card)}
+.chain h3{font:800 24px/1.2 var(--en);margin:.45em 0 .15em}
+.chain p{margin:0;font-size:15px;line-height:1.6}
+.chain .now{outline:4px dashed var(--ink);outline-offset:6px}
+
+/* toc */
+.toc{padding:18px 20px;margin-block:30px 10px}
+.toc h2{font:700 20px/1.3 var(--ar);margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.toc a{font-weight:600;font-family:var(--ar);font-size:15px}
+
+/* concepts */
+section.c{padding-block:34px 8px}
+.chead{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.tag{flex:none;display:grid;place-items:center;width:58px;height:58px;border:var(--b) solid var(--ink);border-radius:18px;background:var(--c);font:800 22px/1 var(--en);box-shadow:-5px 5px 0 var(--ink);transform:rotate(-4deg)}
+.chead h2{font:700 clamp(24px,4.4vw,34px)/1.35 var(--ar);margin:0}
+.chead .sl{display:block;font:600 14px/1.5 var(--ar);color:var(--dim);margin-top:4px}
+.why{font-size:18px;margin:0 0 20px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-block:8px 26px}
+.box{padding:18px 20px}
+.box h3{font:700 17px/1.4 var(--ar);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.box p{margin:0}
+.box p+p{margin-top:8px}
+.def .enl{direction:ltr;text-align:left;font:600 17px/1.6 var(--en);margin:0 0 8px;padding-bottom:8px;border-bottom:3px dashed var(--faint)}
+.formula{direction:ltr;text-align:center;font:500 clamp(17px,3.6vw,22px)/1.6 var(--mono);padding:14px 12px;margin:0 0 22px;overflow-x:auto}
+.formula small{display:block;font:500 15px/1.6 var(--ar);direction:rtl;color:var(--dim)}
+.ic{width:22px;height:22px;flex:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:16px}
+.tbl{padding:6px;margin:0 0 24px;overflow-x:auto}
+th,td{padding:10px 12px;text-align:start;border-bottom:3px solid var(--faint)}
+tr:last-child td{border-bottom:0}
+th{font:700 15px/1.4 var(--ar)}
+td.num,th.num{font-family:var(--mono);direction:ltr;text-align:center}
+.hl td{background:var(--pink)}
+.hl td:first-child{border-start-start-radius:14px;border-end-start-radius:14px}
+.hl td:last-child{border-start-end-radius:14px;border-end-end-radius:14px}
+
+/* try = flip card */
+details.try{margin:0 0 22px;padding:0;overflow:hidden}
+details.try>summary{list-style:none;cursor:pointer;padding:16px 20px;min-height:44px;display:flex;gap:10px;align-items:flex-start;font-weight:600}
+details.try>summary::-webkit-details-marker{display:none}
+details.try>summary .q{flex:1}
+details.try>summary .go{flex:none;font:800 14px/1 var(--en);border:3px solid var(--ink);border-radius:999px;padding:.45em .8em;background:var(--card);white-space:nowrap}
+details.try[open]>summary .go{background:var(--ink);color:var(--bg)}
+details.try .ans{margin:0 16px 16px;padding:14px 16px;border:3px solid var(--ink);border-radius:18px;background:var(--card)}
+details.try[open] .ans{animation:flip .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{from{transform:perspective(700px) rotateX(-75deg);opacity:0}to{transform:none;opacity:1}}
+.trap{padding:16px 20px;margin:0 0 10px}
+.trap b.t{font-family:var(--ar)}
+.trap:hover,.trap:focus-within{animation:shake .6s}
+
+/* code */
+pre{direction:ltr;text-align:left;margin:0;padding:16px 18px;overflow-x:auto;font-size:15px;line-height:1.7}
+.code{margin:0 0 22px;overflow:hidden}
+.code .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:var(--b) solid var(--ink);background:var(--butter);font:800 14px/1 var(--en)}
+.code .bar span{flex:1}
+.code .bar button{min-height:44px}
+.cmt{color:#5b4b00}
+.arc{display:block;direction:rtl;text-align:right;font-family:var(--ar);color:var(--dim);font-size:14px}
+
+/* lab */
+.lab{padding:20px;margin:0 0 24px}
+.lab label{font-weight:700;display:block;margin-bottom:6px}
+.lab input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.bars{display:grid;gap:12px;margin-top:8px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center}
+.brow .lb{font:700 15px/1.3 var(--en);direction:ltr;text-align:right}
+.track{height:34px;border:3px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-inline-end:3px solid var(--ink);transition:width .2s}
+.brow .v{font:500 16px/1 var(--mono);direction:ltr;text-align:left}
+.lab .say{margin:12px 0 0;font-weight:600;min-height:3.6em}
+
+/* buttons */
+.btn{font:700 16px/1.2 var(--ar);min-height:48px;padding:.6em 1.3em;border:var(--b) solid var(--ink);border-radius:999px;background:var(--c,var(--card));color:var(--ink);cursor:pointer;box-shadow:-5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,-2px);box-shadow:-7px 7px 0 var(--ink)}
+.btn:active{transform:translate(-3px,3px);box-shadow:-1px 1px 0 var(--ink)}
+.btn.small{font-size:14px;min-height:44px;padding:.4em .9em;box-shadow:-3px 3px 0 var(--ink)}
+
+/* summary, glossary */
+.sum{padding:22px 22px 18px;margin-block:10px 26px}
+.sum ol{margin:0;padding-inline-start:1.3em}
+.sum li{margin-bottom:6px}
+.gl td:first-child{font-family:var(--en);font-weight:700;direction:ltr;text-align:right;white-space:nowrap}
+
+/* explain */
+.explain{padding:22px}
+textarea{width:100%;min-height:190px;font:400 17px/1.8 var(--ar);padding:14px;border:var(--b) solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+.muted{color:var(--dim);font-size:15px}
+
+/* quiz */
+.qz{display:grid;gap:30px}
+.q{padding:20px}
+.q .qn{font:800 14px/1 var(--en);display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:.35em .7em;background:var(--card);margin-bottom:10px}
+.q .qt{font-weight:600;margin:0 0 14px}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:start;font:400 16px/1.6 var(--ar);padding:12px 14px;min-height:48px;border:3px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt .l{flex:none;font:800 15px/1.6 var(--en);width:1.8em;height:1.8em;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;line-height:1}
+.opt span:last-child{direction:ltr;text-align:left;flex:1;font-family:var(--en);font-weight:500}
+.opt:not(:disabled):hover{background:var(--butter)}
+.opt.right{background:var(--mint)}
+.opt.wrong{background:var(--peach);animation:shake .6s}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:var(--card)}
+.fb:empty{display:none}
+.score{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px}
+.score .big{font:800 46px/1 var(--en)}
+
+footer{margin-top:50px;border-top:var(--b) solid var(--ink);padding-block:22px 40px}
+footer p{margin:0 0 6px;font-size:15px;color:var(--dim)}
+
+/* motion: land / wobble / shake */
+.js [data-land]{opacity:0}
+.js [data-land].in{animation:land .75s cubic-bezier(.2,.9,.3,1) both}
+@keyframes land{0%{opacity:0;transform:translateY(-70px) rotate(calc(var(--rot,0deg) + 12deg)) scale(.72)}45%{opacity:1;transform:translateY(8px) rotate(calc(var(--rot,0deg) - 3deg)) scale(1.04)}70%{transform:translateY(-3px) rotate(calc(var(--rot,0deg) + 1deg)) scale(.99)}100%{opacity:1;transform:rotate(var(--rot,0deg))}}
+.tag:hover,.chead:hover .tag{animation:wob 1s}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}20%{transform:rotate(6deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(3deg)}80%{transform:rotate(-5deg)}}
+@keyframes shake{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-land]{opacity:1}}
+@media(max-width:600px){body{font-size:16px}.why{font-size:17px}.brow{grid-template-columns:5.6em minmax(0,1fr) 3.8em}.gl td:first-child{white-space:normal}}
+@media print{.top{position:static}.js [data-land]{opacity:1}}
+</style>
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px;margin:0 0 26px;padding:0;list-style:none}
+.steps li{padding:16px 18px}
+.steps b{display:block;font:800 15px/1 var(--en);margin-bottom:6px}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0 0 10px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.task{padding:18px 20px;margin:0 0 24px}
+.task h3{font:700 19px/1.4 var(--ar);margin:0 0 8px}
+.task .en-t{direction:ltr;text-align:left;font:500 15px/1.7 var(--en);margin:10px 0 0;padding-top:10px;border-top:3px dashed var(--faint)}
+details.sol{margin:0 0 22px}
+details.sol>summary{cursor:pointer;list-style:none;padding:16px 20px;min-height:48px;font-weight:700}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol .in{padding:0 16px 16px}
+.out{border-top:var(--b) solid var(--ink);background:var(--butter);margin:0}
+</style>
+<noscript><style>.js [data-land]{opacity:1}</style></noscript>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="top">
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="wrap">
+    <span class="pill stage" lang="en" dir="ltr">ST2 · DAY 2</span>
+    <span class="grow"></span>
+    <a class="pill" href="index.html#lessons">كل الدروس</a>
+    <span class="pill dark" lang="en" dir="ltr">PRACTICAL 06</span>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+
+<section class="hero">
+  <div class="meta">
+    <span class="pill white">الأحد 20 ديسمبر 2026</span>
+    <span class="pill butter">5 <bdi>Tasks</bdi> على <bdi>Colab</bdi></span>
+    <span class="pill lilac">المدة: حوالي 60 دقيقة</span>
+  </div>
+  <h1>نلقى الأوزان بطريقتين <span class="big pop">Normal Eq vs GD</span></h1>
+  <p class="lede">في النظري عرفنا إن الـ <bdi>Linear Regression</bdi> يدوّر على <bdi>w</bdi>. اليوم نحسبها بيدنا على بيانات الطلاب: مرة بالـ <bdi>Normal Equation</bdi>، ومرة بالـ <bdi>Gradient Descent</bdi>، ونشوف وش يسوي <bdi>Learning Rate</bdi> كبير، ونختم بـ <bdi>KFold</bdi> مثل <bdi>Q1</bdi>.</p>
+  <ol class="steps">
+    <li class="st mint" data-land style="--rot:-1.5deg"><b dir="ltr">01</b>اقرأ الأرقام تحت (10 دقائق)</li>
+    <li class="st peach" data-land style="--rot:1.5deg"><b dir="ltr">02</b>افتح الـ <bdi>notebook</bdi> على <bdi>Colab</bdi> وحل بدون ما تشوف الحل</li>
+    <li class="st lilac" data-land style="--rot:-1deg"><b dir="ltr">03</b>قارن مع الحل المطوي تحت</li>
+    <li class="st butter" data-land style="--rot:1deg"><b dir="ltr">04</b>أرسل لي رابط الـ <bdi>Colab</bdi> أو الكود مع المخرجات، وشرحك</li>
+  </ol>
+  <div class="cta">
+    <a class="btn pinkc" href="https://colab.research.google.com/github/Tegnh/kaust-stage2-quiz/blob/main/lessons/notebooks/practical-06.ipynb">افتح في <bdi>Colab</bdi></a>
+    <span class="muted">أو حمّل الملف: <a href="notebooks/practical-06.ipynb">practical-06.ipynb</a>. البيانات تتحمّل من نسخة داخل المستودع.</span>
+  </div>
+</section>
+
+<section class="c" id="c1">
+  <div class="chead"><span class="tag" style="--c:var(--mint)">01</span><h2>الـ <bdi>Normal Equation</bdi> و <bdi>sklearn</bdi> يطلعون نفس الرقم<span class="sl">Task 1 و 2 · الدرس النظري 6</span></h2></div>
+  <p class="why">على <bdi>Feature</bdi> واحد (ساعات المذاكرة) طلع <bdi>w = [35.9102, 9.4903]</bdi>، ونفسه بالضبط <bdi>intercept_</bdi> و <bdi>coef_</bdi>. يعني الموديل يقول: طالب ما يذاكر يجيب حوالي 36، وكل ساعة مذاكرة يومية ترفع حوالي 9.5 درجة.</p>
+  <div class="st white tbl" data-land style="--rot:-.3deg"><table>
+    <thead><tr><th>مع 7 <bdi>Features</bdi> (من الحل)</th><th class="num">الوزن</th></tr></thead>
+    <tbody><tr class="hl"><td>ساعات المذاكرة</td><td class="num">9.5746</td></tr>
+    <tr><td>ساعات السوشال ميديا</td><td class="num">−2.6198</td></tr>
+    <tr><td>ساعات نتفلكس</td><td class="num">−2.2771</td></tr>
+    <tr><td>النوم</td><td class="num">2.0046</td></tr>
+    <tr><td>الحضور %</td><td class="num">0.1447</td></tr></tbody></table></div>
+  <details class="st butter try" data-land style="--rot:.5deg"><summary><span class="q">جرّب: وزن الحضور 0.1447 بس. هل معناه إن الحضور ما يهم؟</span><span class="go">اقلب</span></summary><div class="ans">مو بالضرورة. الحضور بالنسبة المئوية (مثلاً 60 إلى 100)، ففرق 40 نقطة يعطي <bdi>40 × 0.1447 ≈ 5.8</bdi> درجات. الوزن يعتمد على وحدة الـ <bdi>Feature</bdi>، عشان كذا نقارن الأهمية بعد <bdi>StandardScaler</bdi>.</div></details>
+</section>
+
+<section class="c" id="c2">
+  <div class="chead"><span class="tag" style="--c:var(--lilac)">02</span><h2>الـ <bdi>Gradient Descent</bdi> يقرّب للحل بالخطوات<span class="sl">Task 3</span></h2></div>
+  <p class="why">بعد 2000 خطوة بـ <bdi>α = 0.01</bdi> وصل لـ <bdi>[35.7839, 9.5209]</bdi>، قريب جداً من <bdi>[35.9102, 9.4903]</bdi> بس مو نفسه بالضبط. مع خطوات أكثر يقرب أكثر. هذا الفرق بين حل مباشر وحل تكراري.</p>
+</section>
+
+<section class="c" id="c3">
+  <div class="chead"><span class="tag" style="--c:var(--peach)">03</span><h2><bdi>α</bdi> كبير = انفجار<span class="sl">Task 4</span></h2></div>
+  <div class="st white tbl" data-land style="--rot:.3deg"><table>
+    <thead><tr><th><bdi>alpha</bdi></th><th class="num">MSE بعد 50 خطوة</th></tr></thead>
+    <tbody><tr><td>0.001 (بطيء)</td><td class="num">438.5975</td></tr>
+    <tr><td>0.01 (يمشي)</td><td class="num">202.4331</td></tr>
+    <tr class="hl"><td>0.1 (كبير)</td><td class="num">2.56 × 10³⁶</td></tr></tbody></table></div>
+  <div class="st peach trap" data-land style="--rot:-.8deg" tabindex="0"><b class="t">الخلاصة للاختبار:</b> الـ <bdi>Loss</bdi> اللي يكبر بدل ما ينزل، أو يصير <bdi>nan</bdi>، أول متهم فيه الـ <bdi>Learning Rate</bdi> الكبير. والـ <bdi>α</bdi> الصغير ما يفجّر، بس يبطّئ.</div>
+</section>
+
+<section class="c" id="c4">
+  <div class="chead"><span class="tag" style="--c:var(--butter)">04</span><h2><bdi>KFold</bdi>: الطريقتين توصل لنفس المكان<span class="sl">Task 5</span></h2></div>
+  <p class="why">متوسط <bdi>MAE</bdi> مع <bdi>LinearRegression</bdi> هو <bdi>4.2659</bdi> (نفس رقم العملي 5)، ومع <bdi>SGDRegressor</bdi> بعد <bdi>StandardScaler</bdi> هو <bdi>4.2630</bdi>. الـ <bdi>SGD</bdi> هو <bdi>Gradient Descent</bdi> جاهز في <bdi>sklearn</bdi>، ويحتاج تحجيم عشان يمشي صح.</p>
+</section>
+
+<section class="c" id="tasks">
+  <div class="chead"><span class="tag" style="--c:var(--pink)">05</span><h2>الـ <bdi>Tasks</bdi><span class="sl">نفس صياغة الـ notebook</span></h2></div>
+  <div class="st mint task" data-land style="--rot:-0.6deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 1</span><bdi>Normal Equation</bdi> على <bdi>Feature</bdi> واحد</h3><p style="margin:0">تبني <bdi>X</bdi> مع عمود الواحدات وتحسب الأوزان بيدك، وتطابقها مع <bdi>LinearRegression</bdi>.</p><p class="en-t">One feature by hand: (a) read DATA_URL into df, (b) put study_hours_per_day in x and exam_score in y (as NumPy arrays), (c) build X by adding a column of ones in front of x (the bias trick) and print its shape, (d) compute w = (XᵀX)⁻¹Xᵀy with np.linalg.inv, (e) print w and check it equals intercept_ and coef_ of a LinearRegression fitted on the same data</p></div><div class="st lilac task" data-land style="--rot:0.5deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 2</span><bdi>Normal Equation</bdi> على 7 <bdi>Features</bdi></h3><p style="margin:0">نفس المعادلة مع كل الأعمدة، وتقرأ وش أقوى <bdi>Feature</bdi>.</p><p class="en-t">Many features: (a) use these columns as features: study_hours_per_day, social_media_hours, netflix_hours, attendance_percentage, sleep_hours, exercise_frequency, mental_health_rating, (b) solve the Normal Equation again with the bias column, (c) print the 8 weights next to the feature names (bias first), (d) print the training MSE of your weights and of LinearRegression (they should match), and write in a comment which feature has the largest positive weight</p></div><div class="st butter task" data-land style="--rot:-0.4deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 3</span><bdi>Gradient Descent</bdi> من الصفر</h3><p style="margin:0">2000 خطوة بـ <bdi>alpha</bdi> = 0.01، ترسم الـ <bdi>MSE</bdi> وتقارن الأوزان.</p><p class="en-t">Gradient Descent from scratch: with the one-feature X and y from Task 1, (a) start from w = [0, 0], (b) repeat 2000 times: grad = 2/N * Xᵀ(Xw − y), w = w − alpha * grad with alpha = 0.01, and save the MSE of each step in a list, (c) print the final w and compare it with the Normal Equation weights from Task 1, (d) plot the MSE over the steps</p></div><div class="st peach task" data-land style="--rot:0.6deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 4</span>جرّب الـ <bdi>Learning Rate</bdi></h3><p style="margin:0">ثلاث قيم لـ <bdi>alpha</bdi> وتشوف وحدة منها تنفجر.</p><p class="en-t">The learning rate: run the same loop for 50 steps with alpha in [0.001, 0.01, 0.1], starting from w = [0, 0] each time; print the MSE after 50 steps for each alpha, and write in a comment what happened with 0.1 and why (use np.errstate(over=&quot;ignore&quot;, invalid=&quot;ignore&quot;) so overflow warnings do not stop you)</p></div><div class="st mint task" data-land style="--rot:-0.5deg"><h3><span class="pill white" dir="ltr" style="min-height:0;padding:.1em .7em;margin-inline-end:8px">Task 5</span><bdi>KFold</bdi> مثل الاختبار</h3><p style="margin:0"><bdi>LinearRegression</bdi> ضد <bdi>SGDRegressor</bdi> مع <bdi>StandardScaler</bdi>، وتقارن متوسط <bdi>MAE</bdi>.</p><p class="en-t">KFold like the exam: with the 7 features from Task 2, (a) use KFold(n_splits=5, shuffle=True, random_state=42), (b) in each fold train a LinearRegression and an SGDRegressor(random_state=42) inside a pipeline with StandardScaler (make_pipeline), (c) compute MAE on the test part for both, (d) print the averaged MAE of each model</p></div>
+</section>
+
+<section class="c" id="sol">
+  <div class="chead"><span class="tag" style="--c:var(--mint)">✓</span><h2>الحل<span class="sl">مجرّب بالتشغيل، والمخرجات تحت كل كود</span></h2></div>
+  <details class="st white sol"><summary>افتح الحل بعد ما تخلص</summary><div class="in"><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 1</span><button class="btn small" type="button" data-copy="s1">انسخ</button></div><pre id="s1">from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv(DATA_URL)
+x = df[&quot;study_hours_per_day&quot;].values
+y = df[&quot;exam_score&quot;].values
+
+X = np.c_[np.ones(len(x)), x]          # bias trick: column of ones
+print(&quot;X shape:&quot;, X.shape)
+
+w = np.linalg.inv(X.T @ X) @ X.T @ y   # Normal Equation
+print(&quot;Normal Equation w:&quot;, w.round(4))
+
+lr = LinearRegression().fit(x.reshape(-1, 1), y)
+print(&quot;sklearn: intercept =&quot;, round(lr.intercept_, 4), &quot;| coef =&quot;, lr.coef_.round(4))</pre><pre class="out">X shape: (1000, 2)
+Normal Equation w: [35.9102  9.4903]
+
+sklearn: intercept = 35.9102 | coef = [9.4903]</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 2</span><button class="btn small" type="button" data-copy="s2">انسخ</button></div><pre id="s2">features = [&quot;study_hours_per_day&quot;, &quot;social_media_hours&quot;, &quot;netflix_hours&quot;,
+            &quot;attendance_percentage&quot;, &quot;sleep_hours&quot;, &quot;exercise_frequency&quot;, &quot;mental_health_rating&quot;]
+Xf = df[features].values
+Xb = np.c_[np.ones(len(Xf)), Xf]
+w_all = np.linalg.inv(Xb.T @ Xb) @ Xb.T @ y
+
+for name, wi in zip([&quot;bias&quot;] + features, w_all):
+    print(f&quot;{name:&gt;22}: {wi:.4f}&quot;)
+
+mse_ne = np.mean((Xb @ w_all - y) ** 2)
+lr_all = LinearRegression().fit(Xf, y)
+mse_sk = np.mean((lr_all.predict(Xf) - y) ** 2)
+print(&quot;Training MSE (Normal Equation):&quot;, round(mse_ne, 4))
+print(&quot;Training MSE (LinearRegression):&quot;, round(mse_sk, 4))
+# Largest positive weight: study_hours_per_day (each extra study hour adds about 9.6 points)</pre><pre class="out">bias: 6.1572
+   study_hours_per_day: 9.5746
+    social_media_hours: -2.6198
+         netflix_hours: -2.2771
+ attendance_percentage: 0.1447
+           sleep_hours: 2.0046
+    exercise_frequency: 1.4519
+  mental_health_rating: 1.9489
+Training MSE (Normal Equation): 28.1887
+Training MSE (LinearRegression): 28.1887</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 3</span><button class="btn small" type="button" data-copy="s3">انسخ</button></div><pre id="s3">N = len(y)
+w_gd = np.zeros(2)
+alpha = 0.01
+history = []
+for step in range(2000):
+    grad = 2 / N * X.T @ (X @ w_gd - y)
+    w_gd = w_gd - alpha * grad
+    history.append(np.mean((X @ w_gd - y) ** 2))
+
+print(&quot;Gradient Descent w:&quot;, w_gd.round(4))
+print(&quot;Normal Equation w: &quot;, w.round(4))
+
+plt.plot(history)
+plt.xlabel(&quot;step&quot;)
+plt.ylabel(&quot;MSE&quot;)
+plt.title(&quot;Gradient Descent, alpha = 0.01&quot;)
+plt.show()</pre><pre class="out">Gradient Descent w: [35.7839  9.5209]
+Normal Equation w:  [35.9102  9.4903]
+[plot: MSE goes down fast, then flattens]</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 4</span><button class="btn small" type="button" data-copy="s4">انسخ</button></div><pre id="s4">with np.errstate(over=&quot;ignore&quot;, invalid=&quot;ignore&quot;):
+    for alpha in [0.001, 0.01, 0.1]:
+        w_try = np.zeros(2)
+        for step in range(50):
+            grad = 2 / N * X.T @ (X @ w_try - y)
+            w_try = w_try - alpha * grad
+        print(&quot;alpha =&quot;, alpha, &quot;| MSE after 50 steps:&quot;, round(np.mean((X @ w_try - y) ** 2), 4))
+# alpha = 0.1 is too large: every step overshoots the minimum, so the weights and the MSE explode.</pre><pre class="out">alpha = 0.001 | MSE after 50 steps: 438.5975
+alpha = 0.01 | MSE after 50 steps: 202.4331
+alpha = 0.1 | MSE after 50 steps: 2.557095953373591e+36</pre></div><div class="st white code" style="--rot:0deg"><div class="bar"><span>Task 5</span><button class="btn small" type="button" data-copy="s5">انسخ</button></div><pre id="s5">from sklearn.model_selection import KFold
+from sklearn.linear_model import SGDRegressor
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import mean_absolute_error
+
+Xdf = df[features]
+kf = KFold(n_splits=5, shuffle=True, random_state=42)
+mae_lr, mae_sgd = [], []
+for tr, te in kf.split(Xdf):
+    lr_k = LinearRegression().fit(Xdf.iloc[tr], y[tr])
+    sgd = make_pipeline(StandardScaler(), SGDRegressor(random_state=42)).fit(Xdf.iloc[tr], y[tr])
+    mae_lr.append(mean_absolute_error(y[te], lr_k.predict(Xdf.iloc[te])))
+    mae_sgd.append(mean_absolute_error(y[te], sgd.predict(Xdf.iloc[te])))
+
+print(&quot;Average MAE, LinearRegression:&quot;, round(np.mean(mae_lr), 4))
+print(&quot;Average MAE, SGDRegressor:&quot;, round(np.mean(mae_sgd), 4))</pre><pre class="out">Average MAE, LinearRegression: 4.2659
+Average MAE, SGDRegressor: 4.263</pre></div></div></details>
+</section>
+
+<section class="c" id="explain">
+  <div class="chead"><span class="tag" style="--c:var(--lilac)">✎</span><h2>اشرحها بكلامك<span class="sl">أقيّمه من 10 مع الـ Tasks</span></h2></div>
+  <div class="st white explain" data-land style="--rot:-.3deg">
+    <label for="explainText"><b>في 4 أسطر:</b> ليش أوزان <bdi>Gradient Descent</bdi> في <bdi>Task 3</bdi> قريبة ومو نفس أوزان <bdi>Normal Equation</bdi>؟ ووش صار مع <bdi>alpha = 0.1</bdi> في <bdi>Task 4</bdi>؟</label>
+    <p class="muted">المسودة تنحفظ في جهازك. انسخه وأرسله لي مع رابط الـ <bdi>Colab</bdi> أو الكود والمخرجات.</p>
+    <textarea id="explainText" data-key="p6" data-prefix="شرحي للدرس العملي 6 — Normal Equation و Gradient Descent و Learning Rate:"></textarea>
+    <div class="row"><button class="btn pinkc" type="button" id="copyBtn">انسخ شرحي</button><span class="muted" id="saveState" aria-live="polite"></span></div>
+  </div>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+  <p>ملاحظات مذاكرة مبنية على شرائح كاوست أكاديمي، المرحلة الثانية (<bdi>Day 2</bdi>). غير رسمية.</p>
+  <p lang="en" dir="ltr" style="text-align:right">github.com/Tegnh</p>
+</div></footer>
+<script>
+{
+const D=document,$=(s,r)=>(r||D).querySelector(s),$$=(s,r)=>[...(r||D).querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const lands=$$("[data-land]");
+if(reduce||!("IntersectionObserver" in window)){lands.forEach(e=>e.classList.add("in"))}
+else{const io=new IntersectionObserver(es=>{let i=0;es.forEach(en=>{if(en.isIntersecting){const el=en.target;el.style.animationDelay=(i++*0.12)+"s";el.classList.add("in");io.unobserve(el)}})},{rootMargin:"0px 0px -8% 0px"});lands.forEach(e=>io.observe(e))}
+const pg=$("#prog");const onScroll=()=>{const h=D.documentElement,m=h.scrollHeight-h.clientHeight;pg.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%"};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const copy=(txt,btn,label)=>{const done=ok=>{btn.textContent=ok?"تم النسخ ✓":"حدد النص وانسخه";setTimeout(()=>btn.textContent=label,2200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}else done(false)};
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy($("#"+b.dataset.copy).textContent,b,"انسخ")));
+const ta=$("#explainText"),key="kaust_s2_explain_"+ta.dataset.key,st=$("#saveState");
+const d0=store.get(key);if(d0&&d0.text)ta.value=d0.text;
+let tm;ta.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{store.set(key,{text:ta.value,at:Date.now()});st.textContent="تم حفظ المسودة في جهازك"},400)});
+$("#copyBtn").addEventListener("click",e=>copy(ta.dataset.prefix+"\n\n"+ta.value,e.currentTarget,"انسخ شرحي"));
+}
+</script>
+</body>
+</html>
